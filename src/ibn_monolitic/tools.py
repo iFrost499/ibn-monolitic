@@ -32,13 +32,24 @@ DELETE_SUPPORTED_RESOURCE_TYPES = Literal[
 ]
 
 @tool
-def list_resource_names(resource_type: CONTEXT_SUPPORTED_RESOURCE_TYPES, namespace: str = "default"): # type: ignore
+def list_resource_names(resource_type: CONTEXT_SUPPORTED_RESOURCE_TYPES, namespace: str = "default", label_selector: str = ""): # type: ignore
     """
     Lists the names of resources in the cluster (e.g., pods, services, deployments).
     Returns only basic information - resource names. For detailed information, use get_detailed_resource_info.
     Use this BEFORE generating YAML to understand what resources exist in the environment.
+    
+    Args:
+        resource_type: Type of resource to list (e.g., 'pod', 'service', 'deployment')
+        namespace: Kubernetes namespace (default: 'default')
+        label_selector: Label selector to filter resources (e.g., 'app=nginx', 'tier=backend,track=stable')
+                       Uses the same syntax as 'kubectl get -l'. Leave empty to list all resources.
+    
+    Examples:
+        - list_resource_names('pods', 'default', 'app=payment')
+        - list_resource_names('deployments', 'default', 'tier=backend,track=stable')
+        - list_resource_names('services', 'default', 'app=frontend,version=v1')
     """
-    logger.info(f"TOOL: Listing {resource_type} names...")
+    logger.info(f"TOOL: Listing {resource_type} names with selector '{label_selector}'...")
 
     if not k8s_api_client:
         return "MOCK CONTEXT: Namespace 'default' has services [checkout-db, frontend]."
@@ -46,20 +57,32 @@ def list_resource_names(resource_type: CONTEXT_SUPPORTED_RESOURCE_TYPES, namespa
     v1 = client.CoreV1Api()
     apps_v1 = client.AppsV1Api()
     try:
-        if resource_type.lower() in ["pod", "pods"]:
-            ret = v1.list_namespaced_pod(namespace)
-            names = [i.metadata.name for i in ret.items]
-            return f"Existing Pods in {namespace}: {', '.join(names)}"
-        elif resource_type.lower() in ["service", "services"]:
-            ret = v1.list_namespaced_service(namespace)
-            names = [i.metadata.name for i in ret.items]
-            return f"Existing Services in {namespace}: {', '.join(names)}"
-        elif resource_type.lower() in ["deployment", "deployments"]:
-            ret = apps_v1.list_namespaced_deployment(namespace)
-            names = [i.metadata.name for i in ret.items]
-            return f"Existing Deployments in {namespace}: {', '.join(names)}"
-        else:
-            return f"Context retrieval for {resource_type} not implemented."
+        resource_type_lower = resource_type.lower()
+        
+        match resource_type_lower:
+            case "pod" | "pods":
+                ret = v1.list_namespaced_pod(namespace, label_selector=label_selector)
+                names = [i.metadata.name for i in ret.items]
+                if label_selector:
+                    return f"Existing Pods in {namespace} matching '{label_selector}': {', '.join(names) if names else 'none'}"
+                return f"Existing Pods in {namespace}: {', '.join(names) if names else 'none'}"
+            
+            case "service" | "services":
+                ret = v1.list_namespaced_service(namespace, label_selector=label_selector)
+                names = [i.metadata.name for i in ret.items]
+                if label_selector:
+                    return f"Existing Services in {namespace} matching '{label_selector}': {', '.join(names) if names else 'none'}"
+                return f"Existing Services in {namespace}: {', '.join(names) if names else 'none'}"
+            
+            case "deployment" | "deployments":
+                ret = apps_v1.list_namespaced_deployment(namespace, label_selector=label_selector)
+                names = [i.metadata.name for i in ret.items]
+                if label_selector:
+                    return f"Existing Deployments in {namespace} matching '{label_selector}': {', '.join(names) if names else 'none'}"
+                return f"Existing Deployments in {namespace}: {', '.join(names) if names else 'none'}"
+            
+            case _:
+                return f"Context retrieval for {resource_type} not implemented."
     except Exception as e:
         return f"Error fetching context: {str(e)}"
 
@@ -71,29 +94,41 @@ def deterministic_validation_gate(yaml_manifest: str):
     """
     Validates syntax and enforces Security Policies.
     Must return 'VALID' to proceed to execution.
+    Supports both single and multi-document YAML manifests (separated by ---).
     """
     logger.info("TOOL: Running Validation Gate...")
 
     # 1. Syntax Verification
     try:
-        data = yaml.safe_load(yaml_manifest)
+        # Use safe_load_all to handle multiple YAML documents
+        documents = list(yaml.safe_load_all(yaml_manifest))
+        if not documents or all(doc is None for doc in documents):
+            return "SYNTAX ERROR: No valid YAML documents found in manifest."
     except yaml.YAMLError as exc:
         return f"SYNTAX ERROR: Invalid YAML format. {exc}"
 
     # 2. Security/Logic Verification
     violations = []
-    kind = data.get("kind", "")
-    spec = data.get("spec", {})
+    
+    for idx, data in enumerate(documents, 1):
+        if data is None:
+            continue
+            
+        kind = data.get("kind", "")
+        spec = data.get("spec", {})
+        resource_name = data.get("metadata", {}).get("name", f"document-{idx}")
 
-    # Policy A: No LoadBalancers allowed (Cost/Security)
-    if kind == "Service" and spec.get("type") == "LoadBalancer":
-        violations.append(
-            "VIOLATION: Service type 'LoadBalancer' is prohibited. Use 'ClusterIP'."
-        )
+        # Policy A: No LoadBalancers allowed (Cost/Security)
+        if kind == "Service" and spec.get("type") == "LoadBalancer":
+            violations.append(
+                f"VIOLATION [{kind}/{resource_name}]: Service type 'LoadBalancer' is prohibited. Use 'ClusterIP'."
+            )
 
-    # Policy B: NetworkPolicies must be specific
-    if kind == "NetworkPolicy" and "podSelector" not in spec:
-        violations.append("VIOLATION: NetworkPolicy must have a podSelector.")
+        # Policy B: NetworkPolicies must be specific
+        if kind == "NetworkPolicy" and "podSelector" not in spec:
+            violations.append(
+                f"VIOLATION [{kind}/{resource_name}]: NetworkPolicy must have a podSelector."
+            )
 
     if violations:
         return "VALIDATION FAILED:\n" + "\n".join(violations)
@@ -153,7 +188,6 @@ def apply_manifest_to_cluster(yaml_manifest: str, namespace: str = "default"):
 
         if result.returncode != 0:
             raise Exception(f"kubectl apply failed: {result.stderr}")
-        os.remove(filename)
         
         # Parse the manifest to identify what was applied
         resources_applied = []
@@ -164,6 +198,7 @@ def apply_manifest_to_cluster(yaml_manifest: str, namespace: str = "default"):
                 resources_applied.append(f"{kind}/{name}")
         
         resources_str = ", ".join(resources_applied)
+        os.remove(filename)
         return f"SUCCESS: Resource(s) successfully applied to Kubernetes API: {resources_str}"
     except Exception as e:
         return f"RUNTIME ERROR: API Server rejected request. {str(e)}"

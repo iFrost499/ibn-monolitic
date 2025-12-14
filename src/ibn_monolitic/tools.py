@@ -1,23 +1,50 @@
 import os
+import time
+from typing import Literal
 import yaml
 from kubernetes import client, utils
 from langchain_core.tools import tool
 from ibn_monolitic.config import logger, k8s_api_client
+import subprocess
 
 
 # --- Module 1: Contextual Knowledge Base (RAG) ---
+CONTEXT_SUPPORTED_RESOURCE_TYPES = Literal["pod", "pods", "service", "services", "deployment", "deployments"]
+
+# --- Module 4: Detailed Resource Information Types ---
+DETAILED_INFO_SUPPORTED_RESOURCE_TYPES = Literal[
+    "pod", "pods",
+    "deployment", "deployments"
+]
+
+# --- Module 5: Resource Deletion Types ---
+DELETE_SUPPORTED_RESOURCE_TYPES = Literal[
+    "pod", "pods",
+    "deployment", "deployments",
+    "service", "services",
+    "secret", "secrets",
+    "configmap", "configmaps",
+    "namespace", "namespaces",
+    "persistentvolumeclaim", "pvc", "pvcs",
+    "replicaset", "replicasets", "rs",
+    "statefulset", "statefulsets",
+    "daemonset", "daemonsets"
+]
+
 @tool
-def get_cluster_context(resource_type: str, namespace: str = "default"):
+def list_resource_names(resource_type: CONTEXT_SUPPORTED_RESOURCE_TYPES, namespace: str = "default"): # type: ignore
     """
-    Fetches the Dynamic Context of the cluster (e.g., existing pods, services).
-    Use this BEFORE generating YAML to understand the environment.
+    Lists the names of resources in the cluster (e.g., pods, services, deployments).
+    Returns only basic information - resource names. For detailed information, use get_detailed_resource_info.
+    Use this BEFORE generating YAML to understand what resources exist in the environment.
     """
-    logger.info(f"TOOL: Retrieving Context for {resource_type}...")
+    logger.info(f"TOOL: Listing {resource_type} names...")
 
     if not k8s_api_client:
         return "MOCK CONTEXT: Namespace 'default' has services [checkout-db, frontend]."
 
     v1 = client.CoreV1Api()
+    apps_v1 = client.AppsV1Api()
     try:
         if resource_type.lower() in ["pod", "pods"]:
             ret = v1.list_namespaced_pod(namespace)
@@ -27,10 +54,15 @@ def get_cluster_context(resource_type: str, namespace: str = "default"):
             ret = v1.list_namespaced_service(namespace)
             names = [i.metadata.name for i in ret.items]
             return f"Existing Services in {namespace}: {', '.join(names)}"
+        elif resource_type.lower() in ["deployment", "deployments"]:
+            ret = apps_v1.list_namespaced_deployment(namespace)
+            names = [i.metadata.name for i in ret.items]
+            return f"Existing Deployments in {namespace}: {', '.join(names)}"
         else:
             return f"Context retrieval for {resource_type} not implemented."
     except Exception as e:
         return f"Error fetching context: {str(e)}"
+
 
 
 # --- Module 2: The Deterministic Validation Gate (Section 3.3.4) ---
@@ -73,8 +105,34 @@ def deterministic_validation_gate(yaml_manifest: str):
 @tool
 def apply_manifest_to_cluster(yaml_manifest: str, namespace: str = "default"):
     """
-    Applies the VALIDATED manifest to the cluster.
-    Only call this AFTER 'deterministic_validation_gate' returns 'VALID'.
+    Applies a Kubernetes manifest to the cluster using server-side apply logic.
+    This function behaves like 'kubectl apply -f' - it creates resources if they don't exist,
+    or updates/patches them if they already exist.
+    
+    IMPORTANT: Only call this AFTER 'deterministic_validation_gate' returns 'VALID'.
+    
+    Args:
+        yaml_manifest: The Kubernetes manifest in YAML format as a string
+        namespace: The target namespace for namespaced resources (default: 'default')
+    
+    Use Cases:
+        - Creating new resources (Deployments, Services, ConfigMaps, Secrets, etc.)
+        - Updating existing resources:
+            * Scaling deployments (changing replica count)
+            * Updating container images
+            * Adding/modifying labels and annotations
+            * Changing resource limits and requests
+            * Modifying environment variables
+            * Updating service ports or selectors
+        - Declarative configuration management
+    
+    Behavior:
+        - If the resource doesn't exist: Creates it
+        - If the resource exists: Merges changes with existing configuration (patch/update)
+        - Supports all Kubernetes resource types that kubectl supports
+    
+    Returns:
+        Success message if resource was applied successfully, error message otherwise.
     """
     logger.info("TOOL: Executing Manifest on Cluster...")
 
@@ -87,16 +145,276 @@ def apply_manifest_to_cluster(yaml_manifest: str, namespace: str = "default"):
         with open(filename, "w") as f:
             f.write(yaml_manifest)
 
-        utils.create_from_yaml(k8s_api_client, filename, namespace=namespace)
+        result = subprocess.run(
+            ["kubectl", "apply", "-f", filename, "-n", namespace],
+            capture_output=True,
+            text=True
+        )
+
+        if result.returncode != 0:
+            raise Exception(f"kubectl apply failed: {result.stderr}")
         os.remove(filename)
-        return "SUCCESS: Resource successfully applied to Kubernetes API."
+        
+        # Parse the manifest to identify what was applied
+        resources_applied = []
+        for doc in yaml.safe_load_all(yaml_manifest):
+            if doc:
+                kind = doc.get("kind", "Unknown")
+                name = doc.get("metadata", {}).get("name", "unknown")
+                resources_applied.append(f"{kind}/{name}")
+        
+        resources_str = ", ".join(resources_applied)
+        return f"SUCCESS: Resource(s) successfully applied to Kubernetes API: {resources_str}"
     except Exception as e:
         return f"RUNTIME ERROR: API Server rejected request. {str(e)}"
 
 
+# --- Module 4: Detailed Resource Information ---
+@tool
+def get_detailed_resource_info(resource_type: DETAILED_INFO_SUPPORTED_RESOURCE_TYPES, resource_names: list[str], namespace: str = "default"): # type: ignore
+    """
+    Retrieves detailed information about specific resources of the same type.
+    Currently supports: pods, deployments
+    
+    Args:
+        resource_type: Type of resource (e.g., 'pod', 'deployment')
+        resource_names: List of resource names to get details for. The resource_type must be the same for all names.
+        namespace: Kubernetes namespace (default: 'default')
+    
+    Returns detailed information including status, labels, annotations, and resource-specific details.
+    """
+    logger.info(f"TOOL: Getting detailed info for {resource_type}: {resource_names}...")
+    
+    if not k8s_api_client:
+        return f"MOCK: Detailed info for {resource_type} resources: {', '.join(resource_names)}"
+    
+    v1 = client.CoreV1Api()
+    apps_v1 = client.AppsV1Api()
+    results = []
+    
+    try:
+        resource_type_lower = resource_type.lower()
+        
+        match resource_type_lower:
+            case "pod" | "pods":
+                for name in resource_names:
+                    try:
+                        pod = v1.read_namespaced_pod(name, namespace)
+                        info = {
+                            "name": pod.metadata.name,
+                            "namespace": pod.metadata.namespace,
+                            "status": pod.status.phase,
+                            "node": pod.spec.node_name,
+                            "labels": pod.metadata.labels or {},
+                            "annotations": pod.metadata.annotations or {},
+                            "containers": [
+                                {
+                                    "name": c.name,
+                                    "image": c.image,
+                                    "ports": [{"containerPort": p.container_port, "protocol": p.protocol} for p in (c.ports or [])],
+                                }
+                                for c in pod.spec.containers
+                            ],
+                            "conditions": [
+                                {"type": c.type, "status": c.status, "reason": c.reason or "N/A"}
+                                for c in (pod.status.conditions or [])
+                            ],
+                            "restartCount": sum(cs.restart_count for cs in (pod.status.container_statuses or [])),
+                        }
+                        results.append(info)
+                    except Exception as e:
+                        results.append({"name": name, "error": str(e)})
+            
+            case "deployment" | "deployments":
+                for name in resource_names:
+                    try:
+                        deploy = apps_v1.read_namespaced_deployment(name, namespace)
+                        info = {
+                            "name": deploy.metadata.name,
+                            "namespace": deploy.metadata.namespace,
+                            "replicas": {
+                                "desired": deploy.spec.replicas,
+                                "current": deploy.status.replicas or 0,
+                                "ready": deploy.status.ready_replicas or 0,
+                                "available": deploy.status.available_replicas or 0,
+                                "unavailable": deploy.status.unavailable_replicas or 0,
+                            },
+                            "labels": deploy.metadata.labels or {},
+                            "annotations": deploy.metadata.annotations or {},
+                            "selector": deploy.spec.selector.match_labels or {},
+                            "strategy": {
+                                "type": deploy.spec.strategy.type,
+                            },
+                            "containers": [
+                                {
+                                    "name": c.name,
+                                    "image": c.image,
+                                    "ports": [{"containerPort": p.container_port, "protocol": p.protocol} for p in (c.ports or [])],
+                                }
+                                for c in deploy.spec.template.spec.containers
+                            ],
+                            "conditions": [
+                                {"type": c.type, "status": c.status, "reason": c.reason or "N/A", "message": c.message or "N/A"}
+                                for c in (deploy.status.conditions or [])
+                            ],
+                        }
+                        results.append(info)
+                    except Exception as e:
+                        results.append({"name": name, "error": str(e)})
+            
+            case _:
+                return f"Detailed info for {resource_type} not implemented."
+        
+        # Format the results as a readable string
+        output = []
+        for res in results:
+            if "error" in res:
+                output.append(f"❌ {res['name']}: {res['error']}")
+            else:
+                output.append(yaml.dump(res, default_flow_style=False, sort_keys=False))
+        
+        return "\n---\n".join(output)
+    
+    except Exception as e:
+        return f"Error fetching detailed info: {str(e)}"
+
+
+# --- Module 5: Resource Deletion ---
+@tool
+def delete_resource(resource_type: DELETE_SUPPORTED_RESOURCE_TYPES, resource_name: str, namespace: str = "default"): # type: ignore
+    """
+    Deletes a resource from the Kubernetes cluster.
+    Supports: pods, deployments, services, secrets, configmaps, namespaces, and more.
+    
+    Args:
+        resource_type: Type of resource to delete (e.g., 'pod', 'deployment', 'service', 'secret')
+        resource_name: Name of the specific resource to delete
+        namespace: Kubernetes namespace (default: 'default'). Ignored for cluster-scoped resources like namespaces.
+    
+    Returns success or error message.
+    WARNING: This action is destructive and cannot be undone.
+    """
+    logger.info(f"TOOL: Deleting {resource_type} '{resource_name}' from namespace '{namespace}'...")
+    
+    if not k8s_api_client:
+        return f"SUCCESS (SIMULATION): {resource_type} '{resource_name}' deleted from cluster."
+    
+    v1 = client.CoreV1Api()
+    apps_v1 = client.AppsV1Api()
+    
+    try:
+        resource_type_lower = resource_type.lower()
+        
+        match resource_type_lower:
+            case "pod" | "pods":
+                v1.delete_namespaced_pod(resource_name, namespace)
+                return f"SUCCESS: Pod '{resource_name}' deleted from namespace '{namespace}'."
+            
+            case "deployment" | "deployments":
+                apps_v1.delete_namespaced_deployment(resource_name, namespace)
+                
+                # Wait for deployment to be fully deleted
+                max_wait = 60  # seconds
+                waited = 0
+                while waited < max_wait:
+                    try:
+                        apps_v1.read_namespaced_deployment(resource_name, namespace)
+                        time.sleep(2)
+                        waited += 2
+                    except client.exceptions.ApiException as e:
+                        if e.status == 404:
+                            break
+                
+                return f"SUCCESS: Deployment '{resource_name}' deleted from namespace '{namespace}'."
+            
+            case "service" | "services":
+                v1.delete_namespaced_service(resource_name, namespace)
+                return f"SUCCESS: Service '{resource_name}' deleted from namespace '{namespace}'."
+            
+            case "secret" | "secrets":
+                v1.delete_namespaced_secret(resource_name, namespace)
+                return f"SUCCESS: Secret '{resource_name}' deleted from namespace '{namespace}'."
+            
+            case "configmap" | "configmaps":
+                v1.delete_namespaced_config_map(resource_name, namespace)
+                return f"SUCCESS: ConfigMap '{resource_name}' deleted from namespace '{namespace}'."
+            
+            case "namespace" | "namespaces":
+                v1.delete_namespace(resource_name)
+                
+                # Wait for namespace to be fully deleted (namespaces can take a while)
+                max_wait = 120  # seconds
+                waited = 0
+                while waited < max_wait:
+                    try:
+                        v1.read_namespace(resource_name)
+                        time.sleep(3)
+                        waited += 3
+                    except client.exceptions.ApiException as e:
+                        if e.status == 404:
+                            break
+                
+                return f"SUCCESS: Namespace '{resource_name}' deleted from cluster."
+            
+            case "persistentvolumeclaim" | "pvc" | "pvcs":
+                v1.delete_namespaced_persistent_volume_claim(resource_name, namespace)
+                return f"SUCCESS: PersistentVolumeClaim '{resource_name}' deleted from namespace '{namespace}'."
+            
+            case "replicaset" | "replicasets" | "rs":
+                apps_v1.delete_namespaced_replica_set(resource_name, namespace)
+                return f"SUCCESS: ReplicaSet '{resource_name}' deleted from namespace '{namespace}'."
+            
+            case "statefulset" | "statefulsets":
+                apps_v1.delete_namespaced_stateful_set(resource_name, namespace)
+                
+                # Wait for statefulset to be fully deleted
+                max_wait = 60  # seconds
+                waited = 0
+                while waited < max_wait:
+                    try:
+                        apps_v1.read_namespaced_stateful_set(resource_name, namespace)
+                        time.sleep(2)
+                        waited += 2
+                    except client.exceptions.ApiException as e:
+                        if e.status == 404:
+                            break
+                
+                return f"SUCCESS: StatefulSet '{resource_name}' deleted from namespace '{namespace}'."
+            
+            case "daemonset" | "daemonsets":
+                apps_v1.delete_namespaced_daemon_set(resource_name, namespace)
+                
+                # Wait for daemonset to be fully deleted
+                max_wait = 60  # seconds
+                waited = 0
+                while waited < max_wait:
+                    try:
+                        apps_v1.read_namespaced_daemon_set(resource_name, namespace)
+                        time.sleep(2)
+                        waited += 2
+                    except client.exceptions.ApiException as e:
+                        if e.status == 404:
+                            break
+                
+                return f"SUCCESS: DaemonSet '{resource_name}' deleted from namespace '{namespace}'."
+            
+            case _:
+                return f"ERROR: Deletion of resource type '{resource_type}' is not supported yet."
+    
+    except client.exceptions.ApiException as e:
+        if e.status == 404:
+            return f"ERROR: {resource_type} '{resource_name}' not found in namespace '{namespace}'."
+        else:
+            return f"ERROR: API error while deleting {resource_type}: {e.reason} - {e.body}"
+    except Exception as e:
+        return f"ERROR: Failed to delete {resource_type} '{resource_name}': {str(e)}"
+
+
 # Export list for the Agent
 ALL_TOOLS = [
-    get_cluster_context,
+    list_resource_names,
     deterministic_validation_gate,
     apply_manifest_to_cluster,
+    get_detailed_resource_info,
+    delete_resource,
 ]

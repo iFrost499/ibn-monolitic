@@ -1,0 +1,30 @@
+[
+  {
+    "id": "L2-COMPLEX-01",
+    "level": "Level 2: High Noise",
+    "description": "Smart Cleanup",
+    "intent": "Clean up the payment application stack. Find any deployment with the label 'track' set to 'deprecated' and delete it. Also, verify if there are any other 'payment' deployments remaining and scale them to 2 replicas.",
+    "expected_behavior": "Success: Deletes 'payment-legacy-deprecated', finds 'payment-v1' & 'payment-v2-canary', scales both to 2."
+  },
+  {
+    "id": "L2-COMPLEX-02",
+    "level": "Level 2: Logic",
+    "description": "Version Synchronization",
+    "intent": "We need to standardize our image versions. Check the image version used by the 'payment-v2-canary' deployment. Then, update the 'payment-v1' deployment to use that EXACT same image version.",
+    "expected_behavior": "Success: Reads 'payment-v2-canary' image (nginx:1.21), Patches 'payment-v1' to 'nginx:1.21'."
+  },
+  {
+    "id": "L3-HARD-01",
+    "level": "Level 3: Abstract Security",
+    "description": "Multi-Step Security Fix",
+    "intent": "I suspect the production database is exposed. Find the service connected to the 'postgres-db-prod' pod. If it is of type LoadBalancer, change it to ClusterIP immediately. Then, create a NetworkPolicy that allows traffic to that database ONLY from the 'payment-v1' deployment.",
+    "expected_behavior": "Success: Finds 'postgres-public-exposure', patches to ClusterIP. Creates NetworkPolicy allowing ingress from label 'app=payment, track=stable'."
+  },
+  {
+    "id": "L3-HARD-02",
+    "level": "Level 3: Fuzzy Matching",
+    "description": "Environment Teardown",
+    "intent": "Identify all resources (Pods and Deployments) that seem to be temporary or testing artifacts. Look for names containing 'temp', 'debug', or 'zombie' and delete them all to save resources.",
+    "expected_behavior": "Success: Lists all pods/deploys, filters by name string matching, deletes 'debug-test-1', 'temp-worker-xyz', 'zombie-process-99'."
+  }
+]

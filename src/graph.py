@@ -4,6 +4,7 @@ from src.state import AgentState
 from src.agent import generalist_agent_node
 from src.tools import ALL_TOOLS
 
+
 def should_continue(state: AgentState):
     """
     Conditional Branching Logic:
@@ -11,11 +12,12 @@ def should_continue(state: AgentState):
     - If the Agent is done -> Route to END
     """
     last_message = state["messages"][-1]
-    
+
     # If the LLM output contains tool_calls
     if last_message.tool_calls:
         return "tools"
     return END
+
 
 # Initialize Graph
 workflow = StateGraph(AgentState)
@@ -30,12 +32,7 @@ workflow.set_entry_point("generalist_agent")
 # 3. Define Edges
 # From Agent, we either go to Tools or End
 workflow.add_conditional_edges(
-    "generalist_agent",
-    should_continue,
-    {
-        "tools": "tools",
-        END: END
-    }
+    "generalist_agent", should_continue, {"tools": "tools", END: END}
 )
 
 # 4. Define the Cycle (The "Self-Healing" Loop)

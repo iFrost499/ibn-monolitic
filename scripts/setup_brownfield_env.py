@@ -9,7 +9,9 @@ from kubernetes import client, config
 from ibn_monolitic.config import logger
 
 
-def wait_for_deletion(api_func: Callable, name: str, ns: str, timeout: int = 30) -> bool:
+def wait_for_deletion(
+    api_func: Callable, name: str, ns: str, timeout: int = 30
+) -> bool:
     """Wait for a resource to be fully deleted."""
     start_time = time.time()
     while time.time() - start_time < timeout:

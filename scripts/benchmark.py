@@ -1,9 +1,9 @@
 import json
-import csv
+import pandas as pd
 import time
 from langchain_core.messages import HumanMessage
-from src.graph import app
-from src.config import logger
+from ibn_monolitic.graph import app
+from ibn_monolitic.config import logger
 from pathlib import Path
 
 # Configuration
@@ -21,19 +21,16 @@ def run_benchmark():
         return
 
     # 2. Prepare CSV Header
-    with open(CSV_FILE, "w", newline="") as f:
-        writer = csv.writer(f)
-        writer.writerow(
-            [
-                "ID",
-                "Level",
-                "Steps",
-                "Validation_Retries",
-                "Result_Status",
-                "Time_Sec",
-                "Agent_Response",
-            ]
-        )
+    columns = [
+        "ID",
+        "Level",
+        "Steps",
+        "Validation_Retries",
+        "Result_Status",
+        "Time_Sec",
+        "Agent_Response",
+    ]
+    pd.DataFrame(columns=columns).to_csv(CSV_FILE, index=False)
 
     logger.info(f"--- 🚀 Starting Sequential Benchmark ({len(scenarios)} Tests) ---")
 
@@ -96,21 +93,16 @@ def run_benchmark():
         duration = round(time.time() - start_time, 2)
 
         # Log to CSV
-        with CSV_FILE.open("a", newline="") as f:
-            writer = csv.writer(f)
-            writer.writerow(
-                [
-                    test["id"],
-                    test["level"],
-                    step_count,
-                    validation_fails,
-                    final_status,
-                    duration,
-                    final_response[:100].replace(
-                        "\n", " "
-                    ),  # Log first 100 chars of response
-                ]
-            )
+        result_row = {
+            "ID": test["id"],
+            "Level": test["level"],
+            "Steps": step_count,
+            "Validation_Retries": validation_fails,
+            "Result_Status": final_status,
+            "Time_Sec": duration,
+            "Agent_Response": final_response[:100].replace("\n", " "),
+        }
+        pd.DataFrame([result_row]).to_csv(CSV_FILE, mode="a", header=False, index=False)
 
         logger.info(f"   🏁 Result: {final_status} | Time: {duration}s")
 

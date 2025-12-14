@@ -2,7 +2,7 @@ import os
 import yaml
 from kubernetes import client, utils
 from langchain_core.tools import tool
-from src.config import logger, k8s_api_client
+from ibn_monolitic.config import logger, k8s_api_client
 
 
 # --- Module 1: Contextual Knowledge Base (RAG) ---

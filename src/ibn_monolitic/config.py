@@ -1,4 +1,3 @@
-import os
 import logging
 from dotenv import load_dotenv
 from kubernetes import client, config
@@ -15,7 +14,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-def get_k8s_client():
+def get_k8s_client() -> client.ApiClient | None:
     """
     Tries to load Kubernetes config. Returns None if unable (Dry Run Mode).
     """

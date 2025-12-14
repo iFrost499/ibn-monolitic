@@ -3,8 +3,8 @@ import os
 # CHANGE 1: Import the standard ChatOpenAI class
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import ToolMessage
-from src.state import AgentState
-from src.tools import ALL_TOOLS
+from ibn_monolitic.state import AgentState
+from ibn_monolitic.tools import ALL_TOOLS
 
 # CHANGE 2: Initialize standard OpenAI
 # We remove 'azure_deployment' and 'api_version'
@@ -18,7 +18,7 @@ llm = ChatOpenAI(
 llm_with_tools = llm.bind_tools(ALL_TOOLS)
 
 
-def generalist_agent_node(state: AgentState):
+def generalist_agent_node(state: AgentState) -> dict:
     """
     The Single Node processing the entire Intent Lifecycle.
     """

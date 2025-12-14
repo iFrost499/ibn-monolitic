@@ -3,12 +3,16 @@ Creates a brownfield Kubernetes environment with a mix of valid microservices,
 deprecated versions, and distraction resources to test the Agent's capabilities.
 """
 
+import argparse
 from kubernetes import client, config
 from ibn_monolitic.config import logger
 from ibn_monolitic.k8s_utils import (
     create_deployment,
     create_pod,
     create_service,
+    delete_deployment_if_exists,
+    delete_pod_if_exists,
+    delete_service_if_exists,
 )
 
 
@@ -76,5 +80,62 @@ def create_brownfield_env():
     logger.info("--- 🌪️ Chaos Generation Complete ---")
 
 
+def cleanup_brownfield_env():
+    """
+    Deletes all resources created by create_brownfield_env().
+    """
+    try:
+        config.load_kube_config()
+        apps_v1 = client.AppsV1Api()
+        core_v1 = client.CoreV1Api()
+        ns = "default"
+    except Exception as e:
+        logger.error(f"❌ Failed to load K8s config: {e}")
+        return
+
+    logger.info("--- 🧹 Cleaning up Brownfield Environment ---")
+
+    # Delete Deployments
+    deployments = [
+        "payment-v1",
+        "payment-v2-canary",
+        "payment-legacy-deprecated",
+        "inventory-service",
+        "auth-service",
+    ]
+
+    for name in deployments:
+        delete_deployment_if_exists(apps_v1, name, ns)
+
+    # Delete Pods
+    pods = [
+        "debug-test-1",
+        "temp-worker-xyz",
+        "zombie-process-99",
+        "postgres-db-prod",
+    ]
+
+    for name in pods:
+        delete_pod_if_exists(core_v1, name, ns)
+
+    # Delete Service
+    delete_service_if_exists(core_v1, "postgres-public-exposure", ns)
+
+    logger.info("--- ✨ Cleanup Complete ---")
+
+
 if __name__ == "__main__":
-    create_brownfield_env()
+    parser = argparse.ArgumentParser(
+        description="Setup or cleanup brownfield Kubernetes environment"
+    )
+    parser.add_argument(
+        "--cleanup",
+        action="store_true",
+        help="Delete all resources created by this script",
+    )
+    args = parser.parse_args()
+
+    if args.cleanup:
+        cleanup_brownfield_env()
+    else:
+        create_brownfield_env()

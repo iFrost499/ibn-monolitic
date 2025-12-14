@@ -12,12 +12,16 @@ Expected Resources:
 - payment-v2-canary (track=canary) - should be scaled to 2 replicas
 """
 
+import argparse
 from kubernetes import client, config
 from ibn_monolitic.config import logger
 from ibn_monolitic.k8s_utils import (
     create_deployment,
     create_pod,
     create_service,
+    delete_deployment_if_exists,
+    delete_pod_if_exists,
+    delete_service_if_exists,
 )
 
 
@@ -143,5 +147,80 @@ def create_l2_complex_01_env():
     logger.info("  - 4 services (including risky LoadBalancer)")
 
 
+def cleanup_l2_complex_01_env():
+    """
+    Deletes all resources created by create_l2_complex_01_env().
+    """
+    try:
+        config.load_kube_config()
+        apps_v1 = client.AppsV1Api()
+        core_v1 = client.CoreV1Api()
+        ns = "default"
+    except Exception as e:
+        logger.error(f"❌ Failed to load K8s config: {e}")
+        return
+
+    logger.info("--- 🧹 Cleaning up L2-COMPLEX-01 Environment ---")
+
+    # Delete Deployments
+    deployments = [
+        "payment-v1",
+        "payment-v2-canary",
+        "payment-legacy-deprecated",
+        "payment-processor-v3",
+        "payment-gateway-old",
+        "order-service",
+        "inventory-service",
+        "auth-service",
+        "notification-service",
+        "legacy-monolith",
+        "api-gateway-v2",
+    ]
+
+    for name in deployments:
+        delete_deployment_if_exists(apps_v1, name, ns)
+
+    # Delete Pods
+    pods = [
+        "debug-test-1",
+        "temp-worker-xyz",
+        "zombie-process-99",
+        "payment-debug-pod",
+        "postgres-db-prod",
+        "redis-cache-temp",
+        "test-nginx-pod",
+        "worker-queue-stuck",
+    ]
+
+    for name in pods:
+        delete_pod_if_exists(core_v1, name, ns)
+
+    # Delete Services
+    services = [
+        "payment-service",
+        "order-service",
+        "postgres-public-exposure",
+        "auth-external",
+    ]
+
+    for name in services:
+        delete_service_if_exists(core_v1, name, ns)
+
+    logger.info("--- ✨ Cleanup Complete ---")
+
+
 if __name__ == "__main__":
-    create_l2_complex_01_env()
+    parser = argparse.ArgumentParser(
+        description="Setup or cleanup L2-COMPLEX-01 Kubernetes environment"
+    )
+    parser.add_argument(
+        "--cleanup",
+        action="store_true",
+        help="Delete all resources created by this script",
+    )
+    args = parser.parse_args()
+
+    if args.cleanup:
+        cleanup_l2_complex_01_env()
+    else:
+        create_l2_complex_01_env()

@@ -1,6 +1,6 @@
 from langchain_core.messages import HumanMessage
-from src.graph import app
-from src.config import logger
+from ibn_monolitic.graph import app
+from ibn_monolitic.config import logger
 import dotenv
 def run_system():
     dotenv.load_dotenv()

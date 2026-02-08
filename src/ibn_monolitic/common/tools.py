@@ -9,13 +9,14 @@ import subprocess
 
 
 # --- Module 1: Contextual Knowledge Base (RAG) ---
-CONTEXT_SUPPORTED_RESOURCE_TYPES = Literal["pod", "pods", "service", "services", "deployment", "deployments"]
+CONTEXT_SUPPORTED_RESOURCE_TYPES = Literal["pod", "pods", "service", "services", "deployment", "deployments", "networkpolicy", "networkpolicies"]
 
 # --- Module 4: Detailed Resource Information Types ---
 DETAILED_INFO_SUPPORTED_RESOURCE_TYPES = Literal[
     "pod", "pods",
     "deployment", "deployments",
-    "service", "services"
+    "service", "services",
+    "networkpolicy", "networkpolicies"
 ]
 
 # --- Module 5: Resource Deletion Types ---
@@ -81,9 +82,15 @@ def list_resource_names(resource_type: CONTEXT_SUPPORTED_RESOURCE_TYPES, namespa
                 if label_selector:
                     return f"Existing Deployments in {namespace} matching '{label_selector}': {', '.join(names) if names else 'none'}"
                 return f"Existing Deployments in {namespace}: {', '.join(names) if names else 'none'}"
-            
+            case "networkpolicy" | "networkpolicies":
+                ret = client.NetworkingV1Api().list_namespaced_network_policy(namespace, label_selector=label_selector)
+                names = [i.metadata.name for i in ret.items]
+                if label_selector:
+                    return f"Existing NetworkPolicies in {namespace} matching '{label_selector}': {', '.join(names) if names else 'none'}"
+                return f"Existing NetworkPolicies in {namespace}: {', '.join(names) if names else 'none'}"
             case _:
                 return f"Context retrieval for {resource_type} not implemented."
+        
     except Exception as e:
         return f"Error fetching context: {str(e)}"
 
@@ -175,9 +182,9 @@ def apply_manifest_to_cluster(yaml_manifest: str, namespace: str = "default"):
     if not k8s_api_client:
         return "SUCCESS (SIMULATION): Resource applied to cluster."
 
+    filename = "temp_manifest.yaml"
     try:
-        # Using a temp file is often more reliable for the python-kubernetes utils
-        filename = "temp_manifest.yaml"
+        # Using a temp file is often more reliable for kubectl apply
         with open(filename, "w") as f:
             f.write(yaml_manifest)
 
@@ -188,7 +195,8 @@ def apply_manifest_to_cluster(yaml_manifest: str, namespace: str = "default"):
         )
 
         if result.returncode != 0:
-            raise Exception(f"kubectl apply failed: {result.stderr}")
+            error_msg = result.stderr.strip()
+            return f"RUNTIME ERROR: kubectl apply failed:\n{error_msg}"
         
         # Parse the manifest to identify what was applied
         resources_applied = []
@@ -199,10 +207,16 @@ def apply_manifest_to_cluster(yaml_manifest: str, namespace: str = "default"):
                 resources_applied.append(f"{kind}/{name}")
         
         resources_str = ", ".join(resources_applied)
-        os.remove(filename)
-        return f"SUCCESS: Resource(s) successfully applied to Kubernetes API: {resources_str}"
+        return f"SUCCESS: Resource(s) successfully applied to Kubernetes API: {resources_str}\nOutput: {result.stdout.strip()}"
     except Exception as e:
         return f"RUNTIME ERROR: API Server rejected request. {str(e)}"
+    finally:
+        # Always cleanup the temp file
+        if os.path.exists(filename):
+            try:
+                os.remove(filename)
+            except Exception:
+                pass  # Ignore cleanup errors
 
 
 # --- Module 4: Detailed Resource Information ---
@@ -318,6 +332,54 @@ def get_detailed_resource_info(resource_type: DETAILED_INFO_SUPPORTED_RESOURCE_T
                             "selector": svc.spec.selector or {},
                             "labels": svc.metadata.labels or {},
                             "annotations": svc.metadata.annotations or {},
+                        }
+                        results.append(info)
+                    except Exception as e:
+                        results.append({"name": name, "error": str(e)})
+
+            case "networkpolicy" | "networkpolicies":
+                for name in resource_names:
+                    try:
+                        np = client.NetworkingV1Api().read_namespaced_network_policy(name, namespace)
+                        info = {
+                            "name": np.metadata.name,
+                            "namespace": np.metadata.namespace,
+                            "podSelector": np.spec.pod_selector.match_labels or {},
+                            "policyTypes": np.spec.policy_types or [],
+                            "ingress": [
+                                {
+                                    "from": [
+                                        {
+                                            "podSelector": rule.from_[i].pod_selector.match_labels if rule.from_[i].pod_selector else None,
+                                            "namespaceSelector": rule.from_[i].namespace_selector.match_labels if rule.from_[i].namespace_selector else None,
+                                        }
+                                        for i in range(len(rule.from_))
+                                    ] if rule.from_ else [],
+                                    "ports": [
+                                        {"port": p.port, "protocol": p.protocol}
+                                        for p in (rule.ports or [])
+                                    ],
+                                }
+                                for rule in (np.spec.ingress or [])
+                            ],
+                            "egress": [
+                                {
+                                    "to": [
+                                        {
+                                            "podSelector": rule.to[i].pod_selector.match_labels if rule.to[i].pod_selector else None,
+                                            "namespaceSelector": rule.to[i].namespace_selector.match_labels if rule.to[i].namespace_selector else None,
+                                        }
+                                        for i in range(len(rule.to))
+                                    ] if rule.to else [],
+                                    "ports": [
+                                        {"port": p.port, "protocol": p.protocol}
+                                        for p in (rule.ports or [])
+                                    ],
+                                }
+                                for rule in (np.spec.egress or [])
+                            ],
+                            "labels": np.metadata.labels or {},
+                            "annotations": np.metadata.annotations or {},
                         }
                         results.append(info)
                     except Exception as e:

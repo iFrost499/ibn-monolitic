@@ -2,9 +2,10 @@ import argparse
 import json
 from typing import Any
 from langchain_core.messages import HumanMessage
-from ibn_monolitic.variants.monolith.graph import app
 from ibn_monolitic.common.config import logger
 import dotenv
+import os
+
 
 def load_scenarios() -> list[dict[str, Any]]:
     try:
@@ -40,24 +41,24 @@ def get_user_intent(args: argparse.Namespace, scenarios: list[dict[str, Any]]) -
     return user_intent
 
 
-def run_agent(user_intent: str) -> None:
+def run_agent(user_intent: str, variant: str) -> None:
     """Run the agent with the given user intent."""
-    logger.info(f"--- Starting Monolithic Orchestration for Intent: {user_intent} ---")
-
-    # 2. Initial State Construction
-    system_prompt = (
-        f"Act as a Kubernetes Expert. Your goal is to fulfill this intent: '{user_intent}'.\n"
-        "Protocol:\n"
-        "1. Check Context: Use 'get_cluster_context' to see what exists.\n"
-        "2. Draft & Validate: Create YAML, then IMMEDIATELY run 'deterministic_validation_gate'.\n"
-        "3. Self-Heal: If validation fails, read the error and try again.\n"
-        "4. Execute: Only apply if validation passes."
-    )
+    
+    # Load the appropriate variant
+    if variant == "monolith":
+        from ibn_monolitic.variants.monolith.graph import app
+        logger.info("🚀 Loaded Variant: MONOLITHIC (Variant A)")
+    else:
+        from ibn_monolitic.variants.decentralized.graph import app
+        logger.info("🚀 Loaded Variant: DECENTRALIZED (Variant B)")
+    
+    logger.info(f"--- Starting {variant.upper()} Orchestration ---")
 
     initial_state = {
-        "messages": [HumanMessage(content=system_prompt)],
+        "messages": [HumanMessage(content=user_intent)],
         "intent": user_intent,
-        "validation_failures": 0
+        "validation_failures": 0,
+        "current_agent": "analysis"  # Start with analysis agent
     }
 
     # 3. Execution Loop (Stream events)
@@ -65,18 +66,27 @@ def run_agent(user_intent: str) -> None:
         for event in app.stream(initial_state):
             for node_name, value in event.items():
                 
-                if node_name == "generalist_agent":
-                    last_msg = value['messages'][0]
-                    print(f"\n🤖 [AGENT]: {last_msg.content}")
-                    if last_msg.tool_calls:
-                        print(f"   [PLAN]: Calling Tool -> {last_msg.tool_calls[0]['name']}")
+                if node_name in ["generalist_agent", "analysis", "manifest", "validation"]:
+                    last_msg = value['messages'][-1] if value.get('messages') else None
+                    if last_msg:
+                        # Show agent name based on variant
+                        agent_label = {
+                            "generalist_agent": "AGENT",
+                            "analysis": "ANALYSIS AGENT",
+                            "manifest": "MANIFEST GENERATOR",
+                            "validation": "VALIDATION AGENT"
+                        }.get(node_name, node_name.upper())
+                        
+                        print(f"\n🤖 [{agent_label}]: {last_msg.content}")
+                        if hasattr(last_msg, 'tool_calls') and last_msg.tool_calls:
+                            print(f"   [PLAN]: Calling Tool -> {last_msg.tool_calls[0]['name']}")
                 
                 elif node_name == "tools":
-                    last_msg = value['messages'][0]
-                    print(f"🔧 [TOOL RESULT]: {last_msg.content[:200]}...") # Truncate long outputs for display
+                    last_msg = value['messages'][-1] if value.get('messages') else None
+                    if last_msg:
+                        print(f"🔧 [TOOL RESULT]: {last_msg.content[:200]}...")
 
-        print("\n--- Orchestration Complete ---")
-
+        print(f"\n--- {variant.upper()} Orchestration Complete ---")
     except Exception as e:
         logger.error(f"System Crash: {e}")
 
@@ -84,17 +94,22 @@ def run_agent(user_intent: str) -> None:
 def run_system() -> None:
     dotenv.load_dotenv()
     
-    parser = argparse.ArgumentParser(description="IBN Monolithic Agent")
+    # Get default variant from environment or use 'decentralized'
+    default_variant = os.getenv("ARCH_VARIANT", "decentralized")
+    
+    parser = argparse.ArgumentParser(description="IBN Agent - Multi-Architecture System")
     parser.add_argument("--intent", type=str, help="Directly provide the user intent")
     parser.add_argument("--scenario", type=str, help="ID of the scenario to run (from scenarios.json)")
     parser.add_argument("--list", action="store_true", help="List available scenarios")
+    parser.add_argument("--variant", type=str, choices=["monolith", "decentralized"], 
+                        default=default_variant, help="Architecture variant to use (default: from ARCH_VARIANT env or 'decentralized')")
     
     args = parser.parse_args()
     scenarios = load_scenarios()
     
     user_intent = get_user_intent(args, scenarios)
     if user_intent:
-        run_agent(user_intent)
+        run_agent(user_intent, args.variant)
 
 
 if __name__ == "__main__":

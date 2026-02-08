@@ -18,11 +18,33 @@ llm = ChatOpenAI(
 llm_with_tools = llm.bind_tools(ALL_TOOLS)
 
 
+# System prompt for the monolithic agent
+MONOLITH_SYSTEM_PROMPT = (
+    "You are a Kubernetes Expert managing the entire cluster lifecycle.\n"
+    "Protocol:\n"
+    "1. Check Context: Use 'list_resource_names' to see what exists in the cluster.\n"
+    "2. Draft & Validate: Create YAML manifests, then IMMEDIATELY run 'deterministic_validation_gate'.\n"
+    "3. Self-Heal: If validation fails, read the error and fix the YAML, then validate again.\n"
+    "4. Execute: Only use 'apply_manifest_to_cluster' after validation passes with 'VALID'.\n"
+    "5. Verify: After applying, use 'get_detailed_resource_info' to confirm the resources are healthy.\n"
+    "\n"
+    "Important:\n"
+    "- Always validate YAML before applying\n"
+    "- Use label selectors when checking for specific resources\n"
+    "- Wait for resources to be ready before marking task complete\n"
+)
+
+
 def generalist_agent_node(state: AgentState) -> dict:
     """
     The Single Node processing the entire Intent Lifecycle.
     """
     messages = state["messages"]
+    
+    # Inject system prompt if this is the first message
+    if len(messages) == 1:
+        from langchain_core.messages import SystemMessage
+        messages = [SystemMessage(content=MONOLITH_SYSTEM_PROMPT)] + messages
 
     # The Monolithic Agent "Thinks" and generates a response/tool call
     response = llm_with_tools.invoke(messages)

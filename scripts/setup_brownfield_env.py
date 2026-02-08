@@ -88,6 +88,7 @@ def cleanup_brownfield_env():
         config.load_kube_config()
         apps_v1 = client.AppsV1Api()
         core_v1 = client.CoreV1Api()
+        net_v1 = client.NetworkingV1Api()
         ns = "default"
     except Exception as e:
         logger.error(f"❌ Failed to load K8s config: {e}")
@@ -120,6 +121,15 @@ def cleanup_brownfield_env():
 
     # Delete Service
     delete_service_if_exists(core_v1, "postgres-public-exposure", ns)
+
+    try:
+        policies = net_v1.list_namespaced_network_policy(ns)
+        for policy in policies.items:
+            name = policy.metadata.name
+            logger.info(f"🗑️  Deleting leftover NetworkPolicy: {name}")
+            net_v1.delete_namespaced_network_policy(name, ns)
+    except Exception as e:
+        logger.warning(f"⚠️  Could not clean up NetworkPolicies: {e}")
 
     logger.info("--- ✨ Cleanup Complete ---")
 

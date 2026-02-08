@@ -5,8 +5,8 @@ deprecated versions, and distraction resources to test the Agent's capabilities.
 
 import argparse
 from kubernetes import client, config
-from ibn_monolitic.config import logger
-from ibn_monolitic.k8s_utils import (
+from ibn_monolitic.common.config import logger
+from ibn_monolitic.common.k8s_utils import (
     create_deployment,
     create_pod,
     create_service,

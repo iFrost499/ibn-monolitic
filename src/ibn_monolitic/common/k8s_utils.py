@@ -6,7 +6,7 @@ Contains common functions for managing K8s resources during testing.
 import time
 from typing import Callable
 from kubernetes import client
-from ibn_monolitic.config import logger
+from ibn_monolitic.common.config import logger
 
 
 def wait_for_deletion(

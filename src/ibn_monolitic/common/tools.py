@@ -4,7 +4,7 @@ from typing import Literal
 import yaml
 from kubernetes import client, utils
 from langchain_core.tools import tool
-from ibn_monolitic.config import logger, k8s_api_client
+from ibn_monolitic.common.config import logger, k8s_api_client
 import subprocess
 
 
@@ -14,7 +14,8 @@ CONTEXT_SUPPORTED_RESOURCE_TYPES = Literal["pod", "pods", "service", "services",
 # --- Module 4: Detailed Resource Information Types ---
 DETAILED_INFO_SUPPORTED_RESOURCE_TYPES = Literal[
     "pod", "pods",
-    "deployment", "deployments"
+    "deployment", "deployments",
+    "service", "services"
 ]
 
 # --- Module 5: Resource Deletion Types ---
@@ -296,7 +297,31 @@ def get_detailed_resource_info(resource_type: DETAILED_INFO_SUPPORTED_RESOURCE_T
                         results.append(info)
                     except Exception as e:
                         results.append({"name": name, "error": str(e)})
-            
+            case "service" | "services":
+                for name in resource_names:
+                    try:
+                        svc = v1.read_namespaced_service(name, namespace)
+                        info = {
+                            "name": svc.metadata.name,
+                            "namespace": svc.metadata.namespace,
+                            "type": svc.spec.type,
+                            "clusterIP": svc.spec.cluster_ip,
+                            "ports": [
+                                {
+                                    "port": p.port,
+                                    "targetPort": p.target_port,
+                                    "protocol": p.protocol,
+                                    "nodePort": p.node_port if svc.spec.type == "NodePort" else "N/A",
+                                }
+                                for p in svc.spec.ports
+                            ],
+                            "selector": svc.spec.selector or {},
+                            "labels": svc.metadata.labels or {},
+                            "annotations": svc.metadata.annotations or {},
+                        }
+                        results.append(info)
+                    except Exception as e:
+                        results.append({"name": name, "error": str(e)})
             case _:
                 return f"Detailed info for {resource_type} not implemented."
         

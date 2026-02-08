@@ -1,8 +1,8 @@
 from langgraph.graph import StateGraph, END
 from langgraph.prebuilt import ToolNode
-from ibn_monolitic.state import AgentState
-from ibn_monolitic.agent import generalist_agent_node
-from ibn_monolitic.tools import ALL_TOOLS
+from ibn_monolitic.common.state import AgentState
+from ibn_monolitic.variants.monolith.agent import generalist_agent_node
+from ibn_monolitic.common.tools import ALL_TOOLS
 
 
 def should_continue(state: AgentState):

@@ -3,8 +3,8 @@ import os
 # CHANGE 1: Import the standard ChatOpenAI class
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import ToolMessage
-from ibn_monolitic.state import AgentState
-from ibn_monolitic.tools import ALL_TOOLS
+from ibn_monolitic.common.state import AgentState
+from ibn_monolitic.common.tools import ALL_TOOLS
 
 # CHANGE 2: Initialize standard OpenAI
 # We remove 'azure_deployment' and 'api_version'

@@ -2,8 +2,8 @@ import argparse
 import json
 from typing import Any
 from langchain_core.messages import HumanMessage
-from ibn_monolitic.graph import app
-from ibn_monolitic.config import logger
+from ibn_monolitic.variants.monolith.graph import app
+from ibn_monolitic.common.config import logger
 import dotenv
 
 def load_scenarios() -> list[dict[str, Any]]:

@@ -532,6 +532,32 @@ def delete_resource(resource_type: DELETE_SUPPORTED_RESOURCE_TYPES, resource_nam
         return f"ERROR: Failed to delete {resource_type} '{resource_name}': {str(e)}"
 
 
+# --- Module 6: Namespace Management ---
+@tool
+def create_namespace(namespace_name: str):
+    """
+    Creates a new namespace in the cluster.
+    
+    Args:
+        namespace_name: The name of the namespace to create.
+    """
+    logger.info(f"TOOL: Creating namespace '{namespace_name}'...")
+    
+    if not k8s_api_client:
+        return f"SUCCESS (SIMULATION): Namespace '{namespace_name}' created."
+        
+    v1 = client.CoreV1Api()
+    try:
+        ns = client.V1Namespace(metadata=client.V1ObjectMeta(name=namespace_name))
+        v1.create_namespace(ns)
+        return f"SUCCESS: Namespace '{namespace_name}' created."
+    except client.exceptions.ApiException as e:
+        if e.status == 409:
+            return f"INFO: Namespace '{namespace_name}' already exists."
+        return f"ERROR: Failed to create namespace: {e.reason}"
+    except Exception as e:
+        return f"ERROR: {str(e)}"
+
 # Export list for the Agent
 ALL_TOOLS = [
     list_resource_names,
@@ -539,4 +565,5 @@ ALL_TOOLS = [
     apply_manifest_to_cluster,
     get_detailed_resource_info,
     delete_resource,
+    create_namespace
 ]

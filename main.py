@@ -48,6 +48,9 @@ def run_agent(user_intent: str, variant: str) -> None:
     if variant == "monolith":
         from ibn_monolitic.variants.monolith.graph import app
         logger.info("🚀 Loaded Variant: MONOLITHIC (Variant A)")
+    elif variant == "hierarchical":
+        from ibn_monolitic.variants.hierarchical.graph import app
+        logger.info("🚀 Loaded Variant: HIERARCHICAL (Variant C)")
     else:
         from ibn_monolitic.variants.decentralized.graph import app
         logger.info("🚀 Loaded Variant: DECENTRALIZED (Variant B)")
@@ -58,7 +61,7 @@ def run_agent(user_intent: str, variant: str) -> None:
         "messages": [HumanMessage(content=user_intent)],
         "intent": user_intent,
         "validation_failures": 0,
-        "current_agent": "analysis"  # Start with analysis agent
+        "current_agent": "supervisor" if variant == "hierarchical" else "analysis"  # Start with analysis agent for decentralized
     }
 
     # 3. Execution Loop (Stream events)
@@ -66,7 +69,8 @@ def run_agent(user_intent: str, variant: str) -> None:
         for event in app.stream(initial_state):
             for node_name, value in event.items():
                 
-                if node_name in ["generalist_agent", "analysis", "manifest", "validation"]:
+                if node_name in ["generalist_agent", "analysis", "manifest", "validation", 
+                                "supervisor", "inspector", "operator", "architect", "troubleshooter"]:
                     last_msg = value['messages'][-1] if value.get('messages') else None
                     if last_msg:
                         # Show agent name based on variant
@@ -74,7 +78,12 @@ def run_agent(user_intent: str, variant: str) -> None:
                             "generalist_agent": "AGENT",
                             "analysis": "ANALYSIS AGENT",
                             "manifest": "MANIFEST GENERATOR",
-                            "validation": "VALIDATION AGENT"
+                            "validation": "VALIDATION AGENT",
+                            "supervisor": "SUPERVISOR",
+                            "inspector": "INSPECTOR",
+                            "operator": "OPERATOR",
+                            "architect": "ARCHITECT",
+                            "troubleshooter": "TROUBLESHOOTER"
                         }.get(node_name, node_name.upper())
                         
                         print(f"\n🤖 [{agent_label}]: {last_msg.content}")
@@ -101,7 +110,7 @@ def run_system() -> None:
     parser.add_argument("--intent", type=str, help="Directly provide the user intent")
     parser.add_argument("--scenario", type=str, help="ID of the scenario to run (from scenarios.json)")
     parser.add_argument("--list", action="store_true", help="List available scenarios")
-    parser.add_argument("--variant", type=str, choices=["monolith", "decentralized"], 
+    parser.add_argument("--variant", type=str, choices=["monolith", "decentralized", "hierarchical"], 
                         default=default_variant, help="Architecture variant to use (default: from ARCH_VARIANT env or 'decentralized')")
     
     args = parser.parse_args()

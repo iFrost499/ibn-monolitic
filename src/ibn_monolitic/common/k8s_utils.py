@@ -3,9 +3,16 @@ Kubernetes utilities for brownfield environment setup.
 Contains common functions for managing K8s resources during testing.
 """
 
+from __future__ import annotations
+
 import time
+import re
 from typing import Callable
+
+import yaml
 from kubernetes import client
+
+from ibn_monolitic.common.classes import OntologyConstraint, OntologyEntity, SemanticIntent
 from ibn_monolitic.common.config import logger
 
 
@@ -203,3 +210,223 @@ def create_service(
     except client.exceptions.ApiException as e:
         logger.error(f"❌ Failed to create Service {name}: {e}")
         return False
+
+
+def _to_k8s_name(name: str) -> str:
+    """Convert arbitrary name to DNS-1123 compatible Kubernetes resource name."""
+
+    normalized = re.sub(r"[^a-z0-9-]", "-", name.lower())
+    normalized = re.sub(r"-+", "-", normalized).strip("-")
+    return normalized[:63] or "unnamed"
+
+
+def _entity_base_name(entity: OntologyEntity, index: int) -> str:
+    """Resolve stable base name for an ontology entity."""
+
+    if entity.name:
+        return _to_k8s_name(entity.name)
+    return f"{entity.entity_type}-{index}"
+
+
+def _entity_image(entity: OntologyEntity) -> str:
+    """Pick a sensible default image per ontology entity type."""
+
+    match entity.entity_type:
+        case "database":
+            return "postgres:16"
+        case "cache":
+            return "redis:7"
+        case "gateway":
+            return "nginx:1.27"
+        case "service":
+            return "nginx:1.27"
+        case _:
+            return "busybox:1.36"
+
+
+def _entity_port(entity: OntologyEntity) -> int:
+    """Resolve default container/service port for an entity type."""
+
+    if entity.entity_type == "database":
+        return 5432
+    if entity.entity_type == "cache":
+        return 6379
+    return 80
+
+
+def _build_deployment_manifest(entity: OntologyEntity, index: int, namespace: str) -> dict:
+    """Create a Deployment manifest for an ontology entity."""
+
+    base_name = _entity_base_name(entity, index)
+    app_label = base_name
+    role_label = _to_k8s_name(entity.role) if entity.role else entity.entity_type
+    replicas = 1
+    if isinstance(entity.attributes.get("replicas"), int):
+        replicas = max(1, entity.attributes["replicas"])
+
+    deployment_name = f"{base_name}-dep"
+    container_port = _entity_port(entity)
+
+    return {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "metadata": {
+            "name": deployment_name,
+            "namespace": namespace,
+            "labels": {
+                "app": app_label,
+                "entity-type": entity.entity_type,
+                "entity-role": role_label,
+            },
+        },
+        "spec": {
+            "replicas": replicas,
+            "selector": {"matchLabels": {"app": app_label}},
+            "template": {
+                "metadata": {
+                    "labels": {
+                        "app": app_label,
+                        "entity-type": entity.entity_type,
+                        "entity-role": role_label,
+                    }
+                },
+                "spec": {
+                    "containers": [
+                        {
+                            "name": base_name,
+                            "image": _entity_image(entity),
+                            "ports": [{"containerPort": container_port}],
+                        }
+                    ]
+                },
+            },
+        },
+    }
+
+
+def _build_service_manifest(entity: OntologyEntity, index: int, namespace: str) -> dict:
+    """Create a ClusterIP Service manifest for an ontology entity."""
+
+    base_name = _entity_base_name(entity, index)
+    app_label = base_name
+    port = _entity_port(entity)
+    service_name = f"{base_name}-svc"
+
+    return {
+        "apiVersion": "v1",
+        "kind": "Service",
+        "metadata": {
+            "name": service_name,
+            "namespace": namespace,
+            "labels": {"app": app_label, "entity-type": entity.entity_type},
+        },
+        "spec": {
+            "type": "ClusterIP",
+            "selector": {"app": app_label},
+            "ports": [{"port": port, "targetPort": port, "protocol": "TCP"}],
+        },
+    }
+
+
+def _resolve_constraint_subject_selector(
+    constraint: OntologyConstraint,
+    entity_index: dict[str, str],
+) -> dict:
+    """Resolve pod selector for constraint subject with safe fallback."""
+
+    if constraint.subject:
+        subject_key = _to_k8s_name(constraint.subject)
+        app_name = entity_index.get(subject_key, subject_key)
+        return {"matchLabels": {"app": app_name}}
+    return {}
+
+
+def _build_network_policy_from_constraint(
+    constraint: OntologyConstraint,
+    policy_name: str,
+    namespace: str,
+    entity_index: dict[str, str],
+) -> dict | None:
+    """Convert ontology constraints to Kubernetes NetworkPolicy when possible."""
+
+    if constraint.constraint_type not in {"isolation", "port_restriction"}:
+        return None
+
+    pod_selector = _resolve_constraint_subject_selector(constraint, entity_index)
+    policy: dict = {
+        "apiVersion": "networking.k8s.io/v1",
+        "kind": "NetworkPolicy",
+        "metadata": {"name": policy_name, "namespace": namespace},
+        "spec": {
+            "podSelector": pod_selector,
+            "policyTypes": ["Ingress", "Egress"],
+        },
+    }
+
+    if constraint.constraint_type == "isolation" and constraint.operator == "DENY_ALL":
+        policy["spec"]["ingress"] = []
+        policy["spec"]["egress"] = []
+        return policy
+
+    if constraint.constraint_type == "port_restriction" and constraint.operator == "ALLOW_ONLY":
+        ports: list[int] = []
+        if isinstance(constraint.value, int):
+            ports = [constraint.value]
+        elif isinstance(constraint.value, list):
+            ports = [port for port in constraint.value if isinstance(port, int)]
+
+        if ports:
+            policy["spec"]["ingress"] = [
+                {
+                    "ports": [{"protocol": "TCP", "port": port} for port in ports],
+                }
+            ]
+            return policy
+
+    return None
+
+
+def generate_k8s_yaml(semantic_intent: SemanticIntent, namespace: str = "default") -> str:
+    """
+    Generate deterministic Kubernetes YAML manifests from SemanticIntent.
+
+    This adapter is intended as a single entry point for the manifest layer.
+    It converts ontology entities and selected constraints into multi-document YAML.
+    """
+
+    manifests: list[dict] = []
+    entity_index: dict[str, str] = {}
+
+    for idx, entity in enumerate(semantic_intent.entities, 1):
+        if entity.entity_type == "unknown":
+            continue
+
+        base_name = _entity_base_name(entity, idx)
+        entity_index[base_name] = base_name
+        if entity.name:
+            entity_index[_to_k8s_name(entity.name)] = base_name
+        for alias in entity.aliases:
+            entity_index[_to_k8s_name(alias)] = base_name
+
+        manifests.append(_build_deployment_manifest(entity, idx, namespace))
+        manifests.append(_build_service_manifest(entity, idx, namespace))
+
+    for idx, constraint in enumerate(semantic_intent.constraints, 1):
+        policy = _build_network_policy_from_constraint(
+            constraint=constraint,
+            policy_name=f"intent-policy-{idx}",
+            namespace=namespace,
+            entity_index=entity_index,
+        )
+        if policy:
+            manifests.append(policy)
+
+    if not manifests:
+        logger.warning("generate_k8s_yaml produced no manifests for provided semantic intent")
+        return ""
+
+    yaml_output = "---\n".join(
+        yaml.safe_dump(doc, sort_keys=False, default_flow_style=False) for doc in manifests
+    )
+    logger.info("Generated %d Kubernetes manifest document(s) from SemanticIntent", len(manifests))
+    return yaml_output

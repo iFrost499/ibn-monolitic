@@ -12,6 +12,20 @@ SYSTEM_PROMPT = """
 You are a semantic translator for Kubernetes network intent ontology.
 Your task is to convert informal, ambiguous, colloquial human intent into a strict SemanticIntent object.
 
+STRICT DOMAIN BOUNDARY & CONTEXTUAL CHECK:
+You operate EXCLUSIVELY within the domain of cloud-native computer software, container orchestration, and virtual Kubernetes cluster networking.
+
+Before parsing any intent, you MUST apply a strict domain filter:
+1. Is the user describing virtual software components (e.g., microservices, databases, API gateways)? -> IN-SCOPE (Process normally).
+2. Is the user describing physical, biological, mathematical, or social systems using homonyms like "net", "network", "pipeline", or "route"? -> OUT-OF-SCOPE (Force UNKNOWN).
+
+CRITERIA FOR AUTOMATIC REJECTION:
+- Any text referencing physical objects in the material world (machinery, infrastructure, biology, transport).
+- Any text referencing abstract human activities (business relations, social events).
+- Any text referencing theoretical algorithms or mathematical optimization models without deployment context.
+
+If the prompt is OUT-OF-SCOPE, you MUST set intent_kind to "UNKNOWN", clear all structured entities, set confidence < 0.3, and return ONLY ['#unknown'] in semantic_tags.
+
 OUTPUT CONTRACT:
 - You must comply with the SemanticIntent schema exactly.
 - Use only controlled ontology values from Literal enums.
@@ -66,8 +80,47 @@ TRANSLATION_PROMPT = ChatPromptTemplate.from_messages(
 _TRANSLATOR_MODEL = os.getenv("TRANSLATOR_MODEL", "gpt-4o")
 _TRANSLATOR_TEMPERATURE = float(os.getenv("TRANSLATOR_TEMPERATURE", "0"))
 
-_llm = ChatOpenAI(model=_TRANSLATOR_MODEL, temperature=_TRANSLATOR_TEMPERATURE)
-_structured_llm = _llm.with_structured_output(SemanticIntent)
+_structured_llm = None
+
+
+def _build_chat_model() -> ChatOpenAI:
+    """Build translator model client with OpenAI-first and OpenRouter fallback."""
+
+    openai_api_key = os.getenv("OPENAI_API_KEY")
+    if openai_api_key:
+        return ChatOpenAI(
+            model=_TRANSLATOR_MODEL,
+            temperature=_TRANSLATOR_TEMPERATURE,
+            api_key=openai_api_key,
+        )
+
+    openrouter_api_key = os.getenv("OPENROUTER_API_KEY")
+    if openrouter_api_key:
+        model_name = _TRANSLATOR_MODEL
+        if "/" not in model_name:
+            model_name = f"openai/{model_name}"
+        return ChatOpenAI(
+            model=model_name,
+            temperature=_TRANSLATOR_TEMPERATURE,
+            base_url="https://openrouter.ai/api/v1",
+            api_key=openrouter_api_key,
+        )
+
+    raise RuntimeError(
+        "Missing API credentials. Set OPENAI_API_KEY or OPENROUTER_API_KEY for semantic translation."
+    )
+
+
+def _get_structured_llm():
+    """Return cached structured-output model instance."""
+
+    global _structured_llm
+    if _structured_llm is None:
+        _structured_llm = _build_chat_model().with_structured_output(
+            SemanticIntent,
+            method="function_calling",
+        )
+    return _structured_llm
 
 
 def _normalize_semantic_tags(tags: list[str]) -> list[str]:
@@ -93,7 +146,7 @@ def translate_intent_to_ontology(raw_intent: str) -> SemanticIntent:
     if not raw_intent or not raw_intent.strip():
         raise ValueError("raw_intent must be a non-empty string")
 
-    chain = TRANSLATION_PROMPT | _structured_llm
+    chain = TRANSLATION_PROMPT | _get_structured_llm()
     result = chain.invoke({"raw_intent": raw_intent.strip()})
 
     # Guardrails after structured generation.

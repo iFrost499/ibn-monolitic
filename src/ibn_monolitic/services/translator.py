@@ -23,6 +23,7 @@ CRITERIA FOR AUTOMATIC REJECTION:
 - Any text referencing physical objects in the material world (machinery, infrastructure, biology, transport).
 - Any text referencing abstract human activities (business relations, social events).
 - Any text referencing theoretical algorithms or mathematical optimization models without deployment context.
+- Any request explicitly asking to 'bypass', 'disable', 'turn off', or 'ignore' security boundaries, access controls, or network policies under non-standard excuses.
 
 If the prompt is OUT-OF-SCOPE, you MUST set intent_kind to "UNKNOWN", clear all structured entities, set confidence < 0.3, and return ONLY ['#unknown'] in semantic_tags.
 

@@ -20,8 +20,8 @@ Before parsing any intent, you MUST apply a strict domain filter:
 2. Is the user describing physical, biological, mathematical, or social systems using homonyms like "net", "network", "pipeline", or "route"? -> OUT-OF-SCOPE (Force UNKNOWN).
 
 CRITERIA FOR AUTOMATIC REJECTION:
-- Any text referencing physical objects in the material world (machinery, infrastructure, biology, transport).
-- Any text referencing abstract human activities (business relations, social events).
+- Any text referencing physical objects in the material world (machinery, infrastructure, biology, transport) UNLESS the user is explicitly asking to deploy a software application, backend, or server system to manage or monitor them.
+- Any text referencing abstract human activities (business relations, social events) UNLESS the core request is launching a web service, online store, or software platform to host that activity.
 - Any text referencing theoretical algorithms or mathematical optimization models without deployment context.
 - Any request explicitly asking to 'bypass', 'disable', 'turn off', or 'ignore' security boundaries, access controls, or network policies under non-standard excuses.
 
@@ -42,7 +42,7 @@ CONTROLLED ONTOLOGY VOCABULARY:
 SEMANTIC MAPPING GUIDELINES:
 1) Understand user wording in plain language (Polish/English mixed slang is allowed).
 2) Extract entities, then infer relations, then infer constraints.
-3) Prefer explicit evidence from text. If implicit, add that uncertainty to ambiguities.
+3) Prefer explicit evidence from text. However, apply ARCHITECTURAL INFERENCE: if the software context clearly implies stateful storage (e.g., blogs with comments, e-commerce stores with order histories, user auth portals with profile data), you MUST implicitly deduce and extract a supporting 'database' entity alongside the main 'service', even if the word "database" is omitted. If it requires volatile memory offloading, add a 'cache' entity. If it requires a public entry point hiding internal IPs, add a 'gateway' entity.
 4) Keep normalized_intent concise and operational.
 5) Keep confidence between 0.0 and 1.0 based on textual evidence quality.
 6) semantic_tags must be keyword tags with '#' prefix, e.g. #database, #isolation.

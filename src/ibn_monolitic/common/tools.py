@@ -146,77 +146,91 @@ def deterministic_validation_gate(yaml_manifest: str):
 
 # --- Module 3: Execution Plane (Section 3.3.5) ---
 @tool
-def apply_manifest_to_cluster(yaml_manifest: str, namespace: str = "default"):
+def apply_manifest_to_cluster(yaml_manifest: str, namespace: str = "default") -> str:
     """
-    Applies a Kubernetes manifest to the cluster using server-side apply logic.
-    This function behaves like 'kubectl apply -f' - it creates resources if they don't exist,
-    or updates/patches them if they already exist.
+    Applies a Kubernetes manifest to the cluster using server-side apply logic via 'kubectl apply'.
     
-    IMPORTANT: Only call this AFTER 'deterministic_validation_gate' returns 'VALID'.
-    
+    IMPORTANT PREREQUISITES:
+    1. Only call this AFTER 'deterministic_validation_gate' returns 'VALID'.
+    2. NAMESPACE HANDLING: Specify the target namespace EXCLUSIVELY in the 
+       'namespace' argument of this function. DO NOT include 'metadata.namespace' inside 
+       the YAML manifest string itself. Hardcoding 'metadata.namespace' in the YAML manifest 
+       will cause namespace mismatch errors or route resources to the wrong namespace because 
+       this tool executes 'kubectl apply -f - -n <namespace>'.
+
     Args:
-        yaml_manifest: The Kubernetes manifest in YAML format as a string
-        namespace: The target namespace for namespaced resources (default: 'default')
+        yaml_manifest: The Kubernetes manifest in YAML format as a raw string. 
+                       Must NOT contain 'metadata.namespace'.
+        namespace: The target Kubernetes namespace for namespaced resources (default: 'default').
     
     Use Cases:
         - Creating new resources (Deployments, Services, ConfigMaps, Secrets, etc.)
-        - Updating existing resources:
-            * Scaling deployments (changing replica count)
-            * Updating container images
-            * Adding/modifying labels and annotations
-            * Changing resource limits and requests
-            * Modifying environment variables
-            * Updating service ports or selectors
+        - Updating existing resources (scaling deployments, updating images, modifying labels/annotations)
         - Declarative configuration management
     
-    Behavior:
-        - If the resource doesn't exist: Creates it
-        - If the resource exists: Merges changes with existing configuration (patch/update)
-        - Supports all Kubernetes resource types that kubectl supports
-    
     Returns:
-        Success message if resource was applied successfully, error message otherwise.
+        Success message listing applied resources and kubectl output, or a detailed error message.
     """
     logger.info("TOOL: Executing Manifest on Cluster...")
 
-    if not k8s_api_client:
-        return "SUCCESS (SIMULATION): Resource applied to cluster."
-
-    filename = "temp_manifest.yaml"
+    # 1. Pre-validate YAML structure and check for prohibited metadata.namespace
     try:
-        # Using a temp file is often more reliable for kubectl apply
-        with open(filename, "w") as f:
-            f.write(yaml_manifest)
+        docs = [doc for doc in yaml.safe_load_all(yaml_manifest) if doc]
+        if not docs:
+            return "VALIDATION ERROR: Provided YAML manifest is empty or contains no valid documents."
+        
+        resources_to_apply = []
+        for i, doc in enumerate(docs):
+            if not isinstance(doc, dict):
+                return f"VALIDATION ERROR: Document #{i+1} in manifest is not a valid YAML object."
+            
+            kind = doc.get("kind", "Unknown")
+            metadata = doc.get("metadata", {})
+            name = metadata.get("name", "unknown") if isinstance(metadata, dict) else "unknown"
+            
+            # Guardrail: Check if LLM included metadata.namespace inside the YAML
+            if isinstance(metadata, dict) and "namespace" in metadata:
+                manifest_ns = metadata["namespace"]
+                if manifest_ns != namespace:
+                    return (
+                        f"VALIDATION ERROR: Manifest contains 'metadata.namespace: {manifest_ns}', "
+                        f"which conflicts with tool argument 'namespace: {namespace}'. "
+                        f"Remove 'metadata.namespace' from the YAML manifest string and pass it exclusively in the 'namespace' argument."
+                    )
+            
+            resources_to_apply.append(f"{kind}/{name}")
 
+    except yaml.YAMLError as e:
+        return f"VALIDATION ERROR: Failed to parse YAML manifest: {str(e)}"
+    except Exception as e:
+        return f"VALIDATION ERROR: Unexpected error during manifest pre-validation: {str(e)}"
+
+    # 2. Execute kubectl apply via STDIN (Thread-safe, eliminates temp file collisions)
+    try:
         result = subprocess.run(
-            ["kubectl", "apply", "-f", filename, "-n", namespace],
+            ["kubectl", "apply", "-f", "-", "-n", namespace],
+            input=yaml_manifest,
             capture_output=True,
-            text=True
+            text=True,
+            check=False
         )
 
         if result.returncode != 0:
-            error_msg = result.stderr.strip()
-            return f"RUNTIME ERROR: kubectl apply failed:\n{error_msg}"
+            error_msg = result.stderr.strip() or result.stdout.strip()
+            return f"RUNTIME ERROR: kubectl apply failed with exit code {result.returncode}:\n{error_msg}"
+
+        resources_str = ", ".join(resources_to_apply)
+        kubectl_output = result.stdout.strip()
         
-        # Parse the manifest to identify what was applied
-        resources_applied = []
-        for doc in yaml.safe_load_all(yaml_manifest):
-            if doc:
-                kind = doc.get("kind", "Unknown")
-                name = doc.get("metadata", {}).get("name", "unknown")
-                resources_applied.append(f"{kind}/{name}")
-        
-        resources_str = ", ".join(resources_applied)
-        return f"SUCCESS: Resource(s) successfully applied to Kubernetes API: {resources_str}\nOutput: {result.stdout.strip()}"
+        return (
+            f"SUCCESS: Resource(s) successfully applied to namespace '{namespace}': {resources_str}\n"
+            f"kubectl output:\n{kubectl_output}"
+        )
+
+    except FileNotFoundError:
+        return "RUNTIME ERROR: 'kubectl' binary not found in system PATH."
     except Exception as e:
-        return f"RUNTIME ERROR: API Server rejected request. {str(e)}"
-    finally:
-        # Always cleanup the temp file
-        if os.path.exists(filename):
-            try:
-                os.remove(filename)
-            except Exception:
-                pass  # Ignore cleanup errors
+        return f"RUNTIME ERROR: Unexpected system error while applying manifest: {str(e)}"
 
 
 # --- Module 4: Detailed Resource Information ---

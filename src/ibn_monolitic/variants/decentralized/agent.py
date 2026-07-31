@@ -2,9 +2,9 @@ import os
 from langchain_openai import ChatOpenAI
 from ibn_monolitic.common.tools import ALL_TOOLS
 
-# Core LLM - GPT-4o for high reasoning capability
+# Core LLM
 llm = ChatOpenAI(
-    model="openai/gpt-4o-mini",
+    model="openai/gpt-5.4-mini",
     base_url="https://openrouter.ai/api/v1",
     api_key=os.environ["OPENROUTER_API_KEY"],
 )
@@ -35,6 +35,11 @@ MANIFEST_PROMPT = (
     "- Ensure correct syntax, labels, selectors, and resource specifications\n"
     "- Create Deployments, Services, ConfigMaps, Secrets, NetworkPolicies as needed\n"
     "- Make sure all fields are properly formatted and indented\n"
+    "\n"
+    "CRITICAL CONTAINER IMAGE RESOLUTION RULES:\n"
+    "- Use exact images specified in the user intent if provided (e.g., 'postgres:16-alpine').\n"
+    "- NEVER hallucinate fake registry paths or placeholder names ending with '-image'.\n"
+    "- IF NO IMAGE IS SPECIFIED for a component, strictly apply default lightweight, real public Docker Hub fallbacks\n"
     "\n"
     "CRITICAL: You ONLY create YAML. You do NOT apply or validate.\n"
     "NEVER call: list_resource_names, get_detailed_resource_info, apply_manifest_to_cluster\n"

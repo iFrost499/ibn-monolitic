@@ -9,7 +9,7 @@ from ibn_monolitic.common.tools import ALL_TOOLS
 # CHANGE 2: Initialize standard OpenAI
 # We remove 'azure_deployment' and 'api_version'
 llm = ChatOpenAI(
-    model="openai/gpt-4o-mini",
+    model="openai/gpt-5.4-mini",
     base_url="https://openrouter.ai/api/v1",
     api_key=os.environ["OPENROUTER_API_KEY"],
 )
@@ -28,10 +28,16 @@ MONOLITH_SYSTEM_PROMPT = (
     "4. Execute: Only use 'apply_manifest_to_cluster' after validation passes with 'VALID'.\n"
     "5. Verify: After applying, use 'get_detailed_resource_info' to confirm the resources are healthy.\n"
     "\n"
+    "CRITICAL CONTAINER IMAGE RESOLUTION RULES:\n"
+    "- Use exact images specified in the user intent if provided (e.g., 'postgres:16-alpine').\n"
+    "- NEVER hallucinate fake registry paths or placeholder names ending with '-image'.\n"
+    "- IF NO IMAGE IS SPECIFIED for a component, strictly apply default lightweight, real public Docker Hub fallbacks\n"
+    "\n"
     "Important:\n"
     "- Always validate YAML before applying\n"
     "- Use label selectors when checking for specific resources\n"
     "- Wait for resources to be ready before marking task complete\n"
+    "- If resources already exist, patch or gracefully re-apply them instead of entering infinite deletion-reapplication loops.\n"
 )
 
 

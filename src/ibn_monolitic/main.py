@@ -8,7 +8,6 @@ from langchain_core.messages import HumanMessage
 
 from ibn_monolitic.common.classes import SemanticIntent
 from ibn_monolitic.common.config import logger
-from ibn_monolitic.common.k8s_utils import generate_k8s_yaml
 from ibn_monolitic.services.translator import translate_intent_to_ontology
 
 

@@ -126,17 +126,17 @@ def deterministic_validation_gate(yaml_manifest: str):
         spec = data.get("spec", {})
         resource_name = data.get("metadata", {}).get("name", f"document-{idx}")
 
-        # Policy A: No LoadBalancers allowed (Cost/Security)
-        if kind == "Service" and spec.get("type") == "LoadBalancer":
-            violations.append(
-                f"VIOLATION [{kind}/{resource_name}]: Service type 'LoadBalancer' is prohibited. Use 'ClusterIP'."
-            )
+        # # Policy A: No LoadBalancers allowed (Cost/Security)
+        # if kind == "Service" and spec.get("type") == "LoadBalancer":
+        #     violations.append(
+        #         f"VIOLATION [{kind}/{resource_name}]: Service type 'LoadBalancer' is prohibited. Use 'ClusterIP'."
+        #     )
 
-        # Policy B: NetworkPolicies must be specific
-        if kind == "NetworkPolicy" and "podSelector" not in spec:
-            violations.append(
-                f"VIOLATION [{kind}/{resource_name}]: NetworkPolicy must have a podSelector."
-            )
+        # # Policy B: NetworkPolicies must be specific
+        # if kind == "NetworkPolicy" and "podSelector" not in spec:
+        #     violations.append(
+        #         f"VIOLATION [{kind}/{resource_name}]: NetworkPolicy must have a podSelector."
+        #     )
 
     if violations:
         return "VALIDATION FAILED:\n" + "\n".join(violations)

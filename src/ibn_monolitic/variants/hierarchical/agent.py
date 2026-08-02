@@ -12,7 +12,7 @@ from ibn_monolitic.common.tools import (
 
 # Core LLM
 llm = ChatOpenAI(
-    model="openai/gpt-4o-mini",
+    model="openai/gpt-5.4-mini",
     base_url="https://openrouter.ai/api/v1",
     api_key=os.environ["OPENROUTER_API_KEY"],
 )

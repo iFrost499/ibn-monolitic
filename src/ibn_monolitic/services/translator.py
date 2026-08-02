@@ -7,6 +7,8 @@ from langchain_openai import ChatOpenAI
 
 from ibn_monolitic.common.classes import SemanticIntent
 from ibn_monolitic.common.config import logger
+from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
+from pydantic import ValidationError
 
 SYSTEM_PROMPT = """
 You are a semantic translator for Kubernetes network intent ontology.
@@ -68,20 +70,9 @@ QUALITY BAR:
 - Do not hallucinate resource names not grounded in the input.
 """.strip()
 
-TRANSLATION_PROMPT = ChatPromptTemplate.from_messages(
-    [
-        ("system", SYSTEM_PROMPT),
-        (
-            "human",
-            "Translate the following user intent into SemanticIntent:\n\n{raw_intent}",
-        ),
-    ]
-)
 
-_TRANSLATOR_MODEL = os.getenv("TRANSLATOR_MODEL", "gpt-4o")
+_TRANSLATOR_MODEL = os.getenv("TRANSLATOR_MODEL", "gpt-5.4-mini")
 _TRANSLATOR_TEMPERATURE = float(os.getenv("TRANSLATOR_TEMPERATURE", "0"))
-
-_structured_llm = None
 
 
 def _build_chat_model() -> ChatOpenAI:
@@ -114,13 +105,13 @@ def _build_chat_model() -> ChatOpenAI:
 
 def _get_structured_llm():
     """Return cached structured-output model instance."""
-
-    global _structured_llm
-    if _structured_llm is None:
-        _structured_llm = _build_chat_model().with_structured_output(
-            SemanticIntent,
-            method="function_calling",
-        )
+    _structured_llm = _build_chat_model().with_structured_output(
+        SemanticIntent,
+        method="function_calling",
+    ).with_retry(
+        retry_if_exception_type=(ValidationError,),
+        stop_after_attempt=3
+    )
     return _structured_llm
 
 
@@ -147,8 +138,12 @@ def translate_intent_to_ontology(raw_intent: str) -> SemanticIntent:
     if not raw_intent or not raw_intent.strip():
         raise ValueError("raw_intent must be a non-empty string")
 
-    chain = TRANSLATION_PROMPT | _get_structured_llm()
-    result = chain.invoke({"raw_intent": raw_intent.strip()})
+    messages = [
+        SystemMessage(content=SYSTEM_PROMPT),
+        HumanMessage(content=f"Translate the following user intent into SemanticIntent:\n\n{raw_intent.strip()}")
+    ]
+
+    result = _get_structured_llm().invoke(messages)
 
     # Guardrails after structured generation.
     result.raw_intent = raw_intent.strip()

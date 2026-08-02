@@ -1,3 +1,4 @@
+import re
 from typing import Literal
 from langgraph.graph import StateGraph, END
 from langgraph.prebuilt import ToolNode
@@ -25,6 +26,40 @@ def supervisor_node(state: AgentState):
     messages = [SystemMessage(content=SUPERVISOR_PROMPT)] + state["messages"]
     response = supervisor_llm.invoke(messages)
     return {"messages": [response], "current_agent": "supervisor"}
+
+def supervisor_node(state: AgentState):
+    """The Supervisor - Plan, Delegate, and Clarify via CLI input."""
+    # Track local message state for the interaction loop
+    current_messages = list(state["messages"])
+
+    while True:
+        # Prompt Supervisor with system context and full current history
+        prompt_messages = [SystemMessage(content=SUPERVISOR_PROMPT)] + current_messages
+        response = supervisor_llm.invoke(prompt_messages)
+        
+        # Check if Supervisor is requesting human input
+        if "ASK_HUMAN:" in response.content:
+            # Cleanly extract all content after ASK_HUMAN: (handles multi-line or numbered questions)
+            match = re.search(r"ASK_HUMAN:\s*(.*)", response.content, re.DOTALL)
+            question = match.group(1).strip() if match else response.content
+            
+            # 1. Prompt user via CLI stdin
+            print(f"\n[Supervisor Clarification Required]:\n{question}")
+            user_answer = input("\n> ")
+
+            # 2. Append both the question message and user response to internal state
+            current_messages.append(response)
+            current_messages.append(HumanMessage(content=f"User response: {user_answer}"))
+
+            # 3. Continue loop -> Re-invoke Supervisor to see if it needs anything else or can now plan
+            continue
+
+        # If no ASK_HUMAN: present, Supervisor is ready to plan/delegate
+        current_messages.append(response)
+        break
+
+    # Return updated message state back to LangGraph
+    return {"messages": current_messages, "current_agent": "supervisor"}
 
 def inspector_node(state: AgentState):
     """The Inspector - Read Only."""

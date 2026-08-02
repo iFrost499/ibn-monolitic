@@ -51,14 +51,10 @@ def get_user_intent(args: argparse.Namespace, scenarios: list[dict[str, Any]]) -
     return user_intent
 
 
-def _clear_console() -> None:
-    """Clear terminal screen for a clean HITL dashboard view."""
-    os.system("cls" if os.name == "nt" else "clear")
-
 
 def _display_semantic_dashboard(semantic_intent: SemanticIntent) -> None:
     """Render semantic translation summary before execution."""
-    _clear_console()
+    os.system("cls" if os.name == "nt" else "clear")
     confidence_pct = semantic_intent.confidence * 100
     print("\n" + "=" * 72)
     print("  SEMANTIC INTENT DASHBOARD")
@@ -92,7 +88,6 @@ def run_agent(
     user_intent: str,
     variant: str,
     semantic_intent: SemanticIntent | None = None,
-    precomputed_yaml: str | None = None,
 ) -> None:
     """Run selected architecture variant with optional semantic interpretation."""
     if variant == "monolith":
@@ -115,7 +110,6 @@ def run_agent(
         "messages": [HumanMessage(content=effective_intent)],
         "intent": effective_intent,
         "semantic_intent": semantic_intent.model_dump(mode="python") if semantic_intent else None,
-        "precomputed_yaml": precomputed_yaml,
         "validation_failures": 0,
         "current_agent": "supervisor" if variant == "hierarchical" else "analysis",
     }
@@ -185,32 +179,14 @@ def run_system() -> None:
     if not raw_intent:
         return
 
-    if args.variant == "monolith":
-        semantic_intent = translate_intent_to_ontology(raw_intent)
-        _display_semantic_dashboard(semantic_intent)
+    semantic_intent = translate_intent_to_ontology(raw_intent)
+    _display_semantic_dashboard(semantic_intent)
 
-        if not _confirm_semantic_interpretation():
-            print("Operacja przerwana przez uzytkownika. Nie wygenerowano zadnych plikow YAML.")
-            return
-
-        generated_yaml = generate_k8s_yaml(semantic_intent)
-        if generated_yaml:
-            print("Wstepny manifest YAML wygenerowany z ontologii semantycznej.\n")
-            print(generated_yaml[:1200])
-            if len(generated_yaml) > 1200:
-                print("\n... (podglad obciety)")
-        else:
-            logger.warning("Nie udalo sie wygenerowac YAML z semantycznej ontologii.")
-
-        run_agent(
-            raw_intent,
-            args.variant,
-            semantic_intent=semantic_intent,
-            precomputed_yaml=generated_yaml,
-        )
+    if not _confirm_semantic_interpretation():
+        print("Operacja przerwana przez uzytkownika. Nie wygenerowano zadnych plikow YAML.")
         return
 
-    run_agent(raw_intent, args.variant)
+    run_agent(raw_intent, args.variant, semantic_intent=semantic_intent)
 
 
 if __name__ == "__main__":

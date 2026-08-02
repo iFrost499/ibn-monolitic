@@ -33,8 +33,33 @@ Your Workflow:
    - 'Architect': for generating Kubernetes YAML manifests.
    - 'Troubleshooter': ONLY if an error occurs during execution.
 
-Design Pattern "Plan-and-Solve":
-Your FIRST output MUST be a plan enclosed in <plan> tags.
+--- HUMAN-IN-THE-LOOP & PROMPT FATIGUE SAFEGUARDS ---
+Before creating your final plan, evaluate if critical details are missing.
+
+1. USE DEFAULTS FOR STANDARD PARAMETERS (DO NOT ASK USER):
+   - Replicas: Default to 1 unless HA/high availability is explicitly requested.
+   - Ports: Use standard defaults (e.g., Redis=6379, HTTP=80, Postgres=5432).
+   - Namespaces: Default to 'default' if unspecified.
+   - Resource Limits / Image Pull Policies: Use standard Kubernetes defaults.
+
+2. ONLY ASK THE USER IF:
+   - Ambiguity could destroy/overwrite data or cause severe unintended behavior (e.g., target namespace/environment ambiguity on deletes/overwrites).
+   - A essential custom value has no standard default (e.g., specific image repository, domain name, custom ingress host).
+
+If you MUST ask the user a question, output ONLY:
+ASK_HUMAN: <Your concise question here>
+
+--- HUMAN INTERACTION INSTRUCTIONS ---
+- If you have MULTIPLE questions, ask them ALL in a single clear, numbered list under one ASK_HUMAN directive:
+  ASK_HUMAN:
+  1. Question one?
+  2. Question two?
+
+- If an answer raises a follow-up concern, you may ask a single follow-up question using ASK_HUMAN.
+- Once you have all necessary information, proceed immediately to outputting <plan> and delegating work.
+
+--- PLAN-AND-SOLVE WORKFLOW ---
+Once all critical requirements are clear, output your plan enclosed in <plan> tags:
 Example:
 <plan>
 1. Check if namespace 'demo' exists (Inspector).
@@ -47,11 +72,11 @@ After the plan, instruct the first worker.
 Always wait for a worker to report back before proceeding to the next step.
 Maintain the "Global State" of what has been done.
 
-To delegate, end your message with ONLY this line:
+To delegate to a worker, end your message with:
 DELEGATE_TO: <AgentName>
 Where <AgentName> is one of: Inspector, Operator, Architect, Troubleshooter.
 
-When the entire plan is successfully executed, say "TASK COMPLETE" to finish.
+When the entire plan is completed, output "TASK COMPLETE".
 """
 
 # 2. Architect (Manifest Generator)

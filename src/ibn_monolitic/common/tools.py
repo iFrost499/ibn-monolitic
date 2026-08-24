@@ -9,14 +9,31 @@ import subprocess
 
 
 # --- Module 1: Contextual Knowledge Base (RAG) ---
-CONTEXT_SUPPORTED_RESOURCE_TYPES = Literal["pod", "pods", "service", "services", "deployment", "deployments", "networkpolicy", "networkpolicies"]
+CONTEXT_SUPPORTED_RESOURCE_TYPES = Literal[
+    "pod", "pods",
+    "service", "services",
+    "deployment", "deployments",
+    "networkpolicy", "networkpolicies",
+    "secret", "secrets",
+    "configmap", "configmaps",
+    "namespace", "namespaces",
+    "replicaset", "replicasets", "rs",
+    "statefulset", "statefulsets",
+    "daemonset", "daemonsets",
+]
 
 # --- Module 4: Detailed Resource Information Types ---
 DETAILED_INFO_SUPPORTED_RESOURCE_TYPES = Literal[
     "pod", "pods",
     "deployment", "deployments",
     "service", "services",
-    "networkpolicy", "networkpolicies"
+    "networkpolicy", "networkpolicies",
+    "secret", "secrets",
+    "configmap", "configmaps",
+    "namespace", "namespaces",
+    "replicaset", "replicasets", "rs",
+    "statefulset", "statefulsets",
+    "daemonset", "daemonsets",
 ]
 
 # --- Module 5: Resource Deletion Types ---
@@ -60,7 +77,7 @@ def list_resource_names(resource_type: CONTEXT_SUPPORTED_RESOURCE_TYPES, namespa
     apps_v1 = client.AppsV1Api()
     try:
         resource_type_lower = resource_type.lower()
-        
+
         match resource_type_lower:
             case "pod" | "pods":
                 ret = v1.list_namespaced_pod(namespace, label_selector=label_selector)
@@ -68,29 +85,73 @@ def list_resource_names(resource_type: CONTEXT_SUPPORTED_RESOURCE_TYPES, namespa
                 if label_selector:
                     return f"Existing Pods in {namespace} matching '{label_selector}': {', '.join(names) if names else 'none'}"
                 return f"Existing Pods in {namespace}: {', '.join(names) if names else 'none'}"
-            
+
             case "service" | "services":
                 ret = v1.list_namespaced_service(namespace, label_selector=label_selector)
                 names = [i.metadata.name for i in ret.items]
                 if label_selector:
                     return f"Existing Services in {namespace} matching '{label_selector}': {', '.join(names) if names else 'none'}"
                 return f"Existing Services in {namespace}: {', '.join(names) if names else 'none'}"
-            
+
             case "deployment" | "deployments":
                 ret = apps_v1.list_namespaced_deployment(namespace, label_selector=label_selector)
                 names = [i.metadata.name for i in ret.items]
                 if label_selector:
                     return f"Existing Deployments in {namespace} matching '{label_selector}': {', '.join(names) if names else 'none'}"
                 return f"Existing Deployments in {namespace}: {', '.join(names) if names else 'none'}"
+
             case "networkpolicy" | "networkpolicies":
                 ret = client.NetworkingV1Api().list_namespaced_network_policy(namespace, label_selector=label_selector)
                 names = [i.metadata.name for i in ret.items]
                 if label_selector:
                     return f"Existing NetworkPolicies in {namespace} matching '{label_selector}': {', '.join(names) if names else 'none'}"
                 return f"Existing NetworkPolicies in {namespace}: {', '.join(names) if names else 'none'}"
+
+            case "secret" | "secrets":
+                ret = v1.list_namespaced_secret(namespace, label_selector=label_selector)
+                names = [i.metadata.name for i in ret.items]
+                if label_selector:
+                    return f"Existing Secrets in {namespace} matching '{label_selector}': {', '.join(names) if names else 'none'}"
+                return f"Existing Secrets in {namespace}: {', '.join(names) if names else 'none'}"
+
+            case "configmap" | "configmaps":
+                ret = v1.list_namespaced_config_map(namespace, label_selector=label_selector)
+                names = [i.metadata.name for i in ret.items]
+                if label_selector:
+                    return f"Existing ConfigMaps in {namespace} matching '{label_selector}': {', '.join(names) if names else 'none'}"
+                return f"Existing ConfigMaps in {namespace}: {', '.join(names) if names else 'none'}"
+
+            case "namespace" | "namespaces":
+                ret = v1.list_namespace(label_selector=label_selector)
+                names = [i.metadata.name for i in ret.items]
+                if label_selector:
+                    return f"Existing Namespaces matching '{label_selector}': {', '.join(names) if names else 'none'}"
+                return f"Existing Namespaces: {', '.join(names) if names else 'none'}"
+
+            case "replicaset" | "replicasets" | "rs":
+                ret = apps_v1.list_namespaced_replica_set(namespace, label_selector=label_selector)
+                names = [i.metadata.name for i in ret.items]
+                if label_selector:
+                    return f"Existing ReplicaSets in {namespace} matching '{label_selector}': {', '.join(names) if names else 'none'}"
+                return f"Existing ReplicaSets in {namespace}: {', '.join(names) if names else 'none'}"
+
+            case "statefulset" | "statefulsets":
+                ret = apps_v1.list_namespaced_stateful_set(namespace, label_selector=label_selector)
+                names = [i.metadata.name for i in ret.items]
+                if label_selector:
+                    return f"Existing StatefulSets in {namespace} matching '{label_selector}': {', '.join(names) if names else 'none'}"
+                return f"Existing StatefulSets in {namespace}: {', '.join(names) if names else 'none'}"
+
+            case "daemonset" | "daemonsets":
+                ret = apps_v1.list_namespaced_daemon_set(namespace, label_selector=label_selector)
+                names = [i.metadata.name for i in ret.items]
+                if label_selector:
+                    return f"Existing DaemonSets in {namespace} matching '{label_selector}': {', '.join(names) if names else 'none'}"
+                return f"Existing DaemonSets in {namespace}: {', '.join(names) if names else 'none'}"
+
             case _:
                 return f"Context retrieval for {resource_type} not implemented."
-        
+
     except Exception as e:
         return f"Error fetching context: {str(e)}"
 
@@ -258,7 +319,7 @@ def get_detailed_resource_info(resource_type: DETAILED_INFO_SUPPORTED_RESOURCE_T
     
     try:
         resource_type_lower = resource_type.lower()
-        
+
         match resource_type_lower:
             case "pod" | "pods":
                 for name in resource_names:
@@ -288,7 +349,7 @@ def get_detailed_resource_info(resource_type: DETAILED_INFO_SUPPORTED_RESOURCE_T
                         results.append(info)
                     except Exception as e:
                         results.append({"name": name, "error": str(e)})
-            
+
             case "deployment" | "deployments":
                 for name in resource_names:
                     try:
@@ -325,6 +386,7 @@ def get_detailed_resource_info(resource_type: DETAILED_INFO_SUPPORTED_RESOURCE_T
                         results.append(info)
                     except Exception as e:
                         results.append({"name": name, "error": str(e)})
+
             case "service" | "services":
                 for name in resource_names:
                     try:
@@ -398,9 +460,144 @@ def get_detailed_resource_info(resource_type: DETAILED_INFO_SUPPORTED_RESOURCE_T
                         results.append(info)
                     except Exception as e:
                         results.append({"name": name, "error": str(e)})
+
+            case "secret" | "secrets":
+                for name in resource_names:
+                    try:
+                        secret = v1.read_namespaced_secret(name, namespace)
+                        info = {
+                            "name": secret.metadata.name,
+                            "namespace": secret.metadata.namespace,
+                            "type": secret.type,
+                            "immutable": secret.immutable,
+                            "labels": secret.metadata.labels or {},
+                            "annotations": secret.metadata.annotations or {},
+                            "dataKeys": list(secret.data.keys()) if secret.data else [],
+                        }
+                        results.append(info)
+                    except Exception as e:
+                        results.append({"name": name, "error": str(e)})
+
+            case "configmap" | "configmaps":
+                for name in resource_names:
+                    try:
+                        configmap = v1.read_namespaced_config_map(name, namespace)
+                        info = {
+                            "name": configmap.metadata.name,
+                            "namespace": configmap.metadata.namespace,
+                            "labels": configmap.metadata.labels or {},
+                            "annotations": configmap.metadata.annotations or {},
+                            "data": configmap.data or {},
+                            "binaryData": {k: "<binary>" for k in (configmap.binary_data or {})},
+                        }
+                        results.append(info)
+                    except Exception as e:
+                        results.append({"name": name, "error": str(e)})
+
+            case "namespace" | "namespaces":
+                for name in resource_names:
+                    try:
+                        ns = v1.read_namespace(name)
+                        info = {
+                            "name": ns.metadata.name,
+                            "status": ns.status.phase if ns.status else None,
+                            "labels": ns.metadata.labels or {},
+                            "annotations": ns.metadata.annotations or {},
+                            "creationTimestamp": ns.metadata.creation_timestamp,
+                        }
+                        results.append(info)
+                    except Exception as e:
+                        results.append({"name": name, "error": str(e)})
+
+            case "replicaset" | "replicasets" | "rs":
+                for name in resource_names:
+                    try:
+                        rs = apps_v1.read_namespaced_replica_set(name, namespace)
+                        info = {
+                            "name": rs.metadata.name,
+                            "namespace": rs.metadata.namespace,
+                            "replicas": {
+                                "desired": rs.spec.replicas,
+                                "current": rs.status.replicas or 0,
+                                "ready": rs.status.ready_replicas or 0,
+                                "available": getattr(rs.status, "available_replicas", None) or 0,
+                            },
+                            "labels": rs.metadata.labels or {},
+                            "annotations": rs.metadata.annotations or {},
+                            "selector": rs.spec.selector.match_labels or {},
+                            "containers": [
+                                {
+                                    "name": c.name,
+                                    "image": c.image,
+                                    "ports": [{"containerPort": p.container_port, "protocol": p.protocol} for p in (c.ports or [])],
+                                }
+                                for c in rs.spec.template.spec.containers
+                            ],
+                        }
+                        results.append(info)
+                    except Exception as e:
+                        results.append({"name": name, "error": str(e)})
+
+            case "statefulset" | "statefulsets":
+                for name in resource_names:
+                    try:
+                        sts = apps_v1.read_namespaced_stateful_set(name, namespace)
+                        info = {
+                            "name": sts.metadata.name,
+                            "namespace": sts.metadata.namespace,
+                            "replicas": {
+                                "desired": sts.spec.replicas,
+                                "current": getattr(sts.status, "current_replicas", None) or 0,
+                                "ready": sts.status.ready_replicas or 0,
+                                "available": getattr(sts.status, "available_replicas", None) or 0,
+                            },
+                            "labels": sts.metadata.labels or {},
+                            "annotations": sts.metadata.annotations or {},
+                            "selector": sts.spec.selector.match_labels or {},
+                            "containers": [
+                                {
+                                    "name": c.name,
+                                    "image": c.image,
+                                    "ports": [{"containerPort": p.container_port, "protocol": p.protocol} for p in (c.ports or [])],
+                                }
+                                for c in sts.spec.template.spec.containers
+                            ],
+                        }
+                        results.append(info)
+                    except Exception as e:
+                        results.append({"name": name, "error": str(e)})
+
+            case "daemonset" | "daemonsets":
+                for name in resource_names:
+                    try:
+                        ds = apps_v1.read_namespaced_daemon_set(name, namespace)
+                        info = {
+                            "name": ds.metadata.name,
+                            "namespace": ds.metadata.namespace,
+                            "currentNumberScheduled": ds.status.current_number_scheduled or 0,
+                            "desiredNumberScheduled": ds.status.desired_number_scheduled or 0,
+                            "numberReady": ds.status.number_ready or 0,
+                            "numberAvailable": ds.status.number_available or 0,
+                            "numberUnavailable": ds.status.number_unavailable or 0,
+                            "labels": ds.metadata.labels or {},
+                            "annotations": ds.metadata.annotations or {},
+                            "selector": ds.spec.selector.match_labels or {},
+                            "containers": [
+                                {
+                                    "name": c.name,
+                                    "image": c.image,
+                                    "ports": [{"containerPort": p.container_port, "protocol": p.protocol} for p in (c.ports or [])],
+                                }
+                                for c in ds.spec.template.spec.containers
+                            ],
+                        }
+                        results.append(info)
+                    except Exception as e:
+                        results.append({"name": name, "error": str(e)})
+
             case _:
                 return f"Detailed info for {resource_type} not implemented."
-        
+
         # Format the results as a readable string
         output = []
         for res in results:
@@ -408,9 +605,9 @@ def get_detailed_resource_info(resource_type: DETAILED_INFO_SUPPORTED_RESOURCE_T
                 output.append(f"❌ {res['name']}: {res['error']}")
             else:
                 output.append(yaml.dump(res, default_flow_style=False, sort_keys=False))
-        
+
         return "\n---\n".join(output)
-    
+
     except Exception as e:
         return f"Error fetching detailed info: {str(e)}"
 
@@ -572,6 +769,313 @@ def create_namespace(namespace_name: str):
     except Exception as e:
         return f"ERROR: {str(e)}"
 
+@tool
+def get_logs(namespace: str, pod_name: str):
+    """
+    Retrieves logs from a specified pod in the cluster.
+    
+    Args:
+        namespace: The namespace where the pod is located.
+        pod_name: The name of the pod to retrieve logs from.
+    """
+    logger.info(f"TOOL: Retrieving logs from pod '{pod_name}' in namespace '{namespace}'...")
+    
+    if not k8s_api_client:
+        return f"SUCCESS (SIMULATION): Logs retrieved from pod '{pod_name}' in namespace '{namespace}'."
+        
+    v1 = client.CoreV1Api()
+    try:
+        logs = v1.read_namespaced_pod_log(pod_name, namespace)
+        return f"SUCCESS: Logs retrieved from pod '{pod_name}' in namespace '{namespace}':\n{logs}"
+    except client.exceptions.ApiException as e:
+        return f"ERROR: Failed to retrieve logs from pod '{pod_name}': {e.reason}"
+    except Exception as e:
+        return f"ERROR: {str(e)}"
+
+@tool
+def get_workload_statuses(namespace: str = "default") -> dict:
+    """Returns the comprehensive health, phase, readiness, restart counts,
+    and routing state for all workloads, network, and storage resources in a namespace.
+    
+    Args:
+        namespace: The Kubernetes namespace to inspect (default: 'default').
+    """
+    logger.info(f"TOOL: Retrieving full workload statuses in namespace '{namespace}'...")
+
+    if not k8s_api_client:
+        return {
+            "status": "SUCCESS (SIMULATION)",
+            "namespace": namespace,
+            "pods": [
+                {
+                    "name": "catalog-db-0",
+                    "phase": "Running",
+                    "ready": "1/1",
+                    "restart_count": 0,
+                    "status_reason": "Running",
+                }
+            ],
+            "deployments": [
+                {"name": "storefront-ui", "desired": 1, "ready": 1, "available": 1},
+                {"name": "backend-api", "desired": 1, "ready": 1, "available": 1}
+            ],
+            "statefulsets": [
+                {"name": "catalog-db", "desired": 1, "ready": 1, "current": 1}
+            ],
+            "services": [
+                {"name": "storefront-ui", "type": "ClusterIP", "cluster_ip": "10.0.0.1", "ports": ["80/TCP"]},
+                {"name": "backend-api", "type": "ClusterIP", "cluster_ip": "10.0.0.2", "ports": ["8080/TCP"]},
+                {"name": "catalog-db", "type": "ClusterIP", "cluster_ip": "10.0.0.3", "ports": ["5432/TCP"]}
+            ],
+            "network_policies": [
+                "default-deny-all",
+                "storefront-ui-allow-ingress",
+                "backend-api-allow-ingress",
+                "catalog-db-allow-ingress"
+            ],
+            "persistent_volume_claims": [],
+            "ingresses": []
+        }
+
+    core_v1 = client.CoreV1Api()
+    apps_v1 = client.AppsV1Api()
+    net_v1 = client.NetworkingV1Api()
+    batch_v1 = client.BatchV1Api()
+
+    result = {
+        "status": "SUCCESS",
+        "namespace": namespace,
+        "pods": [],
+        "deployments": [],
+        "statefulsets": [],
+        "daemonsets": [],
+        "jobs": [],
+        "services": [],
+        "ingresses": [],
+        "network_policies": [],
+        "persistent_volume_claims": []
+    }
+
+    try:
+        # 1. Pods (Workload Instances)
+        pod_list = core_v1.list_namespaced_pod(namespace)
+        for pod in pod_list.items:
+            total_containers = len(pod.spec.containers or [])
+            ready_containers = 0
+            restarts = 0
+            status_reason = pod.status.phase
+
+            if pod.status.container_statuses:
+                for cs in pod.status.container_statuses:
+                    if cs.ready:
+                        ready_containers += 1
+                    restarts += cs.restart_count
+                    if cs.state.waiting:
+                        status_reason = cs.state.waiting.reason or "Waiting"
+                    elif cs.state.terminated:
+                        status_reason = cs.state.terminated.reason or "Terminated"
+
+            result["pods"].append({
+                "name": pod.metadata.name,
+                "phase": pod.status.phase,
+                "ready": f"{ready_containers}/{total_containers}",
+                "restart_count": restarts,
+                "status_reason": status_reason,
+                "node": pod.spec.node_name or "Unassigned"
+            })
+
+        # 2. Deployments
+        deploy_list = apps_v1.list_namespaced_deployment(namespace)
+        for dep in deploy_list.items:
+            result["deployments"].append({
+                "name": dep.metadata.name,
+                "desired": dep.spec.replicas or 0,
+                "ready": dep.status.ready_replicas or 0,
+                "updated": dep.status.updated_replicas or 0,
+                "available": dep.status.available_replicas or 0
+            })
+
+        # 3. StatefulSets
+        sts_list = apps_v1.list_namespaced_stateful_set(namespace)
+        for sts in sts_list.items:
+            result["statefulsets"].append({
+                "name": sts.metadata.name,
+                "desired": sts.spec.replicas or 0,
+                "ready": sts.status.ready_replicas or 0,
+                "current": sts.status.current_replicas or 0
+            })
+
+        # 4. DaemonSets
+        ds_list = apps_v1.list_namespaced_daemon_set(namespace)
+        for ds in ds_list.items:
+            result["daemonsets"].append({
+                "name": ds.metadata.name,
+                "desired": ds.status.desired_number_scheduled or 0,
+                "current": ds.status.current_number_scheduled or 0,
+                "ready": ds.status.number_ready or 0
+            })
+
+        # 5. Jobs
+        job_list = batch_v1.list_namespaced_job(namespace)
+        for job in job_list.items:
+            result["jobs"].append({
+                "name": job.metadata.name,
+                "active": job.status.active or 0,
+                "succeeded": job.status.succeeded or 0,
+                "failed": job.status.failed or 0
+            })
+
+        # 6. Services
+        svc_list = core_v1.list_namespaced_service(namespace)
+        for svc in svc_list.items:
+            ports = [f"{p.port}:{p.target_port}/{p.protocol}" for p in (svc.spec.ports or [])]
+            result["services"].append({
+                "name": svc.metadata.name,
+                "type": svc.spec.type,
+                "cluster_ip": svc.spec.cluster_ip,
+                "ports": ports,
+                "selector": svc.spec.selector or {}
+            })
+
+        # 7. Ingresses
+        ing_list = net_v1.list_namespaced_ingress(namespace)
+        for ing in ing_list.items:
+            hosts = [rule.host for rule in (ing.spec.rules or []) if rule.host]
+            result["ingresses"].append({
+                "name": ing.metadata.name,
+                "class_name": ing.spec.ingress_class_name or "default",
+                "hosts": hosts
+            })
+
+        # 8. NetworkPolicies
+        netpol_list = net_v1.list_namespaced_network_policy(namespace)
+        for np in netpol_list.items:
+            result["network_policies"].append({
+                "name": np.metadata.name,
+                "pod_selector": np.spec.pod_selector.match_labels if np.spec.pod_selector else {}
+            })
+
+        # # 9. PersistentVolumeClaims
+        # pvc_list = core_v1.list_namespaced_persistent_volume_claim(namespace)
+        # for pvc in pvc_list.items:
+        #     storage_req = pvc.spec.resources.requests.get("storage") if pvc.spec.resources and pvc.spec.resources.requests else None
+        #     result["persistent_volume_claims"].append({
+        #         "name": pvc.metadata.name,
+        #         "phase": pvc.status.phase,
+        #         "storage_class": pvc.spec.storage_class_name or "default",
+        #         "requested_capacity": storage_req,
+        #         "volume_name": pvc.spec.volume_name
+        #     })
+
+        return result
+
+    except client.exceptions.ApiException as e:
+        logger.error(f"Kubernetes API Error: {e.reason}")
+        return {"status": "ERROR", "message": f"ApiException ({e.status}): {e.reason}"}
+    except Exception as e:
+        logger.error(f"Unexpected error: {str(e)}")
+        return {"status": "ERROR", "message": str(e)}
+
+
+@tool
+def wait(seconds: int = 5) -> None:
+    """
+    Pause execution for a specified number of seconds.
+
+    Use this when a workflow needs to wait for a resource to become ready,
+    such as while a container is in the ContainerCreating state.
+    """
+    logger.info(f"TOOL: Waiting for {seconds} seconds...")
+    time.sleep(seconds)
+    return f"SUCCESS: Waited for {seconds} seconds."
+
+import httpx
+from typing import Optional, List, Dict, Any
+from langchain_core.tools import tool
+from pydantic import BaseModel, Field
+
+class DockerImageQueryInput(BaseModel):
+    image_name: str = Field(
+        description="The Docker image name (e.g., 'nginx', 'python', or 'bitnami/redis')."
+    )
+    tag_filter: Optional[str] = Field(
+        default=None,
+        description="Optional substring to filter tags (e.g., 'alpine', '3.11', 'slim')."
+    )
+    page_size: int = Field(
+        default=10,
+        description="Number of tags to retrieve (1 to 100). Default is 10."
+    )
+
+@tool(args_schema=DockerImageQueryInput)
+def query_docker_image_tags(
+    image_name: str, 
+    tag_filter: Optional[str] = None, 
+    page_size: int = 10
+) -> Dict[str, Any]:
+    """
+    Queries Docker Hub to verify if an image exists and retrieves its available tags,
+    sizes, and last updated timestamps.
+    """
+    # Normalize image name into namespace/repository
+    parts = image_name.strip().split('/')
+    if len(parts) == 1:
+        namespace = "library"
+        repository = parts[0]
+    elif len(parts) == 2:
+        namespace = parts[0]
+        repository = parts[1]
+    else:
+        return {"error": f"Invalid image format: '{image_name}'"}
+
+    # Build Docker Hub v2 API URL
+    url = f"https://hub.docker.com/v2/namespaces/{namespace}/repositories/{repository}/tags"
+    params: Dict[str, Any] = {"page_size": min(max(1, page_size), 100)}
+    if tag_filter:
+        params["name"] = tag_filter
+
+    try:
+        with httpx.Client(timeout=10.0) as client:
+            response = client.get(url, params=params)
+
+            if response.status_code == 404:
+                return {"error": f"Image '{image_name}' not found on Docker Hub."}
+            
+            response.raise_for_status()
+            data = response.json()
+
+            results = []
+            for tag_info in data.get("results", []):
+                # Calculate size in MB if available
+                raw_size = tag_info.get("full_size", 0)
+                size_mb = f"{round(raw_size / (1024 * 1024), 2)} MB" if raw_size else "Unknown"
+
+                # Extract supported architectures
+                archs = [
+                    f"{img.get('os')}/{img.get('architecture')}"
+                    for img in tag_info.get("images", [])
+                    if img.get("architecture")
+                ]
+
+                results.append({
+                    "tag": tag_info.get("name"),
+                    "last_updated": tag_info.get("last_updated"),
+                    "size": size_mb,
+                    "architectures": list(set(archs))
+                })
+
+            return {
+                "image": image_name,
+                "total_tags_found": data.get("count", 0),
+                "tags_returned": len(results),
+                "tags": results
+            }
+
+    except httpx.HTTPStatusError as exc:
+        return {"error": f"HTTP error occurred: {exc.response.status_code}"}
+    except Exception as exc:
+        return {"error": f"Failed to fetch tags: {str(exc)}"}
+
 # Export list for the Agent
 ALL_TOOLS = [
     list_resource_names,
@@ -579,5 +1083,9 @@ ALL_TOOLS = [
     apply_manifest_to_cluster,
     get_detailed_resource_info,
     delete_resource,
-    create_namespace
+    create_namespace,
+    get_logs,
+    get_workload_statuses,
+    wait,
+    query_docker_image_tags,
 ]

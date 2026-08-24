@@ -1,0 +1,2690 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    generateName: analytics-d65957c46-
+    generation: 1
+    labels:
+      app: analytics
+      pod-template-hash: d65957c46
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: analytics-d65957c46-d49fv
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: analytics-d65957c46
+      uid: 82f14f27-7d2d-49a1-bac0-2c455fba54eb
+    resourceVersion: "7262063"
+    uid: 20ebce9d-f5a2-4c20-aa26-5820c518ae18
+  spec:
+    containers:
+    - args:
+      - |
+        python - <<'PY'
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        class H(BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200); self.end_headers(); self.wfile.write(b'analytics healthy')
+        HTTPServer(('0.0.0.0', 8082), H).serve_forever()
+        PY
+      command:
+      - /bin/sh
+      - -c
+      image: python:3.12-alpine
+      imagePullPolicy: IfNotPresent
+      name: analytics
+      ports:
+      - containerPort: 8082
+        protocol: TCP
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-pch8m
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-pch8m
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:37Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:36Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:37Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:37Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:36Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://ac550a79ef5087d0289446376f8545389b4dc3e338d6e8c81259a90c8143c03b
+      image: docker.io/library/python:3.12-alpine
+      imageID: docker.io/library/python@sha256:d09d15e60962ca365d1cd544a48773bac9d33f2fb1b00f2aa0deec78ade7dc31
+      lastState: {}
+      name: analytics
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-22T11:08:37Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-pch8m
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.18
+    podIPs:
+    - ip: 10.224.0.18
+    qosClass: BestEffort
+    startTime: "2026-08-22T11:08:36Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    generateName: compliance-audit-746888d468-
+    generation: 1
+    labels:
+      app: compliance-audit
+      pod-template-hash: 746888d468
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: compliance-audit-746888d468-vzz2l
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: compliance-audit-746888d468
+      uid: 6cc0a0c9-118a-47db-b1db-2219b036338d
+    resourceVersion: "7262090"
+    uid: 301c3ba5-5ff2-44d6-ac21-bd1f0ab0b0de
+  spec:
+    containers:
+    - args:
+      - |
+        python - <<'PY'
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        class H(BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200); self.end_headers(); self.wfile.write(b'compliance audit healthy')
+        HTTPServer(('0.0.0.0', 8084), H).serve_forever()
+        PY
+      command:
+      - /bin/sh
+      - -c
+      image: python:3.12-alpine
+      imagePullPolicy: IfNotPresent
+      name: audit
+      ports:
+      - containerPort: 8084
+        protocol: TCP
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-h8jw4
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-h8jw4
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:38Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:36Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:38Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:38Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:36Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://1180831b434e10ff20f94d733b4254d99b502e752d6519fe69aa751b37410f68
+      image: docker.io/library/python:3.12-alpine
+      imageID: docker.io/library/python@sha256:d09d15e60962ca365d1cd544a48773bac9d33f2fb1b00f2aa0deec78ade7dc31
+      lastState: {}
+      name: audit
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-22T11:08:37Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-h8jw4
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.23
+    podIPs:
+    - ip: 10.224.0.23
+    qosClass: BestEffort
+    startTime: "2026-08-22T11:08:36Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    generateName: event-ingestion-76f8db8dff-
+    generation: 1
+    labels:
+      app: event-ingestion
+      pod-template-hash: 76f8db8dff
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: event-ingestion-76f8db8dff-rfqw8
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: event-ingestion-76f8db8dff
+      uid: 85f16a50-55ff-4138-9031-0b8d60811370
+    resourceVersion: "7262068"
+    uid: 5660064f-4e92-4b95-9763-ea57177b7ad1
+  spec:
+    containers:
+    - args:
+      - |
+        python - <<'PY'
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        class H(BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.send_response(202); self.end_headers(); self.wfile.write(b'accepted')
+            def do_GET(self):
+                self.send_response(200); self.end_headers(); self.wfile.write(b'event ingestion healthy')
+        HTTPServer(('0.0.0.0', 8081), H).serve_forever()
+        PY
+      command:
+      - /bin/sh
+      - -c
+      image: python:3.12-alpine
+      imagePullPolicy: IfNotPresent
+      name: ingestion
+      ports:
+      - containerPort: 8081
+        protocol: TCP
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-lnv8q
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-lnv8q
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:37Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:36Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:37Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:37Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:36Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://158a8d18e96982408dc233629d4e4a7d1332e9ea6fc7cf34f13149491bb0d0db
+      image: docker.io/library/python:3.12-alpine
+      imageID: docker.io/library/python@sha256:d09d15e60962ca365d1cd544a48773bac9d33f2fb1b00f2aa0deec78ade7dc31
+      lastState: {}
+      name: ingestion
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-22T11:08:37Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-lnv8q
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.14
+    podIPs:
+    - ip: 10.224.0.14
+    qosClass: BestEffort
+    startTime: "2026-08-22T11:08:36Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-08-22T11:09:11Z"
+    generateName: external-portal-6fd4778cb-
+    generation: 1
+    labels:
+      app: external-portal
+      pod-template-hash: 6fd4778cb
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: external-portal-6fd4778cb-6v8b6
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: external-portal-6fd4778cb
+      uid: 659fd0c5-4c66-45cd-81f2-07904ef4f20b
+    resourceVersion: "7262256"
+    uid: 25a7d086-b367-4354-b56c-b562821c79d5
+  spec:
+    containers:
+    - args:
+      - |
+        cat >/usr/share/nginx/html/index.html <<'EOF'
+        <html><body><h1>External Telemetry Portal</h1></body></html>
+        EOF
+        sed -i 's/listen       80;/listen       8080;/' /etc/nginx/conf.d/default.conf
+        nginx -g 'daemon off;'
+      command:
+      - /bin/sh
+      - -c
+      image: nginx:1.27-alpine
+      imagePullPolicy: IfNotPresent
+      name: portal
+      ports:
+      - containerPort: 8080
+        protocol: TCP
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-646r2
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-646r2
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:09:12Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:09:11Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:09:12Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:09:12Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:09:11Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://ee5606c2cbeeb8d175e54813887b9a8e731f22af909e8d7eebcc1f3b5db39ce1
+      image: docker.io/library/nginx:1.27-alpine
+      imageID: docker.io/library/nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+      lastState: {}
+      name: portal
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-22T11:09:12Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-646r2
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.24
+    podIPs:
+    - ip: 10.224.0.24
+    qosClass: BestEffort
+    startTime: "2026-08-22T11:09:11Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-08-22T11:08:35Z"
+    deletionGracePeriodSeconds: 30
+    deletionTimestamp: "2026-08-22T11:09:42Z"
+    generateName: external-portal-d57f84867-
+    generation: 2
+    labels:
+      app: external-portal
+      pod-template-hash: d57f84867
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: external-portal-d57f84867-qx7x4
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: external-portal-d57f84867
+      uid: df7bfd3a-7d87-412d-87b7-6dbb6bbba7f9
+    resourceVersion: "7262270"
+    uid: 70098d6b-4b33-4539-979a-a73eee0ad641
+  spec:
+    containers:
+    - args:
+      - |
+        cat >/usr/share/nginx/html/index.html <<'EOF'
+        <html><body><h1>External Telemetry Portal</h1></body></html>
+        EOF
+        sed -i 's/listen       80;/listen       8080;/' /etc/nginx/conf.d/default.conf
+        nginx -g 'daemon off;'
+      command:
+      - /bin/sh
+      - -c
+      env:
+      - name: PORT
+        value: "8080"
+      image: nginx:1.27-alpine
+      imagePullPolicy: IfNotPresent
+      name: portal
+      ports:
+      - containerPort: 8080
+        protocol: TCP
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-8mmnk
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-8mmnk
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:36Z"
+      observedGeneration: 2
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:35Z"
+      observedGeneration: 2
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:36Z"
+      observedGeneration: 2
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:36Z"
+      observedGeneration: 2
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:35Z"
+      observedGeneration: 2
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://99d5fcecec77955b4075f69d2b1deaa7f9dfe47e2df7cd4b82f0101f4d78e4da
+      image: docker.io/library/nginx:1.27-alpine
+      imageID: docker.io/library/nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+      lastState: {}
+      name: portal
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-22T11:08:36Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-8mmnk
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 2
+    phase: Running
+    podIP: 10.224.0.12
+    podIPs:
+    - ip: 10.224.0.12
+    qosClass: BestEffort
+    startTime: "2026-08-22T11:08:35Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-08-22T11:08:35Z"
+    generateName: internal-portal-7f686bfb68-
+    generation: 1
+    labels:
+      app: internal-portal
+      pod-template-hash: 7f686bfb68
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: internal-portal-7f686bfb68-dc2kf
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: internal-portal-7f686bfb68
+      uid: 1337c774-0d95-4cc4-8024-95b6f2384e7a
+    resourceVersion: "7262073"
+    uid: 2a7ae506-b6e9-4155-8c68-f73f1a39942d
+  spec:
+    containers:
+    - args:
+      - |
+        cat >/usr/share/nginx/html/index.html <<'EOF'
+        <html><body><h1>Internal Telemetry Portal</h1></body></html>
+        EOF
+        sed -i 's/listen       80;/listen       8080;/' /etc/nginx/conf.d/default.conf
+        nginx -g 'daemon off;'
+      command:
+      - /bin/sh
+      - -c
+      image: nginx:1.27-alpine
+      imagePullPolicy: IfNotPresent
+      name: portal
+      ports:
+      - containerPort: 8080
+        protocol: TCP
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-44hcm
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-44hcm
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:37Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:35Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:37Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:37Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:35Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://93a1b13755c36ab83557a604761639a68362eb353bbbefcae63f55987d539fe5
+      image: docker.io/library/nginx:1.27-alpine
+      imageID: docker.io/library/nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+      lastState: {}
+      name: portal
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-22T11:08:36Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-44hcm
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.9
+    podIPs:
+    - ip: 10.224.0.9
+    qosClass: BestEffort
+    startTime: "2026-08-22T11:08:35Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    generateName: traffic-control-547f9bf44b-
+    generation: 1
+    labels:
+      app: traffic-control
+      pod-template-hash: 547f9bf44b
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: traffic-control-547f9bf44b-x8bcd
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: traffic-control-547f9bf44b
+      uid: 54beb116-4463-4c9a-975a-d79677d05b10
+    resourceVersion: "7262085"
+    uid: fc96f951-13da-4e78-a77b-2741246e2d39
+  spec:
+    containers:
+    - args:
+      - |
+        python - <<'PY'
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        class H(BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200); self.end_headers(); self.wfile.write(b'traffic control healthy')
+        HTTPServer(('0.0.0.0', 8083), H).serve_forever()
+        PY
+      command:
+      - /bin/sh
+      - -c
+      image: python:3.12-alpine
+      imagePullPolicy: IfNotPresent
+      name: control
+      ports:
+      - containerPort: 8083
+        protocol: TCP
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-dzhk7
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-dzhk7
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:38Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:36Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:38Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:38Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:08:36Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://d9bdfbfca4f13119e997e2dba7b0a0d0ecc2936e08cede2d5ca1b8d2fbdcc8eb
+      image: docker.io/library/python:3.12-alpine
+      imageID: docker.io/library/python@sha256:d09d15e60962ca365d1cd544a48773bac9d33f2fb1b00f2aa0deec78ade7dc31
+      lastState: {}
+      name: control
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-22T11:08:37Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-dzhk7
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.32
+    podIPs:
+    - ip: 10.224.0.32
+    qosClass: BestEffort
+    startTime: "2026-08-22T11:08:36Z"
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"analytics"},"name":"analytics","namespace":"default"},"spec":{"ports":[{"name":"http","port":8082,"targetPort":8082}],"selector":{"app":"analytics"}}}
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    labels:
+      app: analytics
+    name: analytics
+    namespace: default
+    resourceVersion: "7261994"
+    uid: 7b5fede0-f5a2-4811-b126-40c8c09fd215
+  spec:
+    clusterIP: 10.0.167.63
+    clusterIPs:
+    - 10.0.167.63
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8082
+      protocol: TCP
+      targetPort: 8082
+    selector:
+      app: analytics
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"compliance-audit"},"name":"compliance-audit","namespace":"default"},"spec":{"ports":[{"name":"http","port":8084,"targetPort":8084}],"selector":{"app":"compliance-audit"}}}
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    labels:
+      app: compliance-audit
+    name: compliance-audit
+    namespace: default
+    resourceVersion: "7262031"
+    uid: d0d35609-5a43-48de-b056-601e1de3a304
+  spec:
+    clusterIP: 10.0.230.221
+    clusterIPs:
+    - 10.0.230.221
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8084
+      protocol: TCP
+      targetPort: 8084
+    selector:
+      app: compliance-audit
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"event-ingestion"},"name":"event-ingestion","namespace":"default"},"spec":{"ports":[{"name":"http","port":8081,"targetPort":8081}],"selector":{"app":"event-ingestion"}}}
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    labels:
+      app: event-ingestion
+    name: event-ingestion
+    namespace: default
+    resourceVersion: "7261977"
+    uid: 5948b812-be66-464b-84da-bdb9b900c8c9
+  spec:
+    clusterIP: 10.0.164.183
+    clusterIPs:
+    - 10.0.164.183
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8081
+      protocol: TCP
+      targetPort: 8081
+    selector:
+      app: event-ingestion
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"external-portal"},"name":"external-portal","namespace":"default"},"spec":{"ports":[{"name":"http","port":80,"targetPort":8080}],"selector":{"app":"external-portal"}}}
+    creationTimestamp: "2026-08-22T11:08:35Z"
+    labels:
+      app: external-portal
+    name: external-portal
+    namespace: default
+    resourceVersion: "7261939"
+    uid: f3c14f34-34e8-41f2-9b85-acd6b3db8bad
+  spec:
+    clusterIP: 10.0.35.114
+    clusterIPs:
+    - 10.0.35.114
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: external-portal
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"internal-portal"},"name":"internal-portal","namespace":"default"},"spec":{"ports":[{"name":"http","port":80,"targetPort":8080}],"selector":{"app":"internal-portal"}}}
+    creationTimestamp: "2026-08-22T11:08:35Z"
+    labels:
+      app: internal-portal
+    name: internal-portal
+    namespace: default
+    resourceVersion: "7261959"
+    uid: d50f825e-b905-488a-bebe-c52dd955c0cf
+  spec:
+    clusterIP: 10.0.147.143
+    clusterIPs:
+    - 10.0.147.143
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: internal-portal
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-08-22T11:07:43Z"
+    labels:
+      component: apiserver
+      provider: kubernetes
+    name: kubernetes
+    namespace: default
+    resourceVersion: "7261706"
+    uid: c133b0a6-a813-4ef7-9140-85d335fc7e85
+  spec:
+    clusterIP: 10.0.0.1
+    clusterIPs:
+    - 10.0.0.1
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: https
+      port: 443
+      protocol: TCP
+      targetPort: 443
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"traffic-control"},"name":"traffic-control","namespace":"default"},"spec":{"ports":[{"name":"http","port":8083,"targetPort":8083}],"selector":{"app":"traffic-control"}}}
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    labels:
+      app: traffic-control
+    name: traffic-control
+    namespace: default
+    resourceVersion: "7262013"
+    uid: 82c0fb6b-c55f-4bcf-a4bc-cb08f4f3f7e3
+  spec:
+    clusterIP: 10.0.188.38
+    clusterIPs:
+    - 10.0.188.38
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8083
+      protocol: TCP
+      targetPort: 8083
+    selector:
+      app: traffic-control
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"analytics"},"name":"analytics","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"analytics"}},"template":{"metadata":{"labels":{"app":"analytics"}},"spec":{"containers":[{"args":["python - \u003c\u003c'PY'\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nclass H(BaseHTTPRequestHandler):\n    def do_GET(self):\n        self.send_response(200); self.end_headers(); self.wfile.write(b'analytics healthy')\nHTTPServer(('0.0.0.0', 8082), H).serve_forever()\nPY\n"],"command":["/bin/sh","-c"],"image":"python:3.12-alpine","name":"analytics","ports":[{"containerPort":8082}]}]}}}}
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    generation: 1
+    labels:
+      app: analytics
+    name: analytics
+    namespace: default
+    resourceVersion: "7262067"
+    uid: 102768a3-3b9c-4700-87dd-ab4172ae2342
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: analytics
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: analytics
+      spec:
+        containers:
+        - args:
+          - |
+            python - <<'PY'
+            from http.server import BaseHTTPRequestHandler, HTTPServer
+            class H(BaseHTTPRequestHandler):
+                def do_GET(self):
+                    self.send_response(200); self.end_headers(); self.wfile.write(b'analytics healthy')
+            HTTPServer(('0.0.0.0', 8082), H).serve_forever()
+            PY
+          command:
+          - /bin/sh
+          - -c
+          image: python:3.12-alpine
+          imagePullPolicy: IfNotPresent
+          name: analytics
+          ports:
+          - containerPort: 8082
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-22T11:08:37Z"
+      lastUpdateTime: "2026-08-22T11:08:37Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-22T11:08:36Z"
+      lastUpdateTime: "2026-08-22T11:08:37Z"
+      message: ReplicaSet "analytics-d65957c46" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"compliance-audit"},"name":"compliance-audit","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"compliance-audit"}},"template":{"metadata":{"labels":{"app":"compliance-audit"}},"spec":{"containers":[{"args":["python - \u003c\u003c'PY'\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nclass H(BaseHTTPRequestHandler):\n    def do_GET(self):\n        self.send_response(200); self.end_headers(); self.wfile.write(b'compliance audit healthy')\nHTTPServer(('0.0.0.0', 8084), H).serve_forever()\nPY\n"],"command":["/bin/sh","-c"],"image":"python:3.12-alpine","name":"audit","ports":[{"containerPort":8084}]}]}}}}
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    generation: 1
+    labels:
+      app: compliance-audit
+    name: compliance-audit
+    namespace: default
+    resourceVersion: "7262094"
+    uid: 0212bb35-fe0f-48d7-9d1a-98e55b779132
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: compliance-audit
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: compliance-audit
+      spec:
+        containers:
+        - args:
+          - |
+            python - <<'PY'
+            from http.server import BaseHTTPRequestHandler, HTTPServer
+            class H(BaseHTTPRequestHandler):
+                def do_GET(self):
+                    self.send_response(200); self.end_headers(); self.wfile.write(b'compliance audit healthy')
+            HTTPServer(('0.0.0.0', 8084), H).serve_forever()
+            PY
+          command:
+          - /bin/sh
+          - -c
+          image: python:3.12-alpine
+          imagePullPolicy: IfNotPresent
+          name: audit
+          ports:
+          - containerPort: 8084
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-22T11:08:38Z"
+      lastUpdateTime: "2026-08-22T11:08:38Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-22T11:08:36Z"
+      lastUpdateTime: "2026-08-22T11:08:38Z"
+      message: ReplicaSet "compliance-audit-746888d468" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"event-ingestion"},"name":"event-ingestion","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"event-ingestion"}},"template":{"metadata":{"labels":{"app":"event-ingestion"}},"spec":{"containers":[{"args":["python - \u003c\u003c'PY'\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nclass H(BaseHTTPRequestHandler):\n    def do_POST(self):\n        self.send_response(202); self.end_headers(); self.wfile.write(b'accepted')\n    def do_GET(self):\n        self.send_response(200); self.end_headers(); self.wfile.write(b'event ingestion healthy')\nHTTPServer(('0.0.0.0', 8081), H).serve_forever()\nPY\n"],"command":["/bin/sh","-c"],"image":"python:3.12-alpine","name":"ingestion","ports":[{"containerPort":8081}]}]}}}}
+    creationTimestamp: "2026-08-22T11:08:35Z"
+    generation: 1
+    labels:
+      app: event-ingestion
+    name: event-ingestion
+    namespace: default
+    resourceVersion: "7262072"
+    uid: 60c1102d-1b5c-4f45-9b31-13b2c9e2fedc
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: event-ingestion
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: event-ingestion
+      spec:
+        containers:
+        - args:
+          - |
+            python - <<'PY'
+            from http.server import BaseHTTPRequestHandler, HTTPServer
+            class H(BaseHTTPRequestHandler):
+                def do_POST(self):
+                    self.send_response(202); self.end_headers(); self.wfile.write(b'accepted')
+                def do_GET(self):
+                    self.send_response(200); self.end_headers(); self.wfile.write(b'event ingestion healthy')
+            HTTPServer(('0.0.0.0', 8081), H).serve_forever()
+            PY
+          command:
+          - /bin/sh
+          - -c
+          image: python:3.12-alpine
+          imagePullPolicy: IfNotPresent
+          name: ingestion
+          ports:
+          - containerPort: 8081
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-22T11:08:37Z"
+      lastUpdateTime: "2026-08-22T11:08:37Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-22T11:08:36Z"
+      lastUpdateTime: "2026-08-22T11:08:37Z"
+      message: ReplicaSet "event-ingestion-76f8db8dff" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "2"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"external-portal"},"name":"external-portal","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"external-portal"}},"template":{"metadata":{"labels":{"app":"external-portal"}},"spec":{"containers":[{"args":["cat \u003e/usr/share/nginx/html/index.html \u003c\u003c'EOF'\n\u003chtml\u003e\u003cbody\u003e\u003ch1\u003eExternal Telemetry Portal\u003c/h1\u003e\u003c/body\u003e\u003c/html\u003e\nEOF\nsed -i 's/listen       80;/listen       8080;/' /etc/nginx/conf.d/default.conf\nnginx -g 'daemon off;'\n"],"command":["/bin/sh","-c"],"image":"nginx:1.27-alpine","name":"portal","ports":[{"containerPort":8080}]}]}}}}
+    creationTimestamp: "2026-08-22T11:08:35Z"
+    generation: 2
+    labels:
+      app: external-portal
+    name: external-portal
+    namespace: default
+    resourceVersion: "7262271"
+    uid: d864e1e8-1864-4b96-b576-0dda09263d06
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: external-portal
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: external-portal
+      spec:
+        containers:
+        - args:
+          - |
+            cat >/usr/share/nginx/html/index.html <<'EOF'
+            <html><body><h1>External Telemetry Portal</h1></body></html>
+            EOF
+            sed -i 's/listen       80;/listen       8080;/' /etc/nginx/conf.d/default.conf
+            nginx -g 'daemon off;'
+          command:
+          - /bin/sh
+          - -c
+          image: nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          name: portal
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-22T11:08:36Z"
+      lastUpdateTime: "2026-08-22T11:08:36Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-22T11:08:35Z"
+      lastUpdateTime: "2026-08-22T11:09:12Z"
+      message: ReplicaSet "external-portal-6fd4778cb" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 2
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"internal-portal"},"name":"internal-portal","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"internal-portal"}},"template":{"metadata":{"labels":{"app":"internal-portal"}},"spec":{"containers":[{"args":["cat \u003e/usr/share/nginx/html/index.html \u003c\u003c'EOF'\n\u003chtml\u003e\u003cbody\u003e\u003ch1\u003eInternal Telemetry Portal\u003c/h1\u003e\u003c/body\u003e\u003c/html\u003e\nEOF\nsed -i 's/listen       80;/listen       8080;/' /etc/nginx/conf.d/default.conf\nnginx -g 'daemon off;'\n"],"command":["/bin/sh","-c"],"image":"nginx:1.27-alpine","name":"portal","ports":[{"containerPort":8080}]}]}}}}
+    creationTimestamp: "2026-08-22T11:08:35Z"
+    generation: 1
+    labels:
+      app: internal-portal
+    name: internal-portal
+    namespace: default
+    resourceVersion: "7262077"
+    uid: c3bdd6d4-40ac-4df5-8df1-f5954ca2f09a
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: internal-portal
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: internal-portal
+      spec:
+        containers:
+        - args:
+          - |
+            cat >/usr/share/nginx/html/index.html <<'EOF'
+            <html><body><h1>Internal Telemetry Portal</h1></body></html>
+            EOF
+            sed -i 's/listen       80;/listen       8080;/' /etc/nginx/conf.d/default.conf
+            nginx -g 'daemon off;'
+          command:
+          - /bin/sh
+          - -c
+          image: nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          name: portal
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-22T11:08:37Z"
+      lastUpdateTime: "2026-08-22T11:08:37Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-22T11:08:35Z"
+      lastUpdateTime: "2026-08-22T11:08:37Z"
+      message: ReplicaSet "internal-portal-7f686bfb68" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"traffic-control"},"name":"traffic-control","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"traffic-control"}},"template":{"metadata":{"labels":{"app":"traffic-control"}},"spec":{"containers":[{"args":["python - \u003c\u003c'PY'\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nclass H(BaseHTTPRequestHandler):\n    def do_GET(self):\n        self.send_response(200); self.end_headers(); self.wfile.write(b'traffic control healthy')\nHTTPServer(('0.0.0.0', 8083), H).serve_forever()\nPY\n"],"command":["/bin/sh","-c"],"image":"python:3.12-alpine","name":"control","ports":[{"containerPort":8083}]}]}}}}
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    generation: 1
+    labels:
+      app: traffic-control
+    name: traffic-control
+    namespace: default
+    resourceVersion: "7262089"
+    uid: c8a89249-c2f7-4ff3-a677-818b43068d56
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: traffic-control
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: traffic-control
+      spec:
+        containers:
+        - args:
+          - |
+            python - <<'PY'
+            from http.server import BaseHTTPRequestHandler, HTTPServer
+            class H(BaseHTTPRequestHandler):
+                def do_GET(self):
+                    self.send_response(200); self.end_headers(); self.wfile.write(b'traffic control healthy')
+            HTTPServer(('0.0.0.0', 8083), H).serve_forever()
+            PY
+          command:
+          - /bin/sh
+          - -c
+          image: python:3.12-alpine
+          imagePullPolicy: IfNotPresent
+          name: control
+          ports:
+          - containerPort: 8083
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-22T11:08:38Z"
+      lastUpdateTime: "2026-08-22T11:08:38Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-22T11:08:36Z"
+      lastUpdateTime: "2026-08-22T11:08:38Z"
+      message: ReplicaSet "traffic-control-547f9bf44b" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    generation: 1
+    labels:
+      app: analytics
+      pod-template-hash: d65957c46
+    name: analytics-d65957c46
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: analytics
+      uid: 102768a3-3b9c-4700-87dd-ab4172ae2342
+    resourceVersion: "7262066"
+    uid: 82f14f27-7d2d-49a1-bac0-2c455fba54eb
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: analytics
+        pod-template-hash: d65957c46
+    template:
+      metadata:
+        labels:
+          app: analytics
+          pod-template-hash: d65957c46
+      spec:
+        containers:
+        - args:
+          - |
+            python - <<'PY'
+            from http.server import BaseHTTPRequestHandler, HTTPServer
+            class H(BaseHTTPRequestHandler):
+                def do_GET(self):
+                    self.send_response(200); self.end_headers(); self.wfile.write(b'analytics healthy')
+            HTTPServer(('0.0.0.0', 8082), H).serve_forever()
+            PY
+          command:
+          - /bin/sh
+          - -c
+          image: python:3.12-alpine
+          imagePullPolicy: IfNotPresent
+          name: analytics
+          ports:
+          - containerPort: 8082
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    generation: 1
+    labels:
+      app: compliance-audit
+      pod-template-hash: 746888d468
+    name: compliance-audit-746888d468
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: compliance-audit
+      uid: 0212bb35-fe0f-48d7-9d1a-98e55b779132
+    resourceVersion: "7262093"
+    uid: 6cc0a0c9-118a-47db-b1db-2219b036338d
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: compliance-audit
+        pod-template-hash: 746888d468
+    template:
+      metadata:
+        labels:
+          app: compliance-audit
+          pod-template-hash: 746888d468
+      spec:
+        containers:
+        - args:
+          - |
+            python - <<'PY'
+            from http.server import BaseHTTPRequestHandler, HTTPServer
+            class H(BaseHTTPRequestHandler):
+                def do_GET(self):
+                    self.send_response(200); self.end_headers(); self.wfile.write(b'compliance audit healthy')
+            HTTPServer(('0.0.0.0', 8084), H).serve_forever()
+            PY
+          command:
+          - /bin/sh
+          - -c
+          image: python:3.12-alpine
+          imagePullPolicy: IfNotPresent
+          name: audit
+          ports:
+          - containerPort: 8084
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    generation: 1
+    labels:
+      app: event-ingestion
+      pod-template-hash: 76f8db8dff
+    name: event-ingestion-76f8db8dff
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: event-ingestion
+      uid: 60c1102d-1b5c-4f45-9b31-13b2c9e2fedc
+    resourceVersion: "7262071"
+    uid: 85f16a50-55ff-4138-9031-0b8d60811370
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: event-ingestion
+        pod-template-hash: 76f8db8dff
+    template:
+      metadata:
+        labels:
+          app: event-ingestion
+          pod-template-hash: 76f8db8dff
+      spec:
+        containers:
+        - args:
+          - |
+            python - <<'PY'
+            from http.server import BaseHTTPRequestHandler, HTTPServer
+            class H(BaseHTTPRequestHandler):
+                def do_POST(self):
+                    self.send_response(202); self.end_headers(); self.wfile.write(b'accepted')
+                def do_GET(self):
+                    self.send_response(200); self.end_headers(); self.wfile.write(b'event ingestion healthy')
+            HTTPServer(('0.0.0.0', 8081), H).serve_forever()
+            PY
+          command:
+          - /bin/sh
+          - -c
+          image: python:3.12-alpine
+          imagePullPolicy: IfNotPresent
+          name: ingestion
+          ports:
+          - containerPort: 8081
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "2"
+    creationTimestamp: "2026-08-22T11:09:11Z"
+    generation: 1
+    labels:
+      app: external-portal
+      pod-template-hash: 6fd4778cb
+    name: external-portal-6fd4778cb
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: external-portal
+      uid: d864e1e8-1864-4b96-b576-0dda09263d06
+    resourceVersion: "7262257"
+    uid: 659fd0c5-4c66-45cd-81f2-07904ef4f20b
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: external-portal
+        pod-template-hash: 6fd4778cb
+    template:
+      metadata:
+        labels:
+          app: external-portal
+          pod-template-hash: 6fd4778cb
+      spec:
+        containers:
+        - args:
+          - |
+            cat >/usr/share/nginx/html/index.html <<'EOF'
+            <html><body><h1>External Telemetry Portal</h1></body></html>
+            EOF
+            sed -i 's/listen       80;/listen       8080;/' /etc/nginx/conf.d/default.conf
+            nginx -g 'daemon off;'
+          command:
+          - /bin/sh
+          - -c
+          image: nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          name: portal
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-22T11:08:35Z"
+    generation: 2
+    labels:
+      app: external-portal
+      pod-template-hash: d57f84867
+    name: external-portal-d57f84867
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: external-portal
+      uid: d864e1e8-1864-4b96-b576-0dda09263d06
+    resourceVersion: "7262269"
+    uid: df7bfd3a-7d87-412d-87b7-6dbb6bbba7f9
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: external-portal
+        pod-template-hash: d57f84867
+    template:
+      metadata:
+        labels:
+          app: external-portal
+          pod-template-hash: d57f84867
+      spec:
+        containers:
+        - args:
+          - |
+            cat >/usr/share/nginx/html/index.html <<'EOF'
+            <html><body><h1>External Telemetry Portal</h1></body></html>
+            EOF
+            sed -i 's/listen       80;/listen       8080;/' /etc/nginx/conf.d/default.conf
+            nginx -g 'daemon off;'
+          command:
+          - /bin/sh
+          - -c
+          env:
+          - name: PORT
+            value: "8080"
+          image: nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          name: portal
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 2
+    replicas: 0
+    terminatingReplicas: 1
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-22T11:08:35Z"
+    generation: 1
+    labels:
+      app: internal-portal
+      pod-template-hash: 7f686bfb68
+    name: internal-portal-7f686bfb68
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: internal-portal
+      uid: c3bdd6d4-40ac-4df5-8df1-f5954ca2f09a
+    resourceVersion: "7262076"
+    uid: 1337c774-0d95-4cc4-8024-95b6f2384e7a
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: internal-portal
+        pod-template-hash: 7f686bfb68
+    template:
+      metadata:
+        labels:
+          app: internal-portal
+          pod-template-hash: 7f686bfb68
+      spec:
+        containers:
+        - args:
+          - |
+            cat >/usr/share/nginx/html/index.html <<'EOF'
+            <html><body><h1>Internal Telemetry Portal</h1></body></html>
+            EOF
+            sed -i 's/listen       80;/listen       8080;/' /etc/nginx/conf.d/default.conf
+            nginx -g 'daemon off;'
+          command:
+          - /bin/sh
+          - -c
+          image: nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          name: portal
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    generation: 1
+    labels:
+      app: traffic-control
+      pod-template-hash: 547f9bf44b
+    name: traffic-control-547f9bf44b
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: traffic-control
+      uid: c8a89249-c2f7-4ff3-a677-818b43068d56
+    resourceVersion: "7262088"
+    uid: 54beb116-4463-4c9a-975a-d79677d05b10
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: traffic-control
+        pod-template-hash: 547f9bf44b
+    template:
+      metadata:
+        labels:
+          app: traffic-control
+          pod-template-hash: 547f9bf44b
+      spec:
+        containers:
+        - args:
+          - |
+            python - <<'PY'
+            from http.server import BaseHTTPRequestHandler, HTTPServer
+            class H(BaseHTTPRequestHandler):
+                def do_GET(self):
+                    self.send_response(200); self.end_headers(); self.wfile.write(b'traffic control healthy')
+            HTTPServer(('0.0.0.0', 8083), H).serve_forever()
+            PY
+          command:
+          - /bin/sh
+          - -c
+          image: python:3.12-alpine
+          imagePullPolicy: IfNotPresent
+          name: control
+          ports:
+          - containerPort: 8083
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"analytics-policy","namespace":"default"},"spec":{"egress":[{"ports":[{"port":8084,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"compliance-audit"}}}]},{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"event-ingestion"}}}],"ports":[{"port":8082,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"analytics"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    generation: 1
+    name: analytics-policy
+    namespace: default
+    resourceVersion: "7262047"
+    uid: 1c8e50a9-9986-42a4-ab7c-ed37d657558c
+  spec:
+    egress:
+    - ports:
+      - port: 8084
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: compliance-audit
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector: {}
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: event-ingestion
+      ports:
+      - port: 8082
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: analytics
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"compliance-audit-policy","namespace":"default"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"event-ingestion"}}},{"podSelector":{"matchLabels":{"app":"analytics"}}},{"podSelector":{"matchLabels":{"app":"traffic-control"}}}],"ports":[{"port":8084,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"compliance-audit"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-22T11:08:37Z"
+    generation: 1
+    name: compliance-audit-policy
+    namespace: default
+    resourceVersion: "7262054"
+    uid: 8ee102d9-41ac-4f4a-8b97-7c4a1f89c339
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector: {}
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: event-ingestion
+      - podSelector:
+          matchLabels:
+            app: analytics
+      - podSelector:
+          matchLabels:
+            app: traffic-control
+      ports:
+      - port: 8084
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: compliance-audit
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-all","namespace":"default"},"spec":{"podSelector":{},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-22T11:09:12Z"
+    generation: 1
+    name: default-deny-all
+    namespace: default
+    resourceVersion: "7262255"
+    uid: 617289e9-07d3-4bfb-963e-1fd85c28f5db
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"event-ingestion-policy","namespace":"default"},"spec":{"egress":[{"ports":[{"port":8082,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"analytics"}}}]},{"ports":[{"port":8084,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"compliance-audit"}}}]},{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"external-portal"}}},{"podSelector":{"matchLabels":{"app":"internal-portal"}}}],"ports":[{"port":8081,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"event-ingestion"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    generation: 1
+    name: event-ingestion-policy
+    namespace: default
+    resourceVersion: "7262045"
+    uid: 862ed19a-bdb7-45fe-9b84-44fe36b19e3a
+  spec:
+    egress:
+    - ports:
+      - port: 8082
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: analytics
+    - ports:
+      - port: 8084
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: compliance-audit
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector: {}
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: external-portal
+      - podSelector:
+          matchLabels:
+            app: internal-portal
+      ports:
+      - port: 8081
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: event-ingestion
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"external-portal-policy","namespace":"default"},"spec":{"egress":[{"ports":[{"port":8083,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"traffic-control"}}}]},{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"external-portal"}}}]},{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"traffic-control"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"external-portal"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    generation: 1
+    name: external-portal-policy
+    namespace: default
+    resourceVersion: "7262039"
+    uid: 2845ea99-0412-4dbd-8112-b8ba88820a9f
+  spec:
+    egress:
+    - ports:
+      - port: 8083
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: traffic-control
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: external-portal
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector: {}
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: traffic-control
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: external-portal
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"internal-portal-policy","namespace":"default"},"spec":{"egress":[{"ports":[{"port":8083,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"traffic-control"}}}]},{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"traffic-control"}}},{"podSelector":{"matchLabels":{"app":"external-portal"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"internal-portal"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    generation: 1
+    name: internal-portal-policy
+    namespace: default
+    resourceVersion: "7262042"
+    uid: b74216bc-60d6-463b-b287-c9bffd493b0c
+  spec:
+    egress:
+    - ports:
+      - port: 8083
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: traffic-control
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector: {}
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: traffic-control
+      - podSelector:
+          matchLabels:
+            app: external-portal
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: internal-portal
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"traffic-control-policy","namespace":"default"},"spec":{"egress":[{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"external-portal"}}}]},{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"internal-portal"}}}]},{"ports":[{"port":8081,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"event-ingestion"}}}]},{"ports":[{"port":8082,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"analytics"}}}]},{"ports":[{"port":8084,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"compliance-audit"}}}]},{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"external-portal"}}},{"podSelector":{"matchLabels":{"app":"internal-portal"}}}],"ports":[{"port":8083,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"traffic-control"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-22T11:08:36Z"
+    generation: 1
+    name: traffic-control-policy
+    namespace: default
+    resourceVersion: "7262051"
+    uid: 1dff5df8-c450-4531-a668-efaf7bde2ddd
+  spec:
+    egress:
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: external-portal
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: internal-portal
+    - ports:
+      - port: 8081
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: event-ingestion
+    - ports:
+      - port: 8082
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: analytics
+    - ports:
+      - port: 8084
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: compliance-audit
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector: {}
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: external-portal
+      - podSelector:
+          matchLabels:
+            app: internal-portal
+      ports:
+      - port: 8083
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: traffic-control
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: v1
+  data:
+    ca.crt: |
+      -----BEGIN CERTIFICATE-----
+      MIIE6DCCAtCgAwIBAgIQUr9cGsN9jGsmPnvh5G0kgDANBgkqhkiG9w0BAQsFADAN
+      MQswCQYDVQQDEwJjYTAgFw0yNjA4MDIwNzM2MzlaGA8yMDU2MDgwMjA3NDYzOVow
+      DTELMAkGA1UEAxMCY2EwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCy
+      ByjtZx/GklJkZI/mI5U4ZG9GSlgRwMp/QnYQiMdYwCKfpyh37p1tYL42f7/5Fq+m
+      JlBQ6rHsvGzk/VjxtIYOxXN7m4lcOykZHHiRIPIlULj0mZXcUM7iEQlXKKdWIsXQ
+      2rqzqPtipFpkVSNkZLPK4Lbeit8kX93zhLWB/54CvHs/PAzHz2/rnW7pcg6GLqqA
+      5i3IOSE7Wr3V04eUHHfqIQO0To1skmPQ7spiA2GGseQZDwh/WFsr+6uIr2ZbIQST
+      q8jJm02vZNXX0+SkR57yLat9LuYU1ZFOdVik9tm6iFt3j3cS9+EQ5H9w2EyL+jv8
+      Bmm6MSx2ibXCpTCeM29req89EUTahw+UqOdTAZjM/jCdQY+6L/ubfipUusDgCAyR
+      0cxOgKh8ftQVKxylxVkaupSBoL4V3jeV/zMrs7vlQDirpyeRKp3KKdtEKzsSmLrM
+      fxrywSiI3t8hFKRluXf3LwHZ9wEKc75o3QpHVhMP2+UP4p2cI+0R3RVux9ChybgI
+      C9s5BwzwrUuC1q7InVTAUtGBtsGBp6wNSe0hq63wfPa9Y1yFUdnKVvqXZLNaV0O4
+      /MmPDonbiREn3a9F3m4TpTb2BpPZPTxE/mNDfY9kPJgPhcwz1SIy7vpeKBGHR9ff
+      GvgUxnA+IufyNRcfDhLYY0xjomkeTalMYMAsSWrE5wIDAQABo0IwQDAOBgNVHQ8B
+      Af8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUNC1RNTi4G9TtIjFI
+      uw+VB0p/kwswDQYJKoZIhvcNAQELBQADggIBAD0Te9bGfpTFZXwHPMvMNI7aSZEv
+      2rBZArfhmVJ7lSYgYHy4omBW96KMUtgbUPdqJuDE/3ToZXH24C2LX8FpD/9wNrFR
+      hqLyq3z+CvMnhyHxZewx/U/HXr24dDq+tHt53mXnKBjlj4mW1ofrKO4AGP5TFzaD
+      qAa7PrTNpcvQjYKbo8m3yz7TGetfGG2+J2hJ2KgRsksUDEPP9+oPJ1s0NRdIcIs/
+      Za6Z6LLYORpus7Zg7g63qLw4coGD6Jm2FQK2kVb14Y25bGChB9oZvegM4eFyVFVE
+      ozZt2/wOr2bn0p1b4lZLHpvkRmyKz1FesJKqTSVUIVDKDkMP3dt8CkJdDoJEm0uQ
+      sHSj7HCXjoZy0FKccSRBXLwBB8wwQ6AL0AjFMO8NoEorjTjoJVuMx2k/vLuztc6y
+      +q+pxvwAy49vLRvzHsAmN3ywdIJV6SD9EhtCa2G8Z6iubIAwxRxliSIYEl0jXG0D
+      6Weth795h6QaCaHASZRQJWn+W3RvMBdWwuSHq25yQMbMb3BK5M37Unv/JFs5ZQAF
+      0VLnISSVmCEBBO3Z3UljxHNdIp3g/nUhZXAJ62k4vhuHkWiMmsZyJbRyipFDY07P
+      ykWCNIo72w+IlvTUwKv2/fb7a56LTd6/q1hN0AyMUNyH1CN8CLolLrasoyCSrOmN
+      vqTgPqM5rZZ3F/H0
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: Contains a CA bundle that can be used to verify the
+        kube-apiserver when using internal endpoints such as the internal service
+        IP or kubernetes.default.svc. No other usage is guaranteed across distributions
+        of Kubernetes clusters.
+    creationTimestamp: "2026-08-22T11:07:43Z"
+    name: kube-root-ca.crt
+    namespace: default
+    resourceVersion: "7261701"
+    uid: 71f6bc4b-5c9f-436b-ba14-7176555f95a2
+- apiVersion: v1
+  data:
+    ANALYTICS_SERVICE_HOST: analytics
+    APP_ENV: production
+    AUDIT_HOST: compliance-audit
+    EXTERNAL_PORTAL_URL: https://telemetry.example.com
+    INGRESS_SERVICE_HOST: event-ingestion
+    INTERNAL_PORTAL_URL: https://internal.telemetry.example.com
+    TRAFFIC_CONTROL_HOST: traffic-control
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"ANALYTICS_SERVICE_HOST":"analytics","APP_ENV":"production","AUDIT_HOST":"compliance-audit","EXTERNAL_PORTAL_URL":"https://telemetry.example.com","INGRESS_SERVICE_HOST":"event-ingestion","INTERNAL_PORTAL_URL":"https://internal.telemetry.example.com","TRAFFIC_CONTROL_HOST":"traffic-control"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"telemetry-shared-config","namespace":"default"}}
+    creationTimestamp: "2026-08-22T11:08:35Z"
+    name: telemetry-shared-config
+    namespace: default
+    resourceVersion: "7261924"
+    uid: 3b2c5991-a7cf-4918-b14a-88713ae20b9d
+kind: List
+metadata:
+  resourceVersion: ""

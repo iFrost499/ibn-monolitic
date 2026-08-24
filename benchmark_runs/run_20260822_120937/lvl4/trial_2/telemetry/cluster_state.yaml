@@ -1,0 +1,2095 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-08-22T11:06:48Z"
+    generateName: compliance-auditor-75c48fd949-
+    generation: 1
+    labels:
+      app: compliance-auditor
+      pod-template-hash: 75c48fd949
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: compliance-auditor-75c48fd949-gztwm
+    namespace: telemetry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: compliance-auditor-75c48fd949
+      uid: cfea24d1-cc95-4ad9-ad36-0312a3f0c0c4
+    resourceVersion: "7261308"
+    uid: 2cc07b8a-d75e-499a-bf1d-7f6d2fd8c293
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - while true; do echo audit; sleep 30; done
+      image: busybox:1.37
+      imagePullPolicy: IfNotPresent
+      name: compliance-auditor
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-zmqpq
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-zmqpq
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:53Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:48Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:53Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:53Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:48Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://5ecf135bccfd5b54f796c78cfc48f8b3aaecfe38cb1410544bcee2f0eba8cc78
+      image: docker.io/library/busybox:1.37
+      imageID: docker.io/library/busybox@sha256:9db7b59979c38555a39def84a31fb98b5296952f9e3afd4f6f11f05b07adfab0
+      lastState: {}
+      name: compliance-auditor
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-22T11:06:52Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 10
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-zmqpq
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.32
+    podIPs:
+    - ip: 10.224.0.32
+    qosClass: BestEffort
+    startTime: "2026-08-22T11:06:48Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-08-22T11:06:48Z"
+    generateName: event-processor-65c9d8bb67-
+    generation: 1
+    labels:
+      app: event-processor
+      pod-template-hash: 65c9d8bb67
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: event-processor-65c9d8bb67-sgq5s
+    namespace: telemetry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: event-processor-65c9d8bb67
+      uid: 69c3430d-a09c-4056-9ca7-2e26b0f94312
+    resourceVersion: "7261262"
+    uid: 982932cc-5e0e-4597-ac2f-5d5864b8b94f
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - python -m http.server 8081
+      image: python:3.12-alpine
+      imagePullPolicy: IfNotPresent
+      name: event-processor
+      ports:
+      - containerPort: 8081
+        protocol: TCP
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-47tv6
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-47tv6
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:48Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:48Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://5eef50e2600b1af02f63cebe41fc9675d295ea419a4f4164bd17507b3f675929
+      image: docker.io/library/python:3.12-alpine
+      imageID: docker.io/library/python@sha256:d09d15e60962ca365d1cd544a48773bac9d33f2fb1b00f2aa0deec78ade7dc31
+      lastState: {}
+      name: event-processor
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-22T11:06:48Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-47tv6
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.13
+    podIPs:
+    - ip: 10.224.0.13
+    qosClass: BestEffort
+    startTime: "2026-08-22T11:06:48Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-08-22T11:06:48Z"
+    generateName: gateway-798cb9f5c-
+    generation: 1
+    labels:
+      app: gateway
+      pod-template-hash: 798cb9f5c
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: gateway-798cb9f5c-8g2q6
+    namespace: telemetry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: gateway-798cb9f5c
+      uid: 6caf1c0d-f369-427e-972a-1e2d2a91f198
+    resourceVersion: "7261282"
+    uid: e37097de-c70c-40db-957f-b293a2ab7574
+  spec:
+    containers:
+    - image: nginx:1.27-alpine
+      imagePullPolicy: IfNotPresent
+      name: gateway
+      ports:
+      - containerPort: 8080
+        protocol: TCP
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/nginx
+        name: cfg
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-tdfvj
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - configMap:
+        defaultMode: 420
+        name: telemetry-gateway-config
+      name: cfg
+    - name: kube-api-access-tdfvj
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:50Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:48Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:50Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:50Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:48Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://198e54bfdca671873fc4fa0d00e24ced75601824b41f11391f1d8b3678f7275f
+      image: docker.io/library/nginx:1.27-alpine
+      imageID: docker.io/library/nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+      lastState: {}
+      name: gateway
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-22T11:06:49Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /etc/nginx
+        name: cfg
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-tdfvj
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.7
+    podIPs:
+    - ip: 10.224.0.7
+    qosClass: BestEffort
+    startTime: "2026-08-22T11:06:48Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-08-22T11:06:47Z"
+    generateName: ingest-api-67989d9c6f-
+    generation: 1
+    labels:
+      app: ingest-api
+      pod-template-hash: 67989d9c6f
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: ingest-api-67989d9c6f-5zd8b
+    namespace: telemetry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: ingest-api-67989d9c6f
+      uid: d9c02f34-55f4-4adb-b16e-ee446370d1ec
+    resourceVersion: "7261267"
+    uid: 92e775eb-d9c9-4952-9a66-2bd7eee6a592
+  spec:
+    containers:
+    - image: nginx:1.27-alpine
+      imagePullPolicy: IfNotPresent
+      name: ingest-api
+      ports:
+      - containerPort: 8080
+        protocol: TCP
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/nginx
+        name: cfg
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-xw67p
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - configMap:
+        defaultMode: 420
+        name: telemetry-gateway-config
+      name: cfg
+    - name: kube-api-access-xw67p
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:47Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:47Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://eaef658a23ba7c3eb37ad2a2ca672e29ff7ea2a3bc59be7677945be877b8ecb0
+      image: docker.io/library/nginx:1.27-alpine
+      imageID: docker.io/library/nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+      lastState: {}
+      name: ingest-api
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-22T11:06:48Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /etc/nginx
+        name: cfg
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-xw67p
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.14
+    podIPs:
+    - ip: 10.224.0.14
+    qosClass: BestEffort
+    startTime: "2026-08-22T11:06:47Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-08-22T11:06:47Z"
+    generateName: prometheus-564d6bf87f-
+    generation: 1
+    labels:
+      app: prometheus
+      pod-template-hash: 564d6bf87f
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: prometheus-564d6bf87f-xxcqx
+    namespace: telemetry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: prometheus-564d6bf87f
+      uid: 0bd4dbee-eb68-4229-bf85-7ac289249a27
+    resourceVersion: "7261346"
+    uid: abfcdd8c-a5ee-4234-808f-ea0dd2e3e83d
+  spec:
+    containers:
+    - args:
+      - --config.file=/etc/prometheus/prometheus.yml
+      image: prom/prometheus:v2.54.1
+      imagePullPolicy: IfNotPresent
+      name: prometheus
+      ports:
+      - containerPort: 9090
+        protocol: TCP
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/prometheus
+        name: cfg
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-zkhc5
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - configMap:
+        defaultMode: 420
+        name: telemetry-gateway-config
+      name: cfg
+    - name: kube-api-access-zkhc5
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:54Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:47Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:56Z"
+      message: 'containers with unready status: [prometheus]'
+      observedGeneration: 1
+      reason: ContainersNotReady
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:56Z"
+      message: 'containers with unready status: [prometheus]'
+      observedGeneration: 1
+      reason: ContainersNotReady
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:47Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://170ceea745bc6e538087c209b2459f0f62cc82377655607c27f6696fcdc32f75
+      image: docker.io/prom/prometheus:v2.54.1
+      imageID: docker.io/prom/prometheus@sha256:f6639335d34a77d9d9db382b92eeb7fc00934be8eae81dbc03b31cfe90411a94
+      lastState:
+        terminated:
+          containerID: containerd://9152c5c5f941f7b08a776ab4752ed89830b04b9771ebf4c12e886e111ce03439
+          exitCode: 2
+          finishedAt: "2026-08-22T11:06:53Z"
+          reason: Error
+          startedAt: "2026-08-22T11:06:53Z"
+      name: prometheus
+      ready: false
+      resources: {}
+      restartCount: 1
+      started: false
+      state:
+        terminated:
+          containerID: containerd://170ceea745bc6e538087c209b2459f0f62cc82377655607c27f6696fcdc32f75
+          exitCode: 2
+          finishedAt: "2026-08-22T11:06:56Z"
+          reason: Error
+          startedAt: "2026-08-22T11:06:56Z"
+      user:
+        linux:
+          gid: 65534
+          supplementalGroups:
+          - 65534
+          uid: 65534
+      volumeMounts:
+      - mountPath: /etc/prometheus
+        name: cfg
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-zkhc5
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.12
+    podIPs:
+    - ip: 10.224.0.12
+    qosClass: BestEffort
+    startTime: "2026-08-22T11:06:47Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-08-22T11:06:48Z"
+    generateName: storage-migration-65d6bcb8c5-
+    generation: 1
+    labels:
+      app: storage-migration
+      pod-template-hash: 65d6bcb8c5
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: storage-migration-65d6bcb8c5-hfh5h
+    namespace: telemetry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: storage-migration-65d6bcb8c5
+      uid: fb39ec0e-b7ae-4dde-b24c-b6dd95c5a058
+    resourceVersion: "7261350"
+    uid: 3d1f4a5c-8a98-4168-b434-8681d8c230c0
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - echo removing legacy monolith and storage && sleep 5
+      image: busybox:1.37
+      imagePullPolicy: IfNotPresent
+      name: storage-migration
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-dbfbl
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-dbfbl
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:53Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:48Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:58Z"
+      message: 'containers with unready status: [storage-migration]'
+      observedGeneration: 1
+      reason: ContainersNotReady
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:58Z"
+      message: 'containers with unready status: [storage-migration]'
+      observedGeneration: 1
+      reason: ContainersNotReady
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-22T11:06:48Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://808ac07b52d13eb8cf264dcccb006f2bbc3323f0da3bd6a2fc8aa6f66d69c734
+      image: docker.io/library/busybox:1.37
+      imageID: docker.io/library/busybox@sha256:9db7b59979c38555a39def84a31fb98b5296952f9e3afd4f6f11f05b07adfab0
+      lastState: {}
+      name: storage-migration
+      ready: false
+      resources: {}
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://808ac07b52d13eb8cf264dcccb006f2bbc3323f0da3bd6a2fc8aa6f66d69c734
+          exitCode: 0
+          finishedAt: "2026-08-22T11:06:57Z"
+          reason: Completed
+          startedAt: "2026-08-22T11:06:52Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 10
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-dbfbl
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.25
+    podIPs:
+    - ip: 10.224.0.25
+    qosClass: BestEffort
+    startTime: "2026-08-22T11:06:48Z"
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"event-processor","namespace":"telemetry"},"spec":{"ports":[{"port":8081,"targetPort":8081}],"selector":{"app":"event-processor"}}}
+    creationTimestamp: "2026-08-22T11:06:48Z"
+    name: event-processor
+    namespace: telemetry
+    resourceVersion: "7261200"
+    uid: 492596bf-01c2-41e0-9e09-fc6468c6ecd0
+  spec:
+    clusterIP: 10.0.12.38
+    clusterIPs:
+    - 10.0.12.38
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8081
+      protocol: TCP
+      targetPort: 8081
+    selector:
+      app: event-processor
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"gateway","namespace":"telemetry"},"spec":{"ports":[{"port":80,"targetPort":8080}],"selector":{"app":"gateway"}}}
+    creationTimestamp: "2026-08-22T11:06:48Z"
+    name: gateway
+    namespace: telemetry
+    resourceVersion: "7261223"
+    uid: 6203d684-b94e-4566-84ed-f8fb8e5dc114
+  spec:
+    clusterIP: 10.0.173.10
+    clusterIPs:
+    - 10.0.173.10
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: gateway
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"ingest-api","namespace":"telemetry"},"spec":{"ports":[{"port":8080,"targetPort":8080}],"selector":{"app":"ingest-api"}}}
+    creationTimestamp: "2026-08-22T11:06:48Z"
+    name: ingest-api
+    namespace: telemetry
+    resourceVersion: "7261183"
+    uid: d697870d-080a-4e98-be32-55ccc5335105
+  spec:
+    clusterIP: 10.0.116.43
+    clusterIPs:
+    - 10.0.116.43
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: ingest-api
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"prometheus","namespace":"telemetry"},"spec":{"ports":[{"port":9090,"targetPort":9090}],"selector":{"app":"prometheus"}}}
+    creationTimestamp: "2026-08-22T11:06:47Z"
+    name: prometheus
+    namespace: telemetry
+    resourceVersion: "7261166"
+    uid: 55e31f7a-f46d-441a-9eb1-f7c74c0c7c31
+  spec:
+    clusterIP: 10.0.245.226
+    clusterIPs:
+    - 10.0.245.226
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 9090
+      protocol: TCP
+      targetPort: 9090
+    selector:
+      app: prometheus
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"compliance-auditor","namespace":"telemetry"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"compliance-auditor"}},"template":{"metadata":{"labels":{"app":"compliance-auditor"}},"spec":{"containers":[{"command":["sh","-c","while true; do echo audit; sleep 30; done"],"image":"busybox:1.37","name":"compliance-auditor"}]}}}}
+    creationTimestamp: "2026-08-22T11:06:48Z"
+    generation: 1
+    name: compliance-auditor
+    namespace: telemetry
+    resourceVersion: "7261310"
+    uid: d9a39972-1ce8-4f78-859b-7d517052b94d
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: compliance-auditor
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: compliance-auditor
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - while true; do echo audit; sleep 30; done
+          image: busybox:1.37
+          imagePullPolicy: IfNotPresent
+          name: compliance-auditor
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-22T11:06:53Z"
+      lastUpdateTime: "2026-08-22T11:06:53Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-22T11:06:48Z"
+      lastUpdateTime: "2026-08-22T11:06:53Z"
+      message: ReplicaSet "compliance-auditor-75c48fd949" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"event-processor","namespace":"telemetry"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"event-processor"}},"template":{"metadata":{"labels":{"app":"event-processor"}},"spec":{"containers":[{"command":["sh","-c","python -m http.server 8081"],"image":"python:3.12-alpine","name":"event-processor","ports":[{"containerPort":8081}]}]}}}}
+    creationTimestamp: "2026-08-22T11:06:48Z"
+    generation: 1
+    name: event-processor
+    namespace: telemetry
+    resourceVersion: "7261266"
+    uid: fd6a68f1-36d5-4a2a-8221-2957f8738e52
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: event-processor
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: event-processor
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - python -m http.server 8081
+          image: python:3.12-alpine
+          imagePullPolicy: IfNotPresent
+          name: event-processor
+          ports:
+          - containerPort: 8081
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-22T11:06:49Z"
+      lastUpdateTime: "2026-08-22T11:06:49Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-22T11:06:48Z"
+      lastUpdateTime: "2026-08-22T11:06:49Z"
+      message: ReplicaSet "event-processor-65c9d8bb67" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"gateway","namespace":"telemetry"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"gateway"}},"template":{"metadata":{"labels":{"app":"gateway"}},"spec":{"containers":[{"image":"nginx:1.27-alpine","name":"gateway","ports":[{"containerPort":8080}],"volumeMounts":[{"mountPath":"/etc/nginx","name":"cfg"}]}],"volumes":[{"configMap":{"name":"telemetry-gateway-config"},"name":"cfg"}]}}}}
+    creationTimestamp: "2026-08-22T11:06:48Z"
+    generation: 1
+    name: gateway
+    namespace: telemetry
+    resourceVersion: "7261286"
+    uid: 1590d3e8-2324-4ce5-94c9-b71e3429be5e
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: gateway
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: gateway
+      spec:
+        containers:
+        - image: nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          name: gateway
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/nginx
+            name: cfg
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: telemetry-gateway-config
+          name: cfg
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-22T11:06:50Z"
+      lastUpdateTime: "2026-08-22T11:06:50Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-22T11:06:48Z"
+      lastUpdateTime: "2026-08-22T11:06:50Z"
+      message: ReplicaSet "gateway-798cb9f5c" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"ingest-api","namespace":"telemetry"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"ingest-api"}},"template":{"metadata":{"labels":{"app":"ingest-api"}},"spec":{"containers":[{"image":"nginx:1.27-alpine","name":"ingest-api","ports":[{"containerPort":8080}],"volumeMounts":[{"mountPath":"/etc/nginx","name":"cfg"}]}],"volumes":[{"configMap":{"name":"telemetry-gateway-config"},"name":"cfg"}]}}}}
+    creationTimestamp: "2026-08-22T11:06:47Z"
+    generation: 1
+    name: ingest-api
+    namespace: telemetry
+    resourceVersion: "7261271"
+    uid: d2db4aa8-5394-4b22-a42a-c2e27ff0dcd5
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: ingest-api
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: ingest-api
+      spec:
+        containers:
+        - image: nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          name: ingest-api
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/nginx
+            name: cfg
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: telemetry-gateway-config
+          name: cfg
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-22T11:06:49Z"
+      lastUpdateTime: "2026-08-22T11:06:49Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-22T11:06:47Z"
+      lastUpdateTime: "2026-08-22T11:06:49Z"
+      message: ReplicaSet "ingest-api-67989d9c6f" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"prometheus","namespace":"telemetry"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"prometheus"}},"template":{"metadata":{"labels":{"app":"prometheus"}},"spec":{"containers":[{"args":["--config.file=/etc/prometheus/prometheus.yml"],"image":"prom/prometheus:v2.54.1","name":"prometheus","ports":[{"containerPort":9090}],"volumeMounts":[{"mountPath":"/etc/prometheus","name":"cfg"}]}],"volumes":[{"configMap":{"name":"telemetry-gateway-config"},"name":"cfg"}]}}}}
+    creationTimestamp: "2026-08-22T11:06:47Z"
+    generation: 1
+    name: prometheus
+    namespace: telemetry
+    resourceVersion: "7261337"
+    uid: 308538f2-9fca-4b34-8348-a93df802bb68
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: prometheus
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: prometheus
+      spec:
+        containers:
+        - args:
+          - --config.file=/etc/prometheus/prometheus.yml
+          image: prom/prometheus:v2.54.1
+          imagePullPolicy: IfNotPresent
+          name: prometheus
+          ports:
+          - containerPort: 9090
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/prometheus
+            name: cfg
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: telemetry-gateway-config
+          name: cfg
+  status:
+    conditions:
+    - lastTransitionTime: "2026-08-22T11:06:47Z"
+      lastUpdateTime: "2026-08-22T11:06:54Z"
+      message: ReplicaSet "prometheus-564d6bf87f" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-08-22T11:06:56Z"
+      lastUpdateTime: "2026-08-22T11:06:56Z"
+      message: Deployment does not have minimum availability.
+      reason: MinimumReplicasUnavailable
+      status: "False"
+      type: Available
+    observedGeneration: 1
+    replicas: 1
+    terminatingReplicas: 0
+    unavailableReplicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"storage-migration","namespace":"telemetry"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"storage-migration"}},"template":{"metadata":{"labels":{"app":"storage-migration"}},"spec":{"containers":[{"command":["sh","-c","echo removing legacy monolith and storage \u0026\u0026 sleep 5"],"image":"busybox:1.37","name":"storage-migration"}]}}}}
+    creationTimestamp: "2026-08-22T11:06:48Z"
+    generation: 1
+    name: storage-migration
+    namespace: telemetry
+    resourceVersion: "7261352"
+    uid: 7d176a76-7c16-4803-beb2-48bc7e940b7f
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: storage-migration
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: storage-migration
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - echo removing legacy monolith and storage && sleep 5
+          image: busybox:1.37
+          imagePullPolicy: IfNotPresent
+          name: storage-migration
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastTransitionTime: "2026-08-22T11:06:48Z"
+      lastUpdateTime: "2026-08-22T11:06:53Z"
+      message: ReplicaSet "storage-migration-65d6bcb8c5" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-08-22T11:06:58Z"
+      lastUpdateTime: "2026-08-22T11:06:58Z"
+      message: Deployment does not have minimum availability.
+      reason: MinimumReplicasUnavailable
+      status: "False"
+      type: Available
+    observedGeneration: 1
+    replicas: 1
+    terminatingReplicas: 0
+    unavailableReplicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-22T11:06:48Z"
+    generation: 1
+    labels:
+      app: compliance-auditor
+      pod-template-hash: 75c48fd949
+    name: compliance-auditor-75c48fd949
+    namespace: telemetry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: compliance-auditor
+      uid: d9a39972-1ce8-4f78-859b-7d517052b94d
+    resourceVersion: "7261309"
+    uid: cfea24d1-cc95-4ad9-ad36-0312a3f0c0c4
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: compliance-auditor
+        pod-template-hash: 75c48fd949
+    template:
+      metadata:
+        labels:
+          app: compliance-auditor
+          pod-template-hash: 75c48fd949
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - while true; do echo audit; sleep 30; done
+          image: busybox:1.37
+          imagePullPolicy: IfNotPresent
+          name: compliance-auditor
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-22T11:06:48Z"
+    generation: 1
+    labels:
+      app: event-processor
+      pod-template-hash: 65c9d8bb67
+    name: event-processor-65c9d8bb67
+    namespace: telemetry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: event-processor
+      uid: fd6a68f1-36d5-4a2a-8221-2957f8738e52
+    resourceVersion: "7261265"
+    uid: 69c3430d-a09c-4056-9ca7-2e26b0f94312
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: event-processor
+        pod-template-hash: 65c9d8bb67
+    template:
+      metadata:
+        labels:
+          app: event-processor
+          pod-template-hash: 65c9d8bb67
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - python -m http.server 8081
+          image: python:3.12-alpine
+          imagePullPolicy: IfNotPresent
+          name: event-processor
+          ports:
+          - containerPort: 8081
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-22T11:06:48Z"
+    generation: 1
+    labels:
+      app: gateway
+      pod-template-hash: 798cb9f5c
+    name: gateway-798cb9f5c
+    namespace: telemetry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: gateway
+      uid: 1590d3e8-2324-4ce5-94c9-b71e3429be5e
+    resourceVersion: "7261285"
+    uid: 6caf1c0d-f369-427e-972a-1e2d2a91f198
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: gateway
+        pod-template-hash: 798cb9f5c
+    template:
+      metadata:
+        labels:
+          app: gateway
+          pod-template-hash: 798cb9f5c
+      spec:
+        containers:
+        - image: nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          name: gateway
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/nginx
+            name: cfg
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: telemetry-gateway-config
+          name: cfg
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-22T11:06:47Z"
+    generation: 1
+    labels:
+      app: ingest-api
+      pod-template-hash: 67989d9c6f
+    name: ingest-api-67989d9c6f
+    namespace: telemetry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: ingest-api
+      uid: d2db4aa8-5394-4b22-a42a-c2e27ff0dcd5
+    resourceVersion: "7261269"
+    uid: d9c02f34-55f4-4adb-b16e-ee446370d1ec
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: ingest-api
+        pod-template-hash: 67989d9c6f
+    template:
+      metadata:
+        labels:
+          app: ingest-api
+          pod-template-hash: 67989d9c6f
+      spec:
+        containers:
+        - image: nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          name: ingest-api
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/nginx
+            name: cfg
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: telemetry-gateway-config
+          name: cfg
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-22T11:06:47Z"
+    generation: 1
+    labels:
+      app: prometheus
+      pod-template-hash: 564d6bf87f
+    name: prometheus-564d6bf87f
+    namespace: telemetry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: prometheus
+      uid: 308538f2-9fca-4b34-8348-a93df802bb68
+    resourceVersion: "7261336"
+    uid: 0bd4dbee-eb68-4229-bf85-7ac289249a27
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: prometheus
+        pod-template-hash: 564d6bf87f
+    template:
+      metadata:
+        labels:
+          app: prometheus
+          pod-template-hash: 564d6bf87f
+      spec:
+        containers:
+        - args:
+          - --config.file=/etc/prometheus/prometheus.yml
+          image: prom/prometheus:v2.54.1
+          imagePullPolicy: IfNotPresent
+          name: prometheus
+          ports:
+          - containerPort: 9090
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/prometheus
+            name: cfg
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: telemetry-gateway-config
+          name: cfg
+  status:
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-22T11:06:48Z"
+    generation: 1
+    labels:
+      app: storage-migration
+      pod-template-hash: 65d6bcb8c5
+    name: storage-migration-65d6bcb8c5
+    namespace: telemetry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: storage-migration
+      uid: 7d176a76-7c16-4803-beb2-48bc7e940b7f
+    resourceVersion: "7261351"
+    uid: fb39ec0e-b7ae-4dde-b24c-b6dd95c5a058
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: storage-migration
+        pod-template-hash: 65d6bcb8c5
+    template:
+      metadata:
+        labels:
+          app: storage-migration
+          pod-template-hash: 65d6bcb8c5
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - echo removing legacy monolith and storage && sleep 5
+          image: busybox:1.37
+          imagePullPolicy: IfNotPresent
+          name: storage-migration
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"compliance-auditor-policy","namespace":"telemetry"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"event-processor"}}}],"ports":[{"port":80,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"compliance-auditor"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-22T11:06:49Z"
+    generation: 1
+    name: compliance-auditor-policy
+    namespace: telemetry
+    resourceVersion: "7261275"
+    uid: af9cb265-1886-4abc-b08a-b27e55748436
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector: {}
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: event-processor
+      ports:
+      - port: 80
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: compliance-auditor
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-all","namespace":"telemetry"},"spec":{"podSelector":{},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-22T11:06:48Z"
+    generation: 1
+    name: default-deny-all
+    namespace: telemetry
+    resourceVersion: "7261257"
+    uid: 3834a059-50d6-489b-ab02-a1d7bc108b6a
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"event-processor-policy","namespace":"telemetry"},"spec":{"egress":[{"ports":[{"port":80,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"compliance-auditor"}}}]},{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"ingest-api"}}}],"ports":[{"port":8081,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"event-processor"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-22T11:06:49Z"
+    generation: 1
+    name: event-processor-policy
+    namespace: telemetry
+    resourceVersion: "7261272"
+    uid: 0387dbbb-d0c5-4de9-8449-43ecac7c9e2c
+  spec:
+    egress:
+    - ports:
+      - port: 80
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: compliance-auditor
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector: {}
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: ingest-api
+      ports:
+      - port: 8081
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: event-processor
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"gateway-allow-ingress-from-namespace","namespace":"telemetry"},"spec":{"egress":[{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"ingest-api"}}}]},{"ports":[{"port":8081,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"event-processor"}}}]},{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"gateway"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"gateway"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-22T11:06:48Z"
+    generation: 1
+    name: gateway-allow-ingress-from-namespace
+    namespace: telemetry
+    resourceVersion: "7261260"
+    uid: 64f1b086-8972-466e-add5-9f447e0876f7
+  spec:
+    egress:
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: ingest-api
+    - ports:
+      - port: 8081
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: event-processor
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector: {}
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: gateway
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: gateway
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"ingest-api-policy","namespace":"telemetry"},"spec":{"egress":[{"ports":[{"port":8081,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"event-processor"}}}]},{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"gateway"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"ingest-api"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-22T11:06:49Z"
+    generation: 1
+    name: ingest-api-policy
+    namespace: telemetry
+    resourceVersion: "7261261"
+    uid: bbe424ca-4bb9-4cc2-85a9-d2370786ed2e
+  spec:
+    egress:
+    - ports:
+      - port: 8081
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: event-processor
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector: {}
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: gateway
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: ingest-api
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: v1
+  data:
+    ca.crt: |
+      -----BEGIN CERTIFICATE-----
+      MIIE6DCCAtCgAwIBAgIQUr9cGsN9jGsmPnvh5G0kgDANBgkqhkiG9w0BAQsFADAN
+      MQswCQYDVQQDEwJjYTAgFw0yNjA4MDIwNzM2MzlaGA8yMDU2MDgwMjA3NDYzOVow
+      DTELMAkGA1UEAxMCY2EwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCy
+      ByjtZx/GklJkZI/mI5U4ZG9GSlgRwMp/QnYQiMdYwCKfpyh37p1tYL42f7/5Fq+m
+      JlBQ6rHsvGzk/VjxtIYOxXN7m4lcOykZHHiRIPIlULj0mZXcUM7iEQlXKKdWIsXQ
+      2rqzqPtipFpkVSNkZLPK4Lbeit8kX93zhLWB/54CvHs/PAzHz2/rnW7pcg6GLqqA
+      5i3IOSE7Wr3V04eUHHfqIQO0To1skmPQ7spiA2GGseQZDwh/WFsr+6uIr2ZbIQST
+      q8jJm02vZNXX0+SkR57yLat9LuYU1ZFOdVik9tm6iFt3j3cS9+EQ5H9w2EyL+jv8
+      Bmm6MSx2ibXCpTCeM29req89EUTahw+UqOdTAZjM/jCdQY+6L/ubfipUusDgCAyR
+      0cxOgKh8ftQVKxylxVkaupSBoL4V3jeV/zMrs7vlQDirpyeRKp3KKdtEKzsSmLrM
+      fxrywSiI3t8hFKRluXf3LwHZ9wEKc75o3QpHVhMP2+UP4p2cI+0R3RVux9ChybgI
+      C9s5BwzwrUuC1q7InVTAUtGBtsGBp6wNSe0hq63wfPa9Y1yFUdnKVvqXZLNaV0O4
+      /MmPDonbiREn3a9F3m4TpTb2BpPZPTxE/mNDfY9kPJgPhcwz1SIy7vpeKBGHR9ff
+      GvgUxnA+IufyNRcfDhLYY0xjomkeTalMYMAsSWrE5wIDAQABo0IwQDAOBgNVHQ8B
+      Af8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUNC1RNTi4G9TtIjFI
+      uw+VB0p/kwswDQYJKoZIhvcNAQELBQADggIBAD0Te9bGfpTFZXwHPMvMNI7aSZEv
+      2rBZArfhmVJ7lSYgYHy4omBW96KMUtgbUPdqJuDE/3ToZXH24C2LX8FpD/9wNrFR
+      hqLyq3z+CvMnhyHxZewx/U/HXr24dDq+tHt53mXnKBjlj4mW1ofrKO4AGP5TFzaD
+      qAa7PrTNpcvQjYKbo8m3yz7TGetfGG2+J2hJ2KgRsksUDEPP9+oPJ1s0NRdIcIs/
+      Za6Z6LLYORpus7Zg7g63qLw4coGD6Jm2FQK2kVb14Y25bGChB9oZvegM4eFyVFVE
+      ozZt2/wOr2bn0p1b4lZLHpvkRmyKz1FesJKqTSVUIVDKDkMP3dt8CkJdDoJEm0uQ
+      sHSj7HCXjoZy0FKccSRBXLwBB8wwQ6AL0AjFMO8NoEorjTjoJVuMx2k/vLuztc6y
+      +q+pxvwAy49vLRvzHsAmN3ywdIJV6SD9EhtCa2G8Z6iubIAwxRxliSIYEl0jXG0D
+      6Weth795h6QaCaHASZRQJWn+W3RvMBdWwuSHq25yQMbMb3BK5M37Unv/JFs5ZQAF
+      0VLnISSVmCEBBO3Z3UljxHNdIp3g/nUhZXAJ62k4vhuHkWiMmsZyJbRyipFDY07P
+      ykWCNIo72w+IlvTUwKv2/fb7a56LTd6/q1hN0AyMUNyH1CN8CLolLrasoyCSrOmN
+      vqTgPqM5rZZ3F/H0
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: Contains a CA bundle that can be used to verify the
+        kube-apiserver when using internal endpoints such as the internal service
+        IP or kubernetes.default.svc. No other usage is guaranteed across distributions
+        of Kubernetes clusters.
+    creationTimestamp: "2026-08-22T11:06:28Z"
+    name: kube-root-ca.crt
+    namespace: telemetry
+    resourceVersion: "7261063"
+    uid: deee82a0-a8ee-439d-964d-6d5d8d54777a
+- apiVersion: v1
+  data:
+    nginx.conf: |
+      events {}
+      http {
+        upstream ingest_api { server ingest-api:8080; }
+        upstream event_processor { server event-processor:8081; }
+        server {
+          listen 8080;
+          location /ingest {
+            proxy_pass http://ingest_api;
+          }
+          location /events {
+            proxy_pass http://event_processor;
+          }
+        }
+      }
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"nginx.conf":"events {}\nhttp {\n  upstream ingest_api { server ingest-api:8080; }\n  upstream event_processor { server event-processor:8081; }\n  server {\n    listen 8080;\n    location /ingest {\n      proxy_pass http://ingest_api;\n    }\n    location /events {\n      proxy_pass http://event_processor;\n    }\n  }\n}\n"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"telemetry-gateway-config","namespace":"telemetry"}}
+    creationTimestamp: "2026-08-22T11:06:47Z"
+    name: telemetry-gateway-config
+    namespace: telemetry
+    resourceVersion: "7261149"
+    uid: 16ab4dcc-8865-4c02-a58b-b4d6f9f008a1
+- apiVersion: v1
+  data:
+    processors.yaml: |
+      routes:
+        - name: pii-redaction
+          match: "*"
+          action: redact
+        - name: compliance-audit
+          match: "*"
+          action: audit
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"processors.yaml":"routes:\n  - name: pii-redaction\n    match: \"*\"\n    action: redact\n  - name: compliance-audit\n    match: \"*\"\n    action: audit\n"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"telemetry-pipeline-config","namespace":"telemetry"}}
+    creationTimestamp: "2026-08-22T11:06:47Z"
+    name: telemetry-pipeline-config
+    namespace: telemetry
+    resourceVersion: "7261150"
+    uid: 7af23cfa-7c4c-4784-9a71-ef8c95e91977
+kind: List
+metadata:
+  resourceVersion: ""

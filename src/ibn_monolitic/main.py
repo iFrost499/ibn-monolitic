@@ -1,7 +1,7 @@
 import argparse
 import json
 import os
-from typing import Any
+from typing import Any, TypedDict
 
 import dotenv
 from langchain_core.messages import HumanMessage
@@ -10,8 +10,16 @@ from ibn_monolitic.common.classes import SemanticIntent
 from ibn_monolitic.common.config import logger
 from ibn_monolitic.services.translator import translate_intent_to_ontology
 
+    
 
-def load_scenarios() -> list[dict[str, Any]]:
+class Scenario(TypedDict):
+    id: str
+    level: str
+    description: str
+    intent: str
+    expected_behavior: str
+
+def load_scenarios() -> list[Scenario]:
     try:
         with open("scenarios.json") as f:
             return json.load(f)
@@ -19,7 +27,7 @@ def load_scenarios() -> list[dict[str, Any]]:
         return []
 
 
-def get_user_intent(args: argparse.Namespace, scenarios: list[dict[str, Any]]) -> str | None:
+def get_user_intent(args: argparse.Namespace, scenarios: list[Scenario]) -> str | None:
     """Get user intent from command-line arguments or scenario input."""
     if args.list:
         logger.info("Available Scenarios:")

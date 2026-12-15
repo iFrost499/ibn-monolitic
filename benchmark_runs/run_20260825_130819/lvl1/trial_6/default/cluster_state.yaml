@@ -1,0 +1,1554 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubernetes.io/limit-ranger: 'LimitRanger plugin set: cpu, memory request for
+        container order-api; cpu, memory limit for container order-api'
+    creationTimestamp: "2026-08-25T11:22:44Z"
+    generateName: order-api-68bfbcbf4c-
+    generation: 1
+    labels:
+      app: order-api
+      pod-template-hash: 68bfbcbf4c
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: order-api-68bfbcbf4c-lcqnq
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: order-api-68bfbcbf4c
+      uid: 1c20d17d-cd4b-4049-ba21-e0b1b372d411
+    resourceVersion: "8359967"
+    uid: e5c34b42-e3a4-481d-befd-7e3260dccdfa
+  spec:
+    containers:
+    - args:
+      - -listen=:8080
+      - -text=Order API is online
+      env:
+      - name: DB_HOST
+        valueFrom:
+          configMapKeyRef:
+            key: DB_HOST
+            name: order-api-config
+      - name: DB_PORT
+        valueFrom:
+          configMapKeyRef:
+            key: DB_PORT
+            name: order-api-config
+      - name: DB_NAME
+        valueFrom:
+          configMapKeyRef:
+            key: DB_NAME
+            name: order-api-config
+      - name: POSTGRES_USER
+        valueFrom:
+          secretKeyRef:
+            key: POSTGRES_USER
+            name: product-db-secret
+      - name: POSTGRES_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            key: POSTGRES_PASSWORD
+            name: product-db-secret
+      image: hashicorp/http-echo:1.0
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: order-api
+      ports:
+      - containerPort: 8080
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-8l8wp
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: kube-api-access-8l8wp
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T11:22:44Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T11:22:44Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T11:22:50Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T11:22:50Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T11:22:44Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 128Mi
+      containerID: containerd://375480229eda239ef8618545af49bafa8c661608ecb4961ffc9a06eb501bd626
+      image: docker.io/hashicorp/http-echo:1.0
+      imageID: docker.io/hashicorp/http-echo@sha256:fcb75f691c8b0414d670ae570240cbf95502cc18a9ba57e982ecac589760a186
+      lastState: {}
+      name: order-api
+      ready: true
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-25T11:22:44Z"
+      user:
+        linux:
+          gid: 65532
+          supplementalGroups:
+          - 65532
+          uid: 65532
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-8l8wp
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.14
+    podIPs:
+    - ip: 10.224.0.14
+    qosClass: Burstable
+    startTime: "2026-08-25T11:22:44Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubernetes.io/limit-ranger: 'LimitRanger plugin set: cpu, memory request for
+        container postgres; cpu, memory limit for container postgres'
+    creationTimestamp: "2026-08-25T11:22:44Z"
+    generateName: product-db-
+    generation: 1
+    labels:
+      app: product-db
+      apps.kubernetes.io/pod-index: "0"
+      controller-revision-hash: product-db-76f6cd5dc4
+      statefulset.kubernetes.io/pod-name: product-db-0
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: product-db-0
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: StatefulSet
+      name: product-db
+      uid: c2373a21-cbd9-4c13-8f8d-a23bbc3fc902
+    resourceVersion: "8360100"
+    uid: 9f82093a-8a89-4884-85d1-4a71546699c6
+  spec:
+    containers:
+    - env:
+      - name: POSTGRES_USER
+        valueFrom:
+          secretKeyRef:
+            key: POSTGRES_USER
+            name: product-db-secret
+      - name: POSTGRES_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            key: POSTGRES_PASSWORD
+            name: product-db-secret
+      - name: POSTGRES_DB
+        valueFrom:
+          secretKeyRef:
+            key: POSTGRES_DB
+            name: product-db-secret
+      - name: PGDATA
+        value: /var/lib/postgresql/data/pgdata
+      image: postgres:16-alpine
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        exec:
+          command:
+          - sh
+          - -c
+          - pg_isready -U $POSTGRES_USER
+        failureThreshold: 3
+        initialDelaySeconds: 15
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      name: postgres
+      ports:
+      - containerPort: 5432
+        protocol: TCP
+      readinessProbe:
+        exec:
+          command:
+          - sh
+          - -c
+          - pg_isready -U $POSTGRES_USER
+        failureThreshold: 3
+        initialDelaySeconds: 15
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/lib/postgresql/data
+        name: data
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-b9szd
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: product-db-0
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    subdomain: product-db
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: data-product-db-0
+    - name: kube-api-access-b9szd
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T11:22:56Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T11:22:47Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T11:23:17Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T11:23:17Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T11:22:47Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 128Mi
+      containerID: containerd://05495ee26285836baada49cbe365e13244572e28352ce125b2dbbf4568cf7f9e
+      image: docker.io/library/postgres:16-alpine
+      imageID: docker.io/library/postgres@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
+      lastState: {}
+      name: postgres
+      ready: true
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-25T11:22:56Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/lib/postgresql/data
+        name: data
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-b9szd
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.27
+    podIPs:
+    - ip: 10.224.0.27
+    qosClass: Burstable
+    startTime: "2026-08-25T11:22:47Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubernetes.io/limit-ranger: 'LimitRanger plugin set: cpu, memory request for
+        container storefront; cpu, memory limit for container storefront'
+    creationTimestamp: "2026-08-25T11:22:44Z"
+    generateName: storefront-67f848b8cd-
+    generation: 1
+    labels:
+      app: storefront
+      pod-template-hash: 67f848b8cd
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: storefront-67f848b8cd-s4sjt
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: storefront-67f848b8cd
+      uid: eb785f69-6e6b-4a1b-9355-b827ebcf47f2
+    resourceVersion: "8359977"
+    uid: 0bbc7da3-3669-4c73-b0f8-ab90719d3157
+  spec:
+    containers:
+    - args:
+      - -listen=:8080
+      - -text=Storefront is online
+      env:
+      - name: ORDER_API_URL
+        valueFrom:
+          configMapKeyRef:
+            key: ORDER_API_URL
+            name: storefront-config
+      image: hashicorp/http-echo:1.0
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: storefront
+      ports:
+      - containerPort: 8080
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-dcwcl
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: kube-api-access-dcwcl
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T11:22:44Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T11:22:44Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T11:22:51Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T11:22:51Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T11:22:44Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 128Mi
+      containerID: containerd://21fd603e1275f82fa66000a79155dd864b6fb11f719aa2d275d03b2c599aaae7
+      image: docker.io/hashicorp/http-echo:1.0
+      imageID: docker.io/hashicorp/http-echo@sha256:fcb75f691c8b0414d670ae570240cbf95502cc18a9ba57e982ecac589760a186
+      lastState: {}
+      name: storefront
+      ready: true
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-25T11:22:44Z"
+      user:
+        linux:
+          gid: 65532
+          supplementalGroups:
+          - 65532
+          uid: 65532
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-dcwcl
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.28
+    podIPs:
+    - ip: 10.224.0.28
+    qosClass: Burstable
+    startTime: "2026-08-25T11:22:44Z"
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-08-25T11:21:40Z"
+    labels:
+      component: apiserver
+      provider: kubernetes
+    name: kubernetes
+    namespace: default
+    resourceVersion: "8359565"
+    uid: 55448c8a-a405-4cf6-906a-02663f170c69
+  spec:
+    clusterIP: 10.0.0.1
+    clusterIPs:
+    - 10.0.0.1
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: https
+      port: 443
+      protocol: TCP
+      targetPort: 443
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"order-api","namespace":"default"},"spec":{"ports":[{"name":"http","port":8080,"targetPort":8080}],"selector":{"app":"order-api"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-08-25T11:22:43Z"
+    name: order-api
+    namespace: default
+    resourceVersion: "8359856"
+    uid: f25eeffe-5b5b-43e7-bd62-e5d021b45a5c
+  spec:
+    clusterIP: 10.0.255.236
+    clusterIPs:
+    - 10.0.255.236
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: order-api
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"product-db","namespace":"default"},"spec":{"ports":[{"name":"postgres","port":5432,"targetPort":5432}],"selector":{"app":"product-db"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-08-25T11:22:43Z"
+    name: product-db
+    namespace: default
+    resourceVersion: "8359861"
+    uid: c4ba6f68-83e1-4408-bb31-ace7fa52b46a
+  spec:
+    clusterIP: 10.0.79.56
+    clusterIPs:
+    - 10.0.79.56
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: postgres
+      port: 5432
+      protocol: TCP
+      targetPort: 5432
+    selector:
+      app: product-db
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"storefront","namespace":"default"},"spec":{"ports":[{"name":"http","port":80,"targetPort":8080}],"selector":{"app":"storefront"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-08-25T11:22:43Z"
+    name: storefront
+    namespace: default
+    resourceVersion: "8359851"
+    uid: 5737782c-1612-4881-adad-148680ae0276
+  spec:
+    clusterIP: 10.0.15.146
+    clusterIPs:
+    - 10.0.15.146
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: storefront
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"order-api","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"order-api"}},"template":{"metadata":{"labels":{"app":"order-api"}},"spec":{"containers":[{"args":["-listen=:8080","-text=Order API is online"],"env":[{"name":"DB_HOST","valueFrom":{"configMapKeyRef":{"key":"DB_HOST","name":"order-api-config"}}},{"name":"DB_PORT","valueFrom":{"configMapKeyRef":{"key":"DB_PORT","name":"order-api-config"}}},{"name":"DB_NAME","valueFrom":{"configMapKeyRef":{"key":"DB_NAME","name":"order-api-config"}}},{"name":"POSTGRES_USER","valueFrom":{"secretKeyRef":{"key":"POSTGRES_USER","name":"product-db-secret"}}},{"name":"POSTGRES_PASSWORD","valueFrom":{"secretKeyRef":{"key":"POSTGRES_PASSWORD","name":"product-db-secret"}}}],"image":"hashicorp/http-echo:1.0","livenessProbe":{"httpGet":{"path":"/","port":8080},"initialDelaySeconds":3,"periodSeconds":5},"name":"order-api","ports":[{"containerPort":8080}],"readinessProbe":{"httpGet":{"path":"/","port":8080},"initialDelaySeconds":3,"periodSeconds":5}}]}}}}
+    creationTimestamp: "2026-08-25T11:22:44Z"
+    generation: 1
+    name: order-api
+    namespace: default
+    resourceVersion: "8359971"
+    uid: 14248d80-6be8-4727-bca2-1dbda5ea1258
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: order-api
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: order-api
+      spec:
+        containers:
+        - args:
+          - -listen=:8080
+          - -text=Order API is online
+          env:
+          - name: DB_HOST
+            valueFrom:
+              configMapKeyRef:
+                key: DB_HOST
+                name: order-api-config
+          - name: DB_PORT
+            valueFrom:
+              configMapKeyRef:
+                key: DB_PORT
+                name: order-api-config
+          - name: DB_NAME
+            valueFrom:
+              configMapKeyRef:
+                key: DB_NAME
+                name: order-api-config
+          - name: POSTGRES_USER
+            valueFrom:
+              secretKeyRef:
+                key: POSTGRES_USER
+                name: product-db-secret
+          - name: POSTGRES_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: POSTGRES_PASSWORD
+                name: product-db-secret
+          image: hashicorp/http-echo:1.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: order-api
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-25T11:22:50Z"
+      lastUpdateTime: "2026-08-25T11:22:50Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-25T11:22:44Z"
+      lastUpdateTime: "2026-08-25T11:22:50Z"
+      message: ReplicaSet "order-api-68bfbcbf4c" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"storefront","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"storefront"}},"template":{"metadata":{"labels":{"app":"storefront"}},"spec":{"containers":[{"args":["-listen=:8080","-text=Storefront is online"],"env":[{"name":"ORDER_API_URL","valueFrom":{"configMapKeyRef":{"key":"ORDER_API_URL","name":"storefront-config"}}}],"image":"hashicorp/http-echo:1.0","livenessProbe":{"httpGet":{"path":"/","port":8080},"initialDelaySeconds":3,"periodSeconds":5},"name":"storefront","ports":[{"containerPort":8080}],"readinessProbe":{"httpGet":{"path":"/","port":8080},"initialDelaySeconds":3,"periodSeconds":5}}]}}}}
+    creationTimestamp: "2026-08-25T11:22:44Z"
+    generation: 1
+    name: storefront
+    namespace: default
+    resourceVersion: "8359981"
+    uid: 79c95d47-16ad-4b58-b697-23e685fb757a
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: storefront
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: storefront
+      spec:
+        containers:
+        - args:
+          - -listen=:8080
+          - -text=Storefront is online
+          env:
+          - name: ORDER_API_URL
+            valueFrom:
+              configMapKeyRef:
+                key: ORDER_API_URL
+                name: storefront-config
+          image: hashicorp/http-echo:1.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: storefront
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-25T11:22:51Z"
+      lastUpdateTime: "2026-08-25T11:22:51Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-25T11:22:44Z"
+      lastUpdateTime: "2026-08-25T11:22:51Z"
+      message: ReplicaSet "storefront-67f848b8cd" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-25T11:22:44Z"
+    generation: 1
+    labels:
+      app: order-api
+      pod-template-hash: 68bfbcbf4c
+    name: order-api-68bfbcbf4c
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: order-api
+      uid: 14248d80-6be8-4727-bca2-1dbda5ea1258
+    resourceVersion: "8359970"
+    uid: 1c20d17d-cd4b-4049-ba21-e0b1b372d411
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: order-api
+        pod-template-hash: 68bfbcbf4c
+    template:
+      metadata:
+        labels:
+          app: order-api
+          pod-template-hash: 68bfbcbf4c
+      spec:
+        containers:
+        - args:
+          - -listen=:8080
+          - -text=Order API is online
+          env:
+          - name: DB_HOST
+            valueFrom:
+              configMapKeyRef:
+                key: DB_HOST
+                name: order-api-config
+          - name: DB_PORT
+            valueFrom:
+              configMapKeyRef:
+                key: DB_PORT
+                name: order-api-config
+          - name: DB_NAME
+            valueFrom:
+              configMapKeyRef:
+                key: DB_NAME
+                name: order-api-config
+          - name: POSTGRES_USER
+            valueFrom:
+              secretKeyRef:
+                key: POSTGRES_USER
+                name: product-db-secret
+          - name: POSTGRES_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: POSTGRES_PASSWORD
+                name: product-db-secret
+          image: hashicorp/http-echo:1.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: order-api
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-25T11:22:44Z"
+    generation: 1
+    labels:
+      app: storefront
+      pod-template-hash: 67f848b8cd
+    name: storefront-67f848b8cd
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: storefront
+      uid: 79c95d47-16ad-4b58-b697-23e685fb757a
+    resourceVersion: "8359980"
+    uid: eb785f69-6e6b-4a1b-9355-b827ebcf47f2
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: storefront
+        pod-template-hash: 67f848b8cd
+    template:
+      metadata:
+        labels:
+          app: storefront
+          pod-template-hash: 67f848b8cd
+      spec:
+        containers:
+        - args:
+          - -listen=:8080
+          - -text=Storefront is online
+          env:
+          - name: ORDER_API_URL
+            valueFrom:
+              configMapKeyRef:
+                key: ORDER_API_URL
+                name: storefront-config
+          image: hashicorp/http-echo:1.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: storefront
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: StatefulSet
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"StatefulSet","metadata":{"annotations":{},"name":"product-db","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"product-db"}},"serviceName":"product-db","template":{"metadata":{"labels":{"app":"product-db"}},"spec":{"containers":[{"env":[{"name":"POSTGRES_USER","valueFrom":{"secretKeyRef":{"key":"POSTGRES_USER","name":"product-db-secret"}}},{"name":"POSTGRES_PASSWORD","valueFrom":{"secretKeyRef":{"key":"POSTGRES_PASSWORD","name":"product-db-secret"}}},{"name":"POSTGRES_DB","valueFrom":{"secretKeyRef":{"key":"POSTGRES_DB","name":"product-db-secret"}}},{"name":"PGDATA","value":"/var/lib/postgresql/data/pgdata"}],"image":"postgres:16-alpine","livenessProbe":{"exec":{"command":["sh","-c","pg_isready -U $POSTGRES_USER"]},"initialDelaySeconds":15,"timeoutSeconds":5},"name":"postgres","ports":[{"containerPort":5432}],"readinessProbe":{"exec":{"command":["sh","-c","pg_isready -U $POSTGRES_USER"]},"initialDelaySeconds":15,"timeoutSeconds":5},"volumeMounts":[{"mountPath":"/var/lib/postgresql/data","name":"data"}]}]}},"volumeClaimTemplates":[{"metadata":{"name":"data"},"spec":{"accessModes":["ReadWriteOnce"],"resources":{"requests":{"storage":"1Gi"}}}}]}}
+    creationTimestamp: "2026-08-25T11:22:44Z"
+    generation: 1
+    name: product-db
+    namespace: default
+    resourceVersion: "8360103"
+    uid: c2373a21-cbd9-4c13-8f8d-a23bbc3fc902
+  spec:
+    persistentVolumeClaimRetentionPolicy:
+      whenDeleted: Retain
+      whenScaled: Retain
+    podManagementPolicy: OrderedReady
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: product-db
+    serviceName: product-db
+    template:
+      metadata:
+        labels:
+          app: product-db
+      spec:
+        containers:
+        - env:
+          - name: POSTGRES_USER
+            valueFrom:
+              secretKeyRef:
+                key: POSTGRES_USER
+                name: product-db-secret
+          - name: POSTGRES_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: POSTGRES_PASSWORD
+                name: product-db-secret
+          - name: POSTGRES_DB
+            valueFrom:
+              secretKeyRef:
+                key: POSTGRES_DB
+                name: product-db-secret
+          - name: PGDATA
+            value: /var/lib/postgresql/data/pgdata
+          image: postgres:16-alpine
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            exec:
+              command:
+              - sh
+              - -c
+              - pg_isready -U $POSTGRES_USER
+            failureThreshold: 3
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          name: postgres
+          ports:
+          - containerPort: 5432
+            protocol: TCP
+          readinessProbe:
+            exec:
+              command:
+              - sh
+              - -c
+              - pg_isready -U $POSTGRES_USER
+            failureThreshold: 3
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /var/lib/postgresql/data
+            name: data
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+    updateStrategy:
+      rollingUpdate:
+        partition: 0
+      type: RollingUpdate
+    volumeClaimTemplates:
+    - apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: data
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi
+        volumeMode: Filesystem
+      status:
+        phase: Pending
+  status:
+    availableReplicas: 1
+    collisionCount: 0
+    currentReplicas: 1
+    currentRevision: product-db-76f6cd5dc4
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updateRevision: product-db-76f6cd5dc4
+    updatedReplicas: 1
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-all","namespace":"default"},"spec":{"podSelector":{},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-25T11:22:44Z"
+    generation: 1
+    name: default-deny-all
+    namespace: default
+    resourceVersion: "8359912"
+    uid: 348536ae-98d7-4f72-8422-52989c3d40b5
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"order-api-allow-from-storefront-and-egress-to-db","namespace":"default"},"spec":{"egress":[{"ports":[{"port":5432,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"product-db"}}}]},{"ports":[{"port":53,"protocol":"UDP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]},{"ports":[{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"storefront"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"order-api"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-25T11:22:44Z"
+    generation: 1
+    name: order-api-allow-from-storefront-and-egress-to-db
+    namespace: default
+    resourceVersion: "8359916"
+    uid: 3e0a87a6-3119-4bf2-9cfb-33d2282ccfbb
+  spec:
+    egress:
+    - ports:
+      - port: 5432
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: product-db
+    - ports:
+      - port: 53
+        protocol: UDP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    - ports:
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: storefront
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: order-api
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"product-db-allow-from-order-api","namespace":"default"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]},{"ports":[{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"order-api"}}}],"ports":[{"port":5432,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"product-db"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-25T11:22:44Z"
+    generation: 1
+    name: product-db-allow-from-order-api
+    namespace: default
+    resourceVersion: "8359919"
+    uid: 48c216cb-e5ec-48fb-a3d5-da41819127d6
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    - ports:
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: order-api
+      ports:
+      - port: 5432
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: product-db
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"storefront-allow-ingress-from-ingress-controller","namespace":"default"},"spec":{"egress":[{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"order-api"}}}]},{"ports":[{"port":53,"protocol":"UDP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]},{"ports":[{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"ingress-nginx"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"storefront"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-25T11:22:44Z"
+    generation: 1
+    name: storefront-allow-ingress-from-ingress-controller
+    namespace: default
+    resourceVersion: "8359914"
+    uid: c6da30fb-0d83-4a5a-a7a8-34c7eb468520
+  spec:
+    egress:
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: order-api
+    - ports:
+      - port: 53
+        protocol: UDP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    - ports:
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: ingress-nginx
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: storefront
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"Ingress","metadata":{"annotations":{},"name":"storefront","namespace":"default"},"spec":{"rules":[{"host":"storefront.example.com","http":{"paths":[{"backend":{"service":{"name":"storefront","port":{"number":80}}},"path":"/","pathType":"Prefix"}]}}]}}
+    creationTimestamp: "2026-08-25T11:22:44Z"
+    generation: 1
+    name: storefront
+    namespace: default
+    resourceVersion: "8359905"
+    uid: 2022c5ab-1ea0-4501-bd34-de72ef6de88c
+  spec:
+    rules:
+    - host: storefront.example.com
+      http:
+        paths:
+        - backend:
+            service:
+              name: storefront
+              port:
+                number: 80
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  data:
+    ca.crt: |
+      -----BEGIN CERTIFICATE-----
+      MIIE6DCCAtCgAwIBAgIQUr9cGsN9jGsmPnvh5G0kgDANBgkqhkiG9w0BAQsFADAN
+      MQswCQYDVQQDEwJjYTAgFw0yNjA4MDIwNzM2MzlaGA8yMDU2MDgwMjA3NDYzOVow
+      DTELMAkGA1UEAxMCY2EwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCy
+      ByjtZx/GklJkZI/mI5U4ZG9GSlgRwMp/QnYQiMdYwCKfpyh37p1tYL42f7/5Fq+m
+      JlBQ6rHsvGzk/VjxtIYOxXN7m4lcOykZHHiRIPIlULj0mZXcUM7iEQlXKKdWIsXQ
+      2rqzqPtipFpkVSNkZLPK4Lbeit8kX93zhLWB/54CvHs/PAzHz2/rnW7pcg6GLqqA
+      5i3IOSE7Wr3V04eUHHfqIQO0To1skmPQ7spiA2GGseQZDwh/WFsr+6uIr2ZbIQST
+      q8jJm02vZNXX0+SkR57yLat9LuYU1ZFOdVik9tm6iFt3j3cS9+EQ5H9w2EyL+jv8
+      Bmm6MSx2ibXCpTCeM29req89EUTahw+UqOdTAZjM/jCdQY+6L/ubfipUusDgCAyR
+      0cxOgKh8ftQVKxylxVkaupSBoL4V3jeV/zMrs7vlQDirpyeRKp3KKdtEKzsSmLrM
+      fxrywSiI3t8hFKRluXf3LwHZ9wEKc75o3QpHVhMP2+UP4p2cI+0R3RVux9ChybgI
+      C9s5BwzwrUuC1q7InVTAUtGBtsGBp6wNSe0hq63wfPa9Y1yFUdnKVvqXZLNaV0O4
+      /MmPDonbiREn3a9F3m4TpTb2BpPZPTxE/mNDfY9kPJgPhcwz1SIy7vpeKBGHR9ff
+      GvgUxnA+IufyNRcfDhLYY0xjomkeTalMYMAsSWrE5wIDAQABo0IwQDAOBgNVHQ8B
+      Af8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUNC1RNTi4G9TtIjFI
+      uw+VB0p/kwswDQYJKoZIhvcNAQELBQADggIBAD0Te9bGfpTFZXwHPMvMNI7aSZEv
+      2rBZArfhmVJ7lSYgYHy4omBW96KMUtgbUPdqJuDE/3ToZXH24C2LX8FpD/9wNrFR
+      hqLyq3z+CvMnhyHxZewx/U/HXr24dDq+tHt53mXnKBjlj4mW1ofrKO4AGP5TFzaD
+      qAa7PrTNpcvQjYKbo8m3yz7TGetfGG2+J2hJ2KgRsksUDEPP9+oPJ1s0NRdIcIs/
+      Za6Z6LLYORpus7Zg7g63qLw4coGD6Jm2FQK2kVb14Y25bGChB9oZvegM4eFyVFVE
+      ozZt2/wOr2bn0p1b4lZLHpvkRmyKz1FesJKqTSVUIVDKDkMP3dt8CkJdDoJEm0uQ
+      sHSj7HCXjoZy0FKccSRBXLwBB8wwQ6AL0AjFMO8NoEorjTjoJVuMx2k/vLuztc6y
+      +q+pxvwAy49vLRvzHsAmN3ywdIJV6SD9EhtCa2G8Z6iubIAwxRxliSIYEl0jXG0D
+      6Weth795h6QaCaHASZRQJWn+W3RvMBdWwuSHq25yQMbMb3BK5M37Unv/JFs5ZQAF
+      0VLnISSVmCEBBO3Z3UljxHNdIp3g/nUhZXAJ62k4vhuHkWiMmsZyJbRyipFDY07P
+      ykWCNIo72w+IlvTUwKv2/fb7a56LTd6/q1hN0AyMUNyH1CN8CLolLrasoyCSrOmN
+      vqTgPqM5rZZ3F/H0
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: Contains a CA bundle that can be used to verify the
+        kube-apiserver when using internal endpoints such as the internal service
+        IP or kubernetes.default.svc. No other usage is guaranteed across distributions
+        of Kubernetes clusters.
+    creationTimestamp: "2026-08-25T11:21:39Z"
+    name: kube-root-ca.crt
+    namespace: default
+    resourceVersion: "8359554"
+    uid: 5780131f-e636-41fe-97e5-e8373edd7a8b
+- apiVersion: v1
+  data:
+    DB_HOST: product-db
+    DB_NAME: products
+    DB_PORT: "5432"
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"DB_HOST":"product-db","DB_NAME":"products","DB_PORT":"5432"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"order-api-config","namespace":"default"}}
+    creationTimestamp: "2026-08-25T11:22:43Z"
+    name: order-api-config
+    namespace: default
+    resourceVersion: "8359848"
+    uid: 1f6938a6-aef7-458c-9f17-c45a530a91b8
+- apiVersion: v1
+  data:
+    ORDER_API_URL: http://order-api:8080
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"ORDER_API_URL":"http://order-api:8080"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"storefront-config","namespace":"default"}}
+    creationTimestamp: "2026-08-25T11:22:43Z"
+    name: storefront-config
+    namespace: default
+    resourceVersion: "8359846"
+    uid: 0cf2e612-20ff-4bfc-b781-83e5b482f91c
+- apiVersion: v1
+  data:
+    POSTGRES_DB: cHJvZHVjdHM=
+    POSTGRES_PASSWORD: cHJvZHVjdHBhc3M=
+    POSTGRES_USER: cHJvZHVjdHVzZXI=
+  kind: Secret
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Secret","metadata":{"annotations":{},"name":"product-db-secret","namespace":"default"},"stringData":{"POSTGRES_DB":"products","POSTGRES_PASSWORD":"productpass","POSTGRES_USER":"productuser"},"type":"Opaque"}
+    creationTimestamp: "2026-08-25T11:22:43Z"
+    name: product-db-secret
+    namespace: default
+    resourceVersion: "8359843"
+    uid: b3e2af41-7c08-4336-81b5-cba17610f07f
+  type: Opaque
+- apiVersion: v1
+  kind: PersistentVolumeClaim
+  metadata:
+    annotations:
+      pv.kubernetes.io/bind-completed: "yes"
+      pv.kubernetes.io/bound-by-controller: "yes"
+      volume.beta.kubernetes.io/storage-provisioner: disk.csi.azure.com
+      volume.kubernetes.io/selected-node: aks-nodepool1-15861534-vmss000000
+      volume.kubernetes.io/storage-provisioner: disk.csi.azure.com
+    creationTimestamp: "2026-08-25T11:22:44Z"
+    finalizers:
+    - kubernetes.io/pvc-protection
+    labels:
+      app: product-db
+    name: data-product-db-0
+    namespace: default
+    resourceVersion: "8359943"
+    uid: 60428130-88cf-4c95-acf1-b2e95a9fdd72
+  spec:
+    accessModes:
+    - ReadWriteOnce
+    resources:
+      requests:
+        storage: 1Gi
+    storageClassName: default
+    volumeMode: Filesystem
+    volumeName: pvc-60428130-88cf-4c95-acf1-b2e95a9fdd72
+  status:
+    accessModes:
+    - ReadWriteOnce
+    capacity:
+      storage: 1Gi
+    phase: Bound
+kind: List
+metadata:
+  resourceVersion: ""

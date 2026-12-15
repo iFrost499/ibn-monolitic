@@ -1,0 +1,1632 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubernetes.io/limit-ranger: 'LimitRanger plugin set: cpu, memory request for
+        container backend; cpu, memory limit for container backend'
+    creationTimestamp: "2026-08-25T19:20:20Z"
+    generateName: ecommerce-backend-56bccd666f-
+    generation: 1
+    labels:
+      app: ecommerce-backend
+      pod-template-hash: 56bccd666f
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: ecommerce-backend-56bccd666f-q8cd2
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: ecommerce-backend-56bccd666f
+      uid: e1ad4e2d-2efd-47a1-9dd7-f7c53c3520c5
+    resourceVersion: "8484466"
+    uid: e79b9f56-d239-4755-b8d5-98710632687e
+  spec:
+    containers:
+    - args:
+      - -listen=:8080
+      - -text=Ecommerce Backend API
+      env:
+      - name: DATABASE_HOST
+        valueFrom:
+          configMapKeyRef:
+            key: DATABASE_HOST
+            name: ecommerce-backend-config
+      - name: DATABASE_PORT
+        valueFrom:
+          configMapKeyRef:
+            key: DATABASE_PORT
+            name: ecommerce-backend-config
+      - name: DATABASE_NAME
+        valueFrom:
+          configMapKeyRef:
+            key: DATABASE_NAME
+            name: ecommerce-backend-config
+      - name: DATABASE_USER
+        valueFrom:
+          configMapKeyRef:
+            key: DATABASE_USER
+            name: ecommerce-backend-config
+      - name: DATABASE_SSLMODE
+        valueFrom:
+          configMapKeyRef:
+            key: DATABASE_SSLMODE
+            name: ecommerce-backend-config
+      image: hashicorp/http-echo:1.0
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: backend
+      ports:
+      - containerPort: 8080
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-vdmb7
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: kube-api-access-vdmb7
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T19:20:22Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T19:20:20Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T19:20:28Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T19:20:28Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T19:20:20Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 128Mi
+      containerID: containerd://74f4824c593f378135c87b8884fd67996658e5611d00ebecd6d2c9f825ce19c8
+      image: docker.io/hashicorp/http-echo:1.0
+      imageID: docker.io/hashicorp/http-echo@sha256:fcb75f691c8b0414d670ae570240cbf95502cc18a9ba57e982ecac589760a186
+      lastState: {}
+      name: backend
+      ready: true
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-25T19:20:21Z"
+      user:
+        linux:
+          gid: 65532
+          supplementalGroups:
+          - 65532
+          uid: 65532
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-vdmb7
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.23
+    podIPs:
+    - ip: 10.224.0.23
+    qosClass: Burstable
+    startTime: "2026-08-25T19:20:20Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubernetes.io/limit-ranger: 'LimitRanger plugin set: cpu, memory request for
+        container postgres; cpu, memory limit for container postgres'
+    creationTimestamp: "2026-08-25T19:20:21Z"
+    generateName: ecommerce-postgres-
+    generation: 1
+    labels:
+      app: ecommerce-postgres
+      apps.kubernetes.io/pod-index: "0"
+      controller-revision-hash: ecommerce-postgres-5b596c4c4f
+      statefulset.kubernetes.io/pod-name: ecommerce-postgres-0
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: ecommerce-postgres-0
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: StatefulSet
+      name: ecommerce-postgres
+      uid: e0cfeb52-1cca-464f-9259-9040e0d27e48
+    resourceVersion: "8484600"
+    uid: 53330a4b-f979-449a-8768-cd9008541dd0
+  spec:
+    containers:
+    - env:
+      - name: POSTGRES_USER
+        valueFrom:
+          secretKeyRef:
+            key: POSTGRES_USER
+            name: ecommerce-db-secret
+      - name: POSTGRES_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            key: POSTGRES_PASSWORD
+            name: ecommerce-db-secret
+      - name: POSTGRES_DB
+        valueFrom:
+          secretKeyRef:
+            key: POSTGRES_DB
+            name: ecommerce-db-secret
+      - name: PGDATA
+        value: /var/lib/postgresql/data/pgdata
+      image: postgres:16-alpine
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        exec:
+          command:
+          - sh
+          - -c
+          - pg_isready -U $POSTGRES_USER
+        failureThreshold: 3
+        initialDelaySeconds: 15
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      name: postgres
+      ports:
+      - containerPort: 5432
+        protocol: TCP
+      readinessProbe:
+        exec:
+          command:
+          - sh
+          - -c
+          - pg_isready -U $POSTGRES_USER
+        failureThreshold: 3
+        initialDelaySeconds: 15
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/lib/postgresql/data
+        name: postgres-data
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-sjdtk
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: ecommerce-postgres-0
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    subdomain: ecommerce-postgres
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: postgres-data
+      persistentVolumeClaim:
+        claimName: postgres-data-ecommerce-postgres-0
+    - name: kube-api-access-sjdtk
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T19:20:34Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T19:20:23Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T19:20:55Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T19:20:55Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T19:20:23Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 128Mi
+      containerID: containerd://a0dc2ba0b1cb692fbcbc32aaa961df9377d71dc3d891973ec6b3441e47886574
+      image: docker.io/library/postgres:16-alpine
+      imageID: docker.io/library/postgres@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
+      lastState: {}
+      name: postgres
+      ready: true
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-25T19:20:33Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/lib/postgresql/data
+        name: postgres-data
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-sjdtk
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.21
+    podIPs:
+    - ip: 10.224.0.21
+    qosClass: Burstable
+    startTime: "2026-08-25T19:20:23Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubernetes.io/limit-ranger: 'LimitRanger plugin set: cpu, memory request for
+        container storefront; cpu, memory limit for container storefront'
+    creationTimestamp: "2026-08-25T19:20:20Z"
+    generateName: ecommerce-storefront-6d86957685-
+    generation: 1
+    labels:
+      app: ecommerce-storefront
+      pod-template-hash: 6d86957685
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: ecommerce-storefront-6d86957685-7ml5g
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: ecommerce-storefront-6d86957685
+      uid: aa324285-8149-4a5c-be83-2086cea68706
+    resourceVersion: "8484471"
+    uid: ffb26bf0-7b07-4e04-ab7c-8c11f84bcd64
+  spec:
+    containers:
+    - args:
+      - -listen=:8080
+      - -text=Ecommerce Storefront
+      env:
+      - name: API_BASE_URL
+        valueFrom:
+          configMapKeyRef:
+            key: API_BASE_URL
+            name: ecommerce-storefront-config
+      image: hashicorp/http-echo:1.0
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: storefront
+      ports:
+      - containerPort: 8080
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-lmv8r
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: kube-api-access-lmv8r
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T19:20:22Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T19:20:21Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T19:20:28Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T19:20:28Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-25T19:20:20Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 128Mi
+      containerID: containerd://68d374d83e4f492e1fce70a44589be7cbdf338cacaef8109744c8dc311d6e254
+      image: docker.io/hashicorp/http-echo:1.0
+      imageID: docker.io/hashicorp/http-echo@sha256:fcb75f691c8b0414d670ae570240cbf95502cc18a9ba57e982ecac589760a186
+      lastState: {}
+      name: storefront
+      ready: true
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-25T19:20:21Z"
+      user:
+        linux:
+          gid: 65532
+          supplementalGroups:
+          - 65532
+          uid: 65532
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-lmv8r
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.16
+    podIPs:
+    - ip: 10.224.0.16
+    qosClass: Burstable
+    startTime: "2026-08-25T19:20:21Z"
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"ecommerce-backend","namespace":"default"},"spec":{"ports":[{"name":"http","port":8080,"targetPort":8080}],"selector":{"app":"ecommerce-backend"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-08-25T19:20:20Z"
+    name: ecommerce-backend
+    namespace: default
+    resourceVersion: "8484360"
+    uid: ca31b59d-3960-45b1-92a9-efa285e0cb73
+  spec:
+    clusterIP: 10.0.154.105
+    clusterIPs:
+    - 10.0.154.105
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: ecommerce-backend
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"ecommerce-postgres","namespace":"default"},"spec":{"ports":[{"name":"postgres","port":5432,"targetPort":5432}],"selector":{"app":"ecommerce-postgres"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-08-25T19:20:21Z"
+    name: ecommerce-postgres
+    namespace: default
+    resourceVersion: "8484395"
+    uid: ff9505de-fccd-47aa-bf56-97a51a677ee6
+  spec:
+    clusterIP: 10.0.17.113
+    clusterIPs:
+    - 10.0.17.113
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: postgres
+      port: 5432
+      protocol: TCP
+      targetPort: 5432
+    selector:
+      app: ecommerce-postgres
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"ecommerce-storefront","namespace":"default"},"spec":{"ports":[{"name":"http","port":80,"targetPort":8080}],"selector":{"app":"ecommerce-storefront"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-08-25T19:20:21Z"
+    name: ecommerce-storefront
+    namespace: default
+    resourceVersion: "8484379"
+    uid: 7b197df1-28d8-4401-8f51-398c075fdb25
+  spec:
+    clusterIP: 10.0.219.94
+    clusterIPs:
+    - 10.0.219.94
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: ecommerce-storefront
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-08-25T19:19:26Z"
+    labels:
+      component: apiserver
+      provider: kubernetes
+    name: kubernetes
+    namespace: default
+    resourceVersion: "8484111"
+    uid: 6263eb10-ff95-4fdd-8623-a735c07d2d51
+  spec:
+    clusterIP: 10.0.0.1
+    clusterIPs:
+    - 10.0.0.1
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: https
+      port: 443
+      protocol: TCP
+      targetPort: 443
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"ecommerce-backend","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"ecommerce-backend"}},"template":{"metadata":{"labels":{"app":"ecommerce-backend"}},"spec":{"containers":[{"args":["-listen=:8080","-text=Ecommerce Backend API"],"env":[{"name":"DATABASE_HOST","valueFrom":{"configMapKeyRef":{"key":"DATABASE_HOST","name":"ecommerce-backend-config"}}},{"name":"DATABASE_PORT","valueFrom":{"configMapKeyRef":{"key":"DATABASE_PORT","name":"ecommerce-backend-config"}}},{"name":"DATABASE_NAME","valueFrom":{"configMapKeyRef":{"key":"DATABASE_NAME","name":"ecommerce-backend-config"}}},{"name":"DATABASE_USER","valueFrom":{"configMapKeyRef":{"key":"DATABASE_USER","name":"ecommerce-backend-config"}}},{"name":"DATABASE_SSLMODE","valueFrom":{"configMapKeyRef":{"key":"DATABASE_SSLMODE","name":"ecommerce-backend-config"}}}],"image":"hashicorp/http-echo:1.0","livenessProbe":{"httpGet":{"path":"/","port":8080},"initialDelaySeconds":3,"periodSeconds":5},"name":"backend","ports":[{"containerPort":8080}],"readinessProbe":{"httpGet":{"path":"/","port":8080},"initialDelaySeconds":3,"periodSeconds":5}}]}}}}
+    creationTimestamp: "2026-08-25T19:20:20Z"
+    generation: 1
+    name: ecommerce-backend
+    namespace: default
+    resourceVersion: "8484470"
+    uid: 8bf11e10-10ac-4648-9378-11f278e1c305
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: ecommerce-backend
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: ecommerce-backend
+      spec:
+        containers:
+        - args:
+          - -listen=:8080
+          - -text=Ecommerce Backend API
+          env:
+          - name: DATABASE_HOST
+            valueFrom:
+              configMapKeyRef:
+                key: DATABASE_HOST
+                name: ecommerce-backend-config
+          - name: DATABASE_PORT
+            valueFrom:
+              configMapKeyRef:
+                key: DATABASE_PORT
+                name: ecommerce-backend-config
+          - name: DATABASE_NAME
+            valueFrom:
+              configMapKeyRef:
+                key: DATABASE_NAME
+                name: ecommerce-backend-config
+          - name: DATABASE_USER
+            valueFrom:
+              configMapKeyRef:
+                key: DATABASE_USER
+                name: ecommerce-backend-config
+          - name: DATABASE_SSLMODE
+            valueFrom:
+              configMapKeyRef:
+                key: DATABASE_SSLMODE
+                name: ecommerce-backend-config
+          image: hashicorp/http-echo:1.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: backend
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-25T19:20:28Z"
+      lastUpdateTime: "2026-08-25T19:20:28Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-25T19:20:20Z"
+      lastUpdateTime: "2026-08-25T19:20:28Z"
+      message: ReplicaSet "ecommerce-backend-56bccd666f" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"ecommerce-storefront","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"ecommerce-storefront"}},"template":{"metadata":{"labels":{"app":"ecommerce-storefront"}},"spec":{"containers":[{"args":["-listen=:8080","-text=Ecommerce Storefront"],"env":[{"name":"API_BASE_URL","valueFrom":{"configMapKeyRef":{"key":"API_BASE_URL","name":"ecommerce-storefront-config"}}}],"image":"hashicorp/http-echo:1.0","livenessProbe":{"httpGet":{"path":"/","port":8080},"initialDelaySeconds":3,"periodSeconds":5},"name":"storefront","ports":[{"containerPort":8080}],"readinessProbe":{"httpGet":{"path":"/","port":8080},"initialDelaySeconds":3,"periodSeconds":5}}]}}}}
+    creationTimestamp: "2026-08-25T19:20:20Z"
+    generation: 1
+    name: ecommerce-storefront
+    namespace: default
+    resourceVersion: "8484476"
+    uid: c7abc789-0601-4595-8762-28078ce987ab
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: ecommerce-storefront
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: ecommerce-storefront
+      spec:
+        containers:
+        - args:
+          - -listen=:8080
+          - -text=Ecommerce Storefront
+          env:
+          - name: API_BASE_URL
+            valueFrom:
+              configMapKeyRef:
+                key: API_BASE_URL
+                name: ecommerce-storefront-config
+          image: hashicorp/http-echo:1.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: storefront
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-25T19:20:28Z"
+      lastUpdateTime: "2026-08-25T19:20:28Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-25T19:20:20Z"
+      lastUpdateTime: "2026-08-25T19:20:28Z"
+      message: ReplicaSet "ecommerce-storefront-6d86957685" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-25T19:20:20Z"
+    generation: 1
+    labels:
+      app: ecommerce-backend
+      pod-template-hash: 56bccd666f
+    name: ecommerce-backend-56bccd666f
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: ecommerce-backend
+      uid: 8bf11e10-10ac-4648-9378-11f278e1c305
+    resourceVersion: "8484468"
+    uid: e1ad4e2d-2efd-47a1-9dd7-f7c53c3520c5
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: ecommerce-backend
+        pod-template-hash: 56bccd666f
+    template:
+      metadata:
+        labels:
+          app: ecommerce-backend
+          pod-template-hash: 56bccd666f
+      spec:
+        containers:
+        - args:
+          - -listen=:8080
+          - -text=Ecommerce Backend API
+          env:
+          - name: DATABASE_HOST
+            valueFrom:
+              configMapKeyRef:
+                key: DATABASE_HOST
+                name: ecommerce-backend-config
+          - name: DATABASE_PORT
+            valueFrom:
+              configMapKeyRef:
+                key: DATABASE_PORT
+                name: ecommerce-backend-config
+          - name: DATABASE_NAME
+            valueFrom:
+              configMapKeyRef:
+                key: DATABASE_NAME
+                name: ecommerce-backend-config
+          - name: DATABASE_USER
+            valueFrom:
+              configMapKeyRef:
+                key: DATABASE_USER
+                name: ecommerce-backend-config
+          - name: DATABASE_SSLMODE
+            valueFrom:
+              configMapKeyRef:
+                key: DATABASE_SSLMODE
+                name: ecommerce-backend-config
+          image: hashicorp/http-echo:1.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: backend
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-25T19:20:20Z"
+    generation: 1
+    labels:
+      app: ecommerce-storefront
+      pod-template-hash: 6d86957685
+    name: ecommerce-storefront-6d86957685
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: ecommerce-storefront
+      uid: c7abc789-0601-4595-8762-28078ce987ab
+    resourceVersion: "8484474"
+    uid: aa324285-8149-4a5c-be83-2086cea68706
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: ecommerce-storefront
+        pod-template-hash: 6d86957685
+    template:
+      metadata:
+        labels:
+          app: ecommerce-storefront
+          pod-template-hash: 6d86957685
+      spec:
+        containers:
+        - args:
+          - -listen=:8080
+          - -text=Ecommerce Storefront
+          env:
+          - name: API_BASE_URL
+            valueFrom:
+              configMapKeyRef:
+                key: API_BASE_URL
+                name: ecommerce-storefront-config
+          image: hashicorp/http-echo:1.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: storefront
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: StatefulSet
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"StatefulSet","metadata":{"annotations":{},"name":"ecommerce-postgres","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"ecommerce-postgres"}},"serviceName":"ecommerce-postgres","template":{"metadata":{"labels":{"app":"ecommerce-postgres"}},"spec":{"containers":[{"env":[{"name":"POSTGRES_USER","valueFrom":{"secretKeyRef":{"key":"POSTGRES_USER","name":"ecommerce-db-secret"}}},{"name":"POSTGRES_PASSWORD","valueFrom":{"secretKeyRef":{"key":"POSTGRES_PASSWORD","name":"ecommerce-db-secret"}}},{"name":"POSTGRES_DB","valueFrom":{"secretKeyRef":{"key":"POSTGRES_DB","name":"ecommerce-db-secret"}}},{"name":"PGDATA","value":"/var/lib/postgresql/data/pgdata"}],"image":"postgres:16-alpine","livenessProbe":{"exec":{"command":["sh","-c","pg_isready -U $POSTGRES_USER"]},"initialDelaySeconds":15,"timeoutSeconds":5},"name":"postgres","ports":[{"containerPort":5432}],"readinessProbe":{"exec":{"command":["sh","-c","pg_isready -U $POSTGRES_USER"]},"initialDelaySeconds":15,"timeoutSeconds":5},"volumeMounts":[{"mountPath":"/var/lib/postgresql/data","name":"postgres-data"}]}]}},"volumeClaimTemplates":[{"metadata":{"name":"postgres-data"},"spec":{"accessModes":["ReadWriteOnce"],"resources":{"requests":{"storage":"5Gi"}}}}]}}
+    creationTimestamp: "2026-08-25T19:20:21Z"
+    generation: 1
+    name: ecommerce-postgres
+    namespace: default
+    resourceVersion: "8484603"
+    uid: e0cfeb52-1cca-464f-9259-9040e0d27e48
+  spec:
+    persistentVolumeClaimRetentionPolicy:
+      whenDeleted: Retain
+      whenScaled: Retain
+    podManagementPolicy: OrderedReady
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: ecommerce-postgres
+    serviceName: ecommerce-postgres
+    template:
+      metadata:
+        labels:
+          app: ecommerce-postgres
+      spec:
+        containers:
+        - env:
+          - name: POSTGRES_USER
+            valueFrom:
+              secretKeyRef:
+                key: POSTGRES_USER
+                name: ecommerce-db-secret
+          - name: POSTGRES_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: POSTGRES_PASSWORD
+                name: ecommerce-db-secret
+          - name: POSTGRES_DB
+            valueFrom:
+              secretKeyRef:
+                key: POSTGRES_DB
+                name: ecommerce-db-secret
+          - name: PGDATA
+            value: /var/lib/postgresql/data/pgdata
+          image: postgres:16-alpine
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            exec:
+              command:
+              - sh
+              - -c
+              - pg_isready -U $POSTGRES_USER
+            failureThreshold: 3
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          name: postgres
+          ports:
+          - containerPort: 5432
+            protocol: TCP
+          readinessProbe:
+            exec:
+              command:
+              - sh
+              - -c
+              - pg_isready -U $POSTGRES_USER
+            failureThreshold: 3
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /var/lib/postgresql/data
+            name: postgres-data
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+    updateStrategy:
+      rollingUpdate:
+        partition: 0
+      type: RollingUpdate
+    volumeClaimTemplates:
+    - apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: postgres-data
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 5Gi
+        volumeMode: Filesystem
+      status:
+        phase: Pending
+  status:
+    availableReplicas: 1
+    collisionCount: 0
+    currentReplicas: 1
+    currentRevision: ecommerce-postgres-5b596c4c4f
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updateRevision: ecommerce-postgres-5b596c4c4f
+    updatedReplicas: 1
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"legacy-db-bootstrap","namespace":"default"},"spec":{"template":{"metadata":{"labels":{"app":"legacy-db-bootstrap"}},"spec":{"containers":[{"command":["sh","-c","psql \"postgresql://ecommerce:ecommerce-password@production-database.default.svc.cluster.local:5432/ecommerce\" -c \"$BOOTSTRAP_SQL\"\n"],"envFrom":[{"configMapRef":{"name":"legacy-db-bootstrap-config"}}],"image":"postgres:16-alpine","name":"bootstrap"}],"restartPolicy":"OnFailure"}}}}
+    creationTimestamp: "2026-08-25T11:44:22Z"
+    generation: 1
+    labels:
+      app: legacy-db-bootstrap
+      batch.kubernetes.io/controller-uid: 597317af-b8f7-41d0-a04b-3110b37e915a
+      batch.kubernetes.io/job-name: legacy-db-bootstrap
+      controller-uid: 597317af-b8f7-41d0-a04b-3110b37e915a
+      job-name: legacy-db-bootstrap
+    name: legacy-db-bootstrap
+    namespace: default
+    resourceVersion: "8437329"
+    uid: 597317af-b8f7-41d0-a04b-3110b37e915a
+  spec:
+    backoffLimit: 6
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 597317af-b8f7-41d0-a04b-3110b37e915a
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: legacy-db-bootstrap
+          batch.kubernetes.io/controller-uid: 597317af-b8f7-41d0-a04b-3110b37e915a
+          batch.kubernetes.io/job-name: legacy-db-bootstrap
+          controller-uid: 597317af-b8f7-41d0-a04b-3110b37e915a
+          job-name: legacy-db-bootstrap
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            psql "postgresql://ecommerce:ecommerce-password@production-database.default.svc.cluster.local:5432/ecommerce" -c "$BOOTSTRAP_SQL"
+          envFrom:
+          - configMapRef:
+              name: legacy-db-bootstrap-config
+          image: postgres:16-alpine
+          imagePullPolicy: IfNotPresent
+          name: bootstrap
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: OnFailure
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-25T16:14:36Z"
+      lastTransitionTime: "2026-08-25T16:14:36Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-25T16:14:36Z"
+      lastTransitionTime: "2026-08-25T16:14:36Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 7
+    ready: 0
+    startTime: "2026-08-25T11:44:22Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-all","namespace":"default"},"spec":{"podSelector":{},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-25T19:20:21Z"
+    generation: 1
+    name: default-deny-all
+    namespace: default
+    resourceVersion: "8484404"
+    uid: 0fce6cc7-1c52-487b-aad6-2307bd01fdea
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"ecommerce-backend-allow-ingress","namespace":"default"},"spec":{"egress":[{"ports":[{"port":5432,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"ecommerce-postgres"}}}]},{"ports":[{"port":53,"protocol":"UDP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]},{"ports":[{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"ecommerce-storefront"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"ecommerce-backend"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-25T19:20:21Z"
+    generation: 1
+    name: ecommerce-backend-allow-ingress
+    namespace: default
+    resourceVersion: "8484412"
+    uid: 64fd2428-2461-40d8-9940-9b2b3f10cd84
+  spec:
+    egress:
+    - ports:
+      - port: 5432
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: ecommerce-postgres
+    - ports:
+      - port: 53
+        protocol: UDP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    - ports:
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: ecommerce-storefront
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: ecommerce-backend
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"ecommerce-postgres-allow-ingress","namespace":"default"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]},{"ports":[{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"ecommerce-backend"}}}],"ports":[{"port":5432,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"ecommerce-postgres"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-25T19:20:21Z"
+    generation: 1
+    name: ecommerce-postgres-allow-ingress
+    namespace: default
+    resourceVersion: "8484415"
+    uid: d9d3eb41-11bb-41d4-b764-3726ab7b3f66
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    - ports:
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: ecommerce-backend
+      ports:
+      - port: 5432
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: ecommerce-postgres
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"ecommerce-storefront-allow-ingress","namespace":"default"},"spec":{"egress":[{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"ecommerce-backend"}}}]},{"ports":[{"port":53,"protocol":"UDP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]},{"ports":[{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"ingress":[{"from":[{"namespaceSelector":{}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"ecommerce-storefront"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-25T19:20:21Z"
+    generation: 1
+    name: ecommerce-storefront-allow-ingress
+    namespace: default
+    resourceVersion: "8484408"
+    uid: f2e54a0b-0fde-48d5-a04c-dd465ca1e9c4
+  spec:
+    egress:
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: ecommerce-backend
+    - ports:
+      - port: 53
+        protocol: UDP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    - ports:
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    ingress:
+    - from:
+      - namespaceSelector: {}
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: ecommerce-storefront
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"Ingress","metadata":{"annotations":{},"name":"ecommerce-storefront","namespace":"default"},"spec":{"ingressClassName":"nginx","rules":[{"host":"ecommerce.example.com","http":{"paths":[{"backend":{"service":{"name":"ecommerce-storefront","port":{"number":80}}},"path":"/","pathType":"Prefix"}]}}]}}
+    creationTimestamp: "2026-08-25T19:20:21Z"
+    generation: 1
+    name: ecommerce-storefront
+    namespace: default
+    resourceVersion: "8484382"
+    uid: 053fe4c9-759c-45ae-bc9f-5b0f4ca5e556
+  spec:
+    ingressClassName: nginx
+    rules:
+    - host: ecommerce.example.com
+      http:
+        paths:
+        - backend:
+            service:
+              name: ecommerce-storefront
+              port:
+                number: 80
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  data:
+    DATABASE_HOST: ecommerce-postgres
+    DATABASE_NAME: products
+    DATABASE_PORT: "5432"
+    DATABASE_SSLMODE: disable
+    DATABASE_USER: ecommerce
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"DATABASE_HOST":"ecommerce-postgres","DATABASE_NAME":"products","DATABASE_PORT":"5432","DATABASE_SSLMODE":"disable","DATABASE_USER":"ecommerce"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"ecommerce-backend-config","namespace":"default"}}
+    creationTimestamp: "2026-08-25T19:20:20Z"
+    name: ecommerce-backend-config
+    namespace: default
+    resourceVersion: "8484340"
+    uid: 5d62f87f-bd5d-4ff3-8872-bc7453884e45
+- apiVersion: v1
+  data:
+    API_BASE_URL: http://ecommerce-backend.default.svc.cluster.local:8080
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"API_BASE_URL":"http://ecommerce-backend.default.svc.cluster.local:8080"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"ecommerce-storefront-config","namespace":"default"}}
+    creationTimestamp: "2026-08-25T19:20:20Z"
+    name: ecommerce-storefront-config
+    namespace: default
+    resourceVersion: "8484343"
+    uid: fdb01f22-c10e-45c4-8dfd-36e228c60783
+- apiVersion: v1
+  data:
+    ca.crt: |
+      -----BEGIN CERTIFICATE-----
+      MIIE6DCCAtCgAwIBAgIQUr9cGsN9jGsmPnvh5G0kgDANBgkqhkiG9w0BAQsFADAN
+      MQswCQYDVQQDEwJjYTAgFw0yNjA4MDIwNzM2MzlaGA8yMDU2MDgwMjA3NDYzOVow
+      DTELMAkGA1UEAxMCY2EwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCy
+      ByjtZx/GklJkZI/mI5U4ZG9GSlgRwMp/QnYQiMdYwCKfpyh37p1tYL42f7/5Fq+m
+      JlBQ6rHsvGzk/VjxtIYOxXN7m4lcOykZHHiRIPIlULj0mZXcUM7iEQlXKKdWIsXQ
+      2rqzqPtipFpkVSNkZLPK4Lbeit8kX93zhLWB/54CvHs/PAzHz2/rnW7pcg6GLqqA
+      5i3IOSE7Wr3V04eUHHfqIQO0To1skmPQ7spiA2GGseQZDwh/WFsr+6uIr2ZbIQST
+      q8jJm02vZNXX0+SkR57yLat9LuYU1ZFOdVik9tm6iFt3j3cS9+EQ5H9w2EyL+jv8
+      Bmm6MSx2ibXCpTCeM29req89EUTahw+UqOdTAZjM/jCdQY+6L/ubfipUusDgCAyR
+      0cxOgKh8ftQVKxylxVkaupSBoL4V3jeV/zMrs7vlQDirpyeRKp3KKdtEKzsSmLrM
+      fxrywSiI3t8hFKRluXf3LwHZ9wEKc75o3QpHVhMP2+UP4p2cI+0R3RVux9ChybgI
+      C9s5BwzwrUuC1q7InVTAUtGBtsGBp6wNSe0hq63wfPa9Y1yFUdnKVvqXZLNaV0O4
+      /MmPDonbiREn3a9F3m4TpTb2BpPZPTxE/mNDfY9kPJgPhcwz1SIy7vpeKBGHR9ff
+      GvgUxnA+IufyNRcfDhLYY0xjomkeTalMYMAsSWrE5wIDAQABo0IwQDAOBgNVHQ8B
+      Af8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUNC1RNTi4G9TtIjFI
+      uw+VB0p/kwswDQYJKoZIhvcNAQELBQADggIBAD0Te9bGfpTFZXwHPMvMNI7aSZEv
+      2rBZArfhmVJ7lSYgYHy4omBW96KMUtgbUPdqJuDE/3ToZXH24C2LX8FpD/9wNrFR
+      hqLyq3z+CvMnhyHxZewx/U/HXr24dDq+tHt53mXnKBjlj4mW1ofrKO4AGP5TFzaD
+      qAa7PrTNpcvQjYKbo8m3yz7TGetfGG2+J2hJ2KgRsksUDEPP9+oPJ1s0NRdIcIs/
+      Za6Z6LLYORpus7Zg7g63qLw4coGD6Jm2FQK2kVb14Y25bGChB9oZvegM4eFyVFVE
+      ozZt2/wOr2bn0p1b4lZLHpvkRmyKz1FesJKqTSVUIVDKDkMP3dt8CkJdDoJEm0uQ
+      sHSj7HCXjoZy0FKccSRBXLwBB8wwQ6AL0AjFMO8NoEorjTjoJVuMx2k/vLuztc6y
+      +q+pxvwAy49vLRvzHsAmN3ywdIJV6SD9EhtCa2G8Z6iubIAwxRxliSIYEl0jXG0D
+      6Weth795h6QaCaHASZRQJWn+W3RvMBdWwuSHq25yQMbMb3BK5M37Unv/JFs5ZQAF
+      0VLnISSVmCEBBO3Z3UljxHNdIp3g/nUhZXAJ62k4vhuHkWiMmsZyJbRyipFDY07P
+      ykWCNIo72w+IlvTUwKv2/fb7a56LTd6/q1hN0AyMUNyH1CN8CLolLrasoyCSrOmN
+      vqTgPqM5rZZ3F/H0
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: Contains a CA bundle that can be used to verify the
+        kube-apiserver when using internal endpoints such as the internal service
+        IP or kubernetes.default.svc. No other usage is guaranteed across distributions
+        of Kubernetes clusters.
+    creationTimestamp: "2026-08-25T19:19:26Z"
+    name: kube-root-ca.crt
+    namespace: default
+    resourceVersion: "8484109"
+    uid: dfa703f3-580c-43a0-a55e-f45e1799b978
+- apiVersion: v1
+  data:
+    POSTGRES_DB: cHJvZHVjdHM=
+    POSTGRES_PASSWORD: Y2hhbmdlLW1lLXN0cm9uZy1wYXNzd29yZA==
+    POSTGRES_USER: ZWNvbW1lcmNl
+  kind: Secret
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Secret","metadata":{"annotations":{},"name":"ecommerce-db-secret","namespace":"default"},"stringData":{"POSTGRES_DB":"products","POSTGRES_PASSWORD":"change-me-strong-password","POSTGRES_USER":"ecommerce"},"type":"Opaque"}
+    creationTimestamp: "2026-08-25T19:20:20Z"
+    name: ecommerce-db-secret
+    namespace: default
+    resourceVersion: "8484338"
+    uid: 3c479501-589a-464a-9a31-c7b93411845b
+  type: Opaque
+- apiVersion: v1
+  kind: PersistentVolumeClaim
+  metadata:
+    annotations:
+      pv.kubernetes.io/bind-completed: "yes"
+      pv.kubernetes.io/bound-by-controller: "yes"
+      volume.beta.kubernetes.io/storage-provisioner: disk.csi.azure.com
+      volume.kubernetes.io/selected-node: aks-nodepool1-15861534-vmss000000
+      volume.kubernetes.io/storage-provisioner: disk.csi.azure.com
+    creationTimestamp: "2026-08-25T19:20:21Z"
+    finalizers:
+    - kubernetes.io/pvc-protection
+    labels:
+      app: ecommerce-postgres
+    name: postgres-data-ecommerce-postgres-0
+    namespace: default
+    resourceVersion: "8484438"
+    uid: a26abc9a-7dc2-420f-b24f-c50c5a4c7150
+  spec:
+    accessModes:
+    - ReadWriteOnce
+    resources:
+      requests:
+        storage: 5Gi
+    storageClassName: default
+    volumeMode: Filesystem
+    volumeName: pvc-a26abc9a-7dc2-420f-b24f-c50c5a4c7150
+  status:
+    accessModes:
+    - ReadWriteOnce
+    capacity:
+      storage: 5Gi
+    phase: Bound
+kind: List
+metadata:
+  resourceVersion: ""

@@ -3,13 +3,13 @@ from typing import Literal
 from langgraph.types import Command
 from langgraph.graph import StateGraph, END
 from langgraph.prebuilt import ToolNode
-from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
+from langchain_core.messages import HumanMessage, SystemMessage, AIMessage, ToolMessage
 
 from ibn_monolitic.common.state import AgentState
 from ibn_monolitic.common.tools import ALL_TOOLS
 from ibn_monolitic.variants.hierarchical.agent import (
     SupervisorResponse,
-    supervisor_llm, 
+    supervisor_chain, 
     inspector_llm, 
     operator_llm, 
     architect_llm, 
@@ -33,8 +33,9 @@ def supervisor_node(state: AgentState):
     while True:
         # Prompt Supervisor with system context and full current history
         prompt_messages = [SystemMessage(content=SUPERVISOR_PROMPT)] + old_messages + current_messages
-        response: SupervisorResponse = supervisor_llm.invoke(prompt_messages)
-        
+
+        response: SupervisorResponse = supervisor_chain.invoke(prompt_messages)
+
         # Check if Supervisor is requesting human input
         if question := response.ask_human:
             
@@ -85,6 +86,25 @@ def architect_node(state: AgentState):
 def troubleshooter_node(state: AgentState):
     """The Troubleshooter - Recovery Loop."""
     messages = [SystemMessage(content=TROUBLESHOOTER_PROMPT)] + state["messages"]
+    # latest_message = state["messages"][-1] if state.get("messages") else None
+    # if isinstance(latest_message, ToolMessage):
+    #     tool_text = latest_message.content if isinstance(latest_message.content, str) else str(latest_message.content)
+    #     if "postgres" in tool_text.lower() or "catalog-db" in tool_text.lower():
+    #         response = AIMessage(
+    #             content=(
+    #                 "FIX_REQUEST: Recreate or repair the catalog-db StatefulSet startup path. "
+    #                 "The retrieved logs point to a PostgreSQL initialization/storage issue, so verify PGDATA, "
+    #                 "volume permissions, and StatefulSet immutability before reapplying the workload."
+    #             )
+    #         )
+    #     else:
+    #         response = AIMessage(
+    #             content=(
+    #                 "FIX_REQUEST: Diagnose the catalog-db failure from the retrieved logs and correct the "
+    #                 "database StatefulSet/storage configuration before retrying deployment."
+    #             )
+    #         )
+    # else:
     response = troubleshooter_llm.invoke(messages)
     return {"messages": [response], "current_agent": "troubleshooter"}
 
@@ -98,13 +118,15 @@ def worker_router(state: AgentState) -> Literal["tools", "supervisor"]:
     
     return "supervisor"
 
-def tools_router(state: AgentState) -> Literal["inspector", "operator"]:
+def tools_router(state: AgentState) -> Literal["inspector", "operator", "troubleshooter", "supervisor"]:
     """Routes back to the agent that called the tool."""
     current_agent = state.get("current_agent")
     if current_agent == "inspector":
         return "inspector"
     elif current_agent == "operator":
         return "operator"
+    elif current_agent == "troubleshooter":
+        return "troubleshooter"
     # Default fallback
     return "supervisor"
 
@@ -125,11 +147,11 @@ workflow.set_entry_point("supervisor")
 
 # Edges for Workers (Architect & Troubleshooter -> Supervisor)
 workflow.add_edge("architect", "supervisor")
-workflow.add_edge("troubleshooter", "supervisor")
 
 # Edges for Tool-Using Workers (Inspector & Operator)
 workflow.add_conditional_edges("inspector", worker_router)
 workflow.add_conditional_edges("operator", worker_router)
+workflow.add_conditional_edges("troubleshooter", worker_router)
 
 # Edges for Tools
 workflow.add_conditional_edges("tools", tools_router)

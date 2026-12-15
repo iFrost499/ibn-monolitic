@@ -1,0 +1,3214 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-08-30T18:47:46Z"
+    generateName: cart-store-5fbcd798b9-
+    generation: 1
+    labels:
+      app: cart-store
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: 5fbcd798b9
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: cart-store-5fbcd798b9-5jmkw
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: cart-store-5fbcd798b9
+      uid: 01a0cd29-53f6-471c-be80-800d8c0925e0
+    resourceVersion: "10767715"
+    uid: e4462133-b9ff-403e-b9d9-b8eac514d0a6
+  spec:
+    containers:
+    - args:
+      - --appendonly
+      - "no"
+      - --requirepass
+      - $(REDIS_PASSWORD)
+      env:
+      - name: REDIS_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            key: REDIS_PASSWORD
+            name: ecommerce-secrets
+      image: redis:7.4-alpine
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        initialDelaySeconds: 15
+        periodSeconds: 20
+        successThreshold: 1
+        tcpSocket:
+          port: redis
+        timeoutSeconds: 1
+      name: redis
+      ports:
+      - containerPort: 6379
+        name: redis
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        tcpSocket:
+          port: redis
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 50m
+          memory: 64Mi
+        requests:
+          cpu: 1m
+          memory: 16Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-qx4sd
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: kube-api-access-qx4sd
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:47:47Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:47:46Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:47:58Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:47:58Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:47:46Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 1m
+        memory: 16Mi
+      containerID: containerd://01438442ab438aae27be87fb9085e4131acff7ba18fbeb10c534462315b9669b
+      image: docker.io/library/redis:7-alpine
+      imageID: docker.io/library/redis@sha256:ff02b58f971e7d7d156a1267e283fcbbeee91773b6aa36c49dac28ecfe28eadf
+      lastState: {}
+      name: redis
+      ready: true
+      resources:
+        limits:
+          cpu: 50m
+          memory: 64Mi
+        requests:
+          cpu: 1m
+          memory: 16Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-30T18:47:47Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-qx4sd
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.27
+    podIPs:
+    - ip: 10.224.0.27
+    qosClass: Burstable
+    startTime: "2026-08-30T18:47:46Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      sidecar.istio.io/inject: "true"
+    creationTimestamp: "2026-08-30T18:46:18Z"
+    generateName: order-api-54d5bddc8b-
+    generation: 1
+    labels:
+      app: order-api
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: 54d5bddc8b
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: order-api-54d5bddc8b-ld5hk
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: order-api-54d5bddc8b
+      uid: 443df954-a9c2-4582-a91e-21e91b8a99a4
+    resourceVersion: "10766879"
+    uid: 5bd77960-411f-4c5d-a242-924c50956db2
+  spec:
+    containers:
+    - args:
+      - -listen=:8080
+      - -text=order-api ready
+      env:
+      - name: MESSAGE_BUS_HOST
+        valueFrom:
+          configMapKeyRef:
+            key: MESSAGE_BUS_HOST
+            name: ecommerce-config
+      - name: MESSAGE_BUS_PORT
+        valueFrom:
+          configMapKeyRef:
+            key: MESSAGE_BUS_PORT
+            name: ecommerce-config
+      - name: BUS_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            key: BUS_PASSWORD
+            name: ecommerce-secrets
+      - name: REDIS_HOST
+        valueFrom:
+          configMapKeyRef:
+            key: REDIS_HOST
+            name: ecommerce-config
+      - name: REDIS_PORT
+        valueFrom:
+          configMapKeyRef:
+            key: REDIS_PORT
+            name: ecommerce-config
+      - name: REDIS_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            key: REDIS_PASSWORD
+            name: ecommerce-secrets
+      image: hashicorp/http-echo:1.0
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 15
+        periodSeconds: 20
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: order-api
+      ports:
+      - containerPort: 8080
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 100m
+          memory: 128Mi
+        requests:
+          cpu: 10m
+          memory: 32Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-km94x
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: kube-api-access-km94x
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:46:19Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:46:18Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:46:30Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:46:30Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:46:18Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 10m
+        memory: 32Mi
+      containerID: containerd://7d4e7815f1c9e80041a4670e887e437ccf07bf880447a1888ace7c28d21b2726
+      image: docker.io/hashicorp/http-echo:1.0
+      imageID: docker.io/hashicorp/http-echo@sha256:fcb75f691c8b0414d670ae570240cbf95502cc18a9ba57e982ecac589760a186
+      lastState: {}
+      name: order-api
+      ready: true
+      resources:
+        limits:
+          cpu: 100m
+          memory: 128Mi
+        requests:
+          cpu: 10m
+          memory: 32Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-30T18:46:19Z"
+      user:
+        linux:
+          gid: 65532
+          supplementalGroups:
+          - 65532
+          uid: 65532
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-km94x
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.32
+    podIPs:
+    - ip: 10.224.0.32
+    qosClass: Burstable
+    startTime: "2026-08-30T18:46:18Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      sidecar.istio.io/inject: "true"
+    creationTimestamp: "2026-08-30T18:47:45Z"
+    generateName: order-api-cd7d9dbd7-
+    generation: 1
+    labels:
+      app: order-api
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: cd7d9dbd7
+    name: order-api-cd7d9dbd7-8zvrq
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: order-api-cd7d9dbd7
+      uid: 77a24f71-7315-4cc2-9f6e-5146f37418a1
+    resourceVersion: "10767563"
+    uid: 872f556b-14d5-4918-8326-4b62f656c374
+  spec:
+    containers:
+    - args:
+      - -listen=:8080
+      - -text=order-api ready
+      image: hashicorp/http-echo:1.0
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 15
+        periodSeconds: 20
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: order-api
+      ports:
+      - containerPort: 8080
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 100m
+          memory: 128Mi
+        requests:
+          cpu: 10m
+          memory: 32Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-4tfmw
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: kube-api-access-4tfmw
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:47:45Z"
+      message: '0/1 nodes are available: 1 Insufficient cpu. no new claims to deallocate,
+        preemption: 0/1 nodes are available: 1 No preemption victims found for incoming
+        pod.'
+      observedGeneration: 1
+      reason: Unschedulable
+      status: "False"
+      type: PodScheduled
+    phase: Pending
+    qosClass: Burstable
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      sidecar.istio.io/inject: "true"
+    creationTimestamp: "2026-08-30T18:46:18Z"
+    generateName: order-bus-f497588b6-
+    generation: 1
+    labels:
+      app: order-bus
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: f497588b6
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: order-bus-f497588b6-jzxnz
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: order-bus-f497588b6
+      uid: 04ee5af0-784f-43fe-8760-723cdbae2c36
+    resourceVersion: "10767087"
+    uid: 908c60d2-abd5-48eb-92f7-fb7a961b61c7
+  spec:
+    containers:
+    - env:
+      - name: RABBITMQ_DEFAULT_USER
+        value: ecommerce
+      - name: RABBITMQ_DEFAULT_PASS
+        valueFrom:
+          secretKeyRef:
+            key: BUS_PASSWORD
+            name: ecommerce-secrets
+      image: rabbitmq:3.13-management-alpine
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        initialDelaySeconds: 30
+        periodSeconds: 20
+        successThreshold: 1
+        tcpSocket:
+          port: amqp
+        timeoutSeconds: 1
+      name: order-bus
+      ports:
+      - containerPort: 5672
+        name: amqp
+        protocol: TCP
+      - containerPort: 15672
+        name: mgmt
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        tcpSocket:
+          port: amqp
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 250m
+          memory: 256Mi
+        requests:
+          cpu: 10m
+          memory: 64Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-7g27p
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: kube-api-access-7g27p
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:46:19Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:46:18Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:46:50Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:46:50Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:46:18Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 10m
+        memory: 64Mi
+      containerID: containerd://5729a1bf10692a26ee2b02a3f4c43f210485fb370e7f0bfe90b905b33777aa5d
+      image: docker.io/library/rabbitmq:3-management-alpine
+      imageID: docker.io/library/rabbitmq@sha256:606d8c0d6b3c18d1da9afc53bc7cdb2a8d5486df91b5a9830e9e07626c9ae281
+      lastState: {}
+      name: order-bus
+      ready: true
+      resources:
+        limits:
+          cpu: 250m
+          memory: 256Mi
+        requests:
+          cpu: 10m
+          memory: 64Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-30T18:46:19Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-7g27p
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.19
+    podIPs:
+    - ip: 10.224.0.19
+    qosClass: Burstable
+    startTime: "2026-08-30T18:46:18Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      sidecar.istio.io/inject: "true"
+    creationTimestamp: "2026-08-30T18:46:18Z"
+    generateName: payment-processor-78f86fc7df-
+    generation: 1
+    labels:
+      app: payment-processor
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: 78f86fc7df
+    name: payment-processor-78f86fc7df-t4grt
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: payment-processor-78f86fc7df
+      uid: 00d0aaee-86e3-4267-ac62-cba2f366b52f
+    resourceVersion: "10766730"
+    uid: 08fd758c-4c16-4430-b4cd-af73b4d76231
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - while true; do echo processing orders from bus; sleep 10; done
+      image: busybox:1.36
+      imagePullPolicy: IfNotPresent
+      name: payment-processor
+      resources:
+        limits:
+          cpu: 100m
+          memory: 64Mi
+        requests:
+          cpu: 10m
+          memory: 16Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-7p26h
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: kube-api-access-7p26h
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:46:18Z"
+      message: '0/1 nodes are available: 1 Insufficient cpu. no new claims to deallocate,
+        preemption: 0/1 nodes are available: 1 No preemption victims found for incoming
+        pod.'
+      observedGeneration: 1
+      reason: Unschedulable
+      status: "False"
+      type: PodScheduled
+    phase: Pending
+    qosClass: Burstable
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      sidecar.istio.io/inject: "true"
+    creationTimestamp: "2026-08-30T18:45:15Z"
+    generateName: payment-processor-7c8c8db967-
+    generation: 1
+    labels:
+      app: payment-processor
+      app.kubernetes.io/name: payment-processor
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: 7c8c8db967
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: payment-processor-7c8c8db967-vxmvs
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: payment-processor-7c8c8db967
+      uid: 611d12b1-9533-41d7-8dbf-eee90d1b110e
+    resourceVersion: "10766083"
+    uid: efe5daaf-fd9c-4890-8678-f30716f8ab6c
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - while true; do echo processing orders from bus; sleep 10; done
+      env:
+      - name: MESSAGE_BUS_HOST
+        valueFrom:
+          configMapKeyRef:
+            key: MESSAGE_BUS_HOST
+            name: ecommerce-config
+      - name: MESSAGE_BUS_PORT
+        valueFrom:
+          configMapKeyRef:
+            key: MESSAGE_BUS_PORT
+            name: ecommerce-config
+      - name: BUS_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            key: BUS_PASSWORD
+            name: ecommerce-secrets
+      image: busybox:1.36
+      imagePullPolicy: IfNotPresent
+      name: payment-processor
+      resources:
+        limits:
+          cpu: 200m
+          memory: 128Mi
+        requests:
+          cpu: 50m
+          memory: 64Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-mhzfs
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: kube-api-access-mhzfs
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:45:16Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:45:15Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:45:16Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:45:16Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:45:15Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 50m
+        memory: 64Mi
+      containerID: containerd://746f4dfd854f06d7cf6f5f621ac39eff0a3fbb98feca864bd7fa255f19c8806c
+      image: docker.io/library/busybox:1.36
+      imageID: docker.io/library/busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+      lastState: {}
+      name: payment-processor
+      ready: true
+      resources:
+        limits:
+          cpu: 200m
+          memory: 128Mi
+        requests:
+          cpu: 50m
+          memory: 64Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-30T18:45:16Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 10
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-mhzfs
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.8
+    podIPs:
+    - ip: 10.224.0.8
+    qosClass: Burstable
+    startTime: "2026-08-30T18:45:15Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      sidecar.istio.io/inject: "true"
+    creationTimestamp: "2026-08-30T18:46:17Z"
+    generateName: storefront-ui-7bbb786968-
+    generation: 1
+    labels:
+      app: storefront-ui
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: 7bbb786968
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: storefront-ui-7bbb786968-6xjn6
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: storefront-ui-7bbb786968
+      uid: af63159a-5233-45d3-b245-4938beeb31cb
+    resourceVersion: "10766875"
+    uid: 7e7e7bb6-0fae-4f71-a70c-4aaa465c946d
+  spec:
+    containers:
+    - image: nginx:1.27-alpine
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /healthz
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 15
+        periodSeconds: 20
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: storefront-ui
+      ports:
+      - containerPort: 8080
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /healthz
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 100m
+          memory: 128Mi
+        requests:
+          cpu: 10m
+          memory: 32Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/nginx/conf.d
+        name: nginx-config
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-c6fj8
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - configMap:
+        defaultMode: 420
+        name: storefront-nginx-config
+      name: nginx-config
+    - name: kube-api-access-c6fj8
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:46:19Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:46:17Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:46:30Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:46:30Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-30T18:46:17Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 10m
+        memory: 32Mi
+      containerID: containerd://6a5746aac9c1533f3126b07e04fa2c429570a54dc2335e64c74de969ebe001a0
+      image: docker.io/library/nginx:1.27-alpine
+      imageID: docker.io/library/nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+      lastState: {}
+      name: storefront-ui
+      ready: true
+      resources:
+        limits:
+          cpu: 100m
+          memory: 128Mi
+        requests:
+          cpu: 10m
+          memory: 32Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-30T18:46:18Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /etc/nginx/conf.d
+        name: nginx-config
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-c6fj8
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.6
+    podIPs:
+    - ip: 10.224.0.6
+    qosClass: Burstable
+    startTime: "2026-08-30T18:46:17Z"
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"cart-store","namespace":"ecommerce"},"spec":{"ports":[{"name":"redis","port":6379,"targetPort":"redis"}],"selector":{"app":"cart-store"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-08-30T18:45:15Z"
+    name: cart-store
+    namespace: ecommerce
+    resourceVersion: "10766745"
+    uid: 1fa9105a-2e06-4e19-98b9-e7d16e672cb0
+  spec:
+    clusterIP: 10.0.222.150
+    clusterIPs:
+    - 10.0.222.150
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: redis
+      port: 6379
+      protocol: TCP
+      targetPort: redis
+    selector:
+      app: cart-store
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"order-api","namespace":"ecommerce"},"spec":{"ports":[{"name":"http","port":8080,"targetPort":"http"}],"selector":{"app":"order-api"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-08-30T18:45:14Z"
+    name: order-api
+    namespace: ecommerce
+    resourceVersion: "10766697"
+    uid: 8830ded9-d52d-4fd0-8871-d5d611ac0e86
+  spec:
+    clusterIP: 10.0.162.194
+    clusterIPs:
+    - 10.0.162.194
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: http
+    selector:
+      app: order-api
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"order-bus","namespace":"ecommerce"},"spec":{"ports":[{"name":"amqp","port":5672,"targetPort":"amqp"},{"name":"mgmt","port":15672,"targetPort":"mgmt"}],"selector":{"app":"order-bus"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-08-30T18:45:15Z"
+    name: order-bus
+    namespace: ecommerce
+    resourceVersion: "10766715"
+    uid: 4124d103-eb7b-4dec-842b-2138db87f01f
+  spec:
+    clusterIP: 10.0.87.115
+    clusterIPs:
+    - 10.0.87.115
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: amqp
+      port: 5672
+      protocol: TCP
+      targetPort: amqp
+    - name: mgmt
+      port: 15672
+      protocol: TCP
+      targetPort: mgmt
+    selector:
+      app: order-bus
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"storefront-ui","namespace":"ecommerce"},"spec":{"ports":[{"name":"http","port":80,"targetPort":"http"}],"selector":{"app":"storefront-ui"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-08-30T18:45:14Z"
+    name: storefront-ui
+    namespace: ecommerce
+    resourceVersion: "10766677"
+    uid: 9bfc81b2-e1e0-4115-8333-66249d960c36
+  spec:
+    clusterIP: 10.0.119.9
+    clusterIPs:
+    - 10.0.119.9
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: http
+    selector:
+      app: storefront-ui
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "3"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"cart-store","namespace":"ecommerce"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"cart-store"}},"template":{"metadata":{"labels":{"app":"cart-store","app.kubernetes.io/part-of":"ecommerce-platform"}},"spec":{"containers":[{"args":["--appendonly","no","--requirepass","$(REDIS_PASSWORD)"],"env":[{"name":"REDIS_PASSWORD","valueFrom":{"secretKeyRef":{"key":"REDIS_PASSWORD","name":"ecommerce-secrets"}}}],"image":"redis:7.4-alpine","livenessProbe":{"initialDelaySeconds":15,"periodSeconds":20,"tcpSocket":{"port":"redis"}},"name":"redis","ports":[{"containerPort":6379,"name":"redis"}],"readinessProbe":{"initialDelaySeconds":5,"periodSeconds":10,"tcpSocket":{"port":"redis"}},"resources":{"limits":{"cpu":"50m","memory":"64Mi"},"requests":{"cpu":"1m","memory":"16Mi"}}}]}}}}
+    creationTimestamp: "2026-08-30T18:45:15Z"
+    generation: 3
+    name: cart-store
+    namespace: ecommerce
+    resourceVersion: "10767728"
+    uid: 0cbbd19a-1b83-4639-8be3-35469752c3ca
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: cart-store
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: cart-store
+          app.kubernetes.io/part-of: ecommerce-platform
+      spec:
+        containers:
+        - args:
+          - --appendonly
+          - "no"
+          - --requirepass
+          - $(REDIS_PASSWORD)
+          env:
+          - name: REDIS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: REDIS_PASSWORD
+                name: ecommerce-secrets
+          image: redis:7.4-alpine
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            successThreshold: 1
+            tcpSocket:
+              port: redis
+            timeoutSeconds: 1
+          name: redis
+          ports:
+          - containerPort: 6379
+            name: redis
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            tcpSocket:
+              port: redis
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 50m
+              memory: 64Mi
+            requests:
+              cpu: 1m
+              memory: 16Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-30T18:47:58Z"
+      lastUpdateTime: "2026-08-30T18:47:58Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-30T18:45:15Z"
+      lastUpdateTime: "2026-08-30T18:47:58Z"
+      message: ReplicaSet "cart-store-5fbcd798b9" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 3
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "3"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"order-api","namespace":"ecommerce"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"order-api"}},"template":{"metadata":{"annotations":{"sidecar.istio.io/inject":"true"},"labels":{"app":"order-api","app.kubernetes.io/part-of":"ecommerce-platform"}},"spec":{"containers":[{"args":["-listen=:8080","-text=order-api ready"],"image":"hashicorp/http-echo:1.0","livenessProbe":{"httpGet":{"path":"/","port":"http"},"initialDelaySeconds":15,"periodSeconds":20},"name":"order-api","ports":[{"containerPort":8080,"name":"http"}],"readinessProbe":{"httpGet":{"path":"/","port":"http"},"initialDelaySeconds":5,"periodSeconds":10},"resources":{"limits":{"cpu":"100m","memory":"128Mi"},"requests":{"cpu":"10m","memory":"32Mi"}}}]}}}}
+    creationTimestamp: "2026-08-30T18:45:14Z"
+    generation: 3
+    name: order-api
+    namespace: ecommerce
+    resourceVersion: "10767565"
+    uid: 6fa02c35-7bc0-4b4a-9d2f-2c10723881f3
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: order-api
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          sidecar.istio.io/inject: "true"
+        labels:
+          app: order-api
+          app.kubernetes.io/part-of: ecommerce-platform
+      spec:
+        containers:
+        - args:
+          - -listen=:8080
+          - -text=order-api ready
+          image: hashicorp/http-echo:1.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: order-api
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 100m
+              memory: 128Mi
+            requests:
+              cpu: 10m
+              memory: 32Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-30T18:46:30Z"
+      lastUpdateTime: "2026-08-30T18:46:30Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-30T18:45:14Z"
+      lastUpdateTime: "2026-08-30T18:47:45Z"
+      message: ReplicaSet "order-api-cd7d9dbd7" is progressing.
+      reason: ReplicaSetUpdated
+      status: "True"
+      type: Progressing
+    observedGeneration: 3
+    readyReplicas: 1
+    replicas: 2
+    terminatingReplicas: 0
+    unavailableReplicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "2"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"order-bus","namespace":"ecommerce"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"order-bus"}},"template":{"metadata":{"annotations":{"sidecar.istio.io/inject":"true"},"labels":{"app":"order-bus","app.kubernetes.io/part-of":"ecommerce-platform"}},"spec":{"containers":[{"env":[{"name":"RABBITMQ_DEFAULT_USER","value":"ecommerce"},{"name":"RABBITMQ_DEFAULT_PASS","valueFrom":{"secretKeyRef":{"key":"BUS_PASSWORD","name":"ecommerce-secrets"}}}],"image":"rabbitmq:3.13-management-alpine","livenessProbe":{"initialDelaySeconds":30,"periodSeconds":20,"tcpSocket":{"port":"amqp"}},"name":"order-bus","ports":[{"containerPort":5672,"name":"amqp"},{"containerPort":15672,"name":"mgmt"}],"readinessProbe":{"initialDelaySeconds":10,"periodSeconds":10,"tcpSocket":{"port":"amqp"}},"resources":{"limits":{"cpu":"250m","memory":"256Mi"},"requests":{"cpu":"10m","memory":"64Mi"}}}]}}}}
+    creationTimestamp: "2026-08-30T18:45:15Z"
+    generation: 2
+    name: order-bus
+    namespace: ecommerce
+    resourceVersion: "10767100"
+    uid: 1bd1f143-fa68-493e-945d-f85222f6f03e
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: order-bus
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          sidecar.istio.io/inject: "true"
+        labels:
+          app: order-bus
+          app.kubernetes.io/part-of: ecommerce-platform
+      spec:
+        containers:
+        - env:
+          - name: RABBITMQ_DEFAULT_USER
+            value: ecommerce
+          - name: RABBITMQ_DEFAULT_PASS
+            valueFrom:
+              secretKeyRef:
+                key: BUS_PASSWORD
+                name: ecommerce-secrets
+          image: rabbitmq:3.13-management-alpine
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            successThreshold: 1
+            tcpSocket:
+              port: amqp
+            timeoutSeconds: 1
+          name: order-bus
+          ports:
+          - containerPort: 5672
+            name: amqp
+            protocol: TCP
+          - containerPort: 15672
+            name: mgmt
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            successThreshold: 1
+            tcpSocket:
+              port: amqp
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 250m
+              memory: 256Mi
+            requests:
+              cpu: 10m
+              memory: 64Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-30T18:46:50Z"
+      lastUpdateTime: "2026-08-30T18:46:50Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-30T18:45:15Z"
+      lastUpdateTime: "2026-08-30T18:46:50Z"
+      message: ReplicaSet "order-bus-f497588b6" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 2
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "2"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"payment-processor","namespace":"ecommerce"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"payment-processor"}},"template":{"metadata":{"annotations":{"sidecar.istio.io/inject":"true"},"labels":{"app":"payment-processor","app.kubernetes.io/part-of":"ecommerce-platform"}},"spec":{"containers":[{"command":["sh","-c","while true; do echo processing orders from bus; sleep 10; done"],"image":"busybox:1.36","name":"payment-processor","resources":{"limits":{"cpu":"100m","memory":"64Mi"},"requests":{"cpu":"10m","memory":"16Mi"}}}]}}}}
+    creationTimestamp: "2026-08-30T18:45:15Z"
+    generation: 2
+    name: payment-processor
+    namespace: ecommerce
+    resourceVersion: "10766732"
+    uid: 11efd2d7-f3e2-410c-afcc-c330e0ee181c
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: payment-processor
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          sidecar.istio.io/inject: "true"
+        labels:
+          app: payment-processor
+          app.kubernetes.io/part-of: ecommerce-platform
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - while true; do echo processing orders from bus; sleep 10; done
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          name: payment-processor
+          resources:
+            limits:
+              cpu: 100m
+              memory: 64Mi
+            requests:
+              cpu: 10m
+              memory: 16Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-30T18:45:16Z"
+      lastUpdateTime: "2026-08-30T18:45:16Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-30T18:45:15Z"
+      lastUpdateTime: "2026-08-30T18:46:18Z"
+      message: ReplicaSet "payment-processor-78f86fc7df" is progressing.
+      reason: ReplicaSetUpdated
+      status: "True"
+      type: Progressing
+    observedGeneration: 2
+    readyReplicas: 1
+    replicas: 2
+    terminatingReplicas: 0
+    unavailableReplicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "2"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"storefront-ui","namespace":"ecommerce"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"storefront-ui"}},"template":{"metadata":{"annotations":{"sidecar.istio.io/inject":"true"},"labels":{"app":"storefront-ui","app.kubernetes.io/part-of":"ecommerce-platform"}},"spec":{"containers":[{"image":"nginx:1.27-alpine","livenessProbe":{"httpGet":{"path":"/healthz","port":"http"},"initialDelaySeconds":15,"periodSeconds":20},"name":"storefront-ui","ports":[{"containerPort":8080,"name":"http"}],"readinessProbe":{"httpGet":{"path":"/healthz","port":"http"},"initialDelaySeconds":5,"periodSeconds":10},"resources":{"limits":{"cpu":"100m","memory":"128Mi"},"requests":{"cpu":"10m","memory":"32Mi"}},"volumeMounts":[{"mountPath":"/etc/nginx/conf.d","name":"nginx-config"}]}],"volumes":[{"configMap":{"name":"storefront-nginx-config"},"name":"nginx-config"}]}}}}
+    creationTimestamp: "2026-08-30T18:45:14Z"
+    generation: 2
+    name: storefront-ui
+    namespace: ecommerce
+    resourceVersion: "10766901"
+    uid: 75588f26-4bcf-4fad-a789-e7f33986f107
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: storefront-ui
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          sidecar.istio.io/inject: "true"
+        labels:
+          app: storefront-ui
+          app.kubernetes.io/part-of: ecommerce-platform
+      spec:
+        containers:
+        - image: nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: storefront-ui
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 100m
+              memory: 128Mi
+            requests:
+              cpu: 10m
+              memory: 32Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/nginx/conf.d
+            name: nginx-config
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: storefront-nginx-config
+          name: nginx-config
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-30T18:46:30Z"
+      lastUpdateTime: "2026-08-30T18:46:30Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-30T18:45:14Z"
+      lastUpdateTime: "2026-08-30T18:46:30Z"
+      message: ReplicaSet "storefront-ui-7bbb786968" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 2
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-30T18:45:15Z"
+    generation: 2
+    labels:
+      app: cart-store
+      app.kubernetes.io/name: cart-store
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: 59564dc8fb
+    name: cart-store-59564dc8fb
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: cart-store
+      uid: 0cbbd19a-1b83-4639-8be3-35469752c3ca
+    resourceVersion: "10767586"
+    uid: fca1fc77-4605-4c92-a0c4-2c53d903edc6
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: cart-store
+        pod-template-hash: 59564dc8fb
+    template:
+      metadata:
+        annotations:
+          sidecar.istio.io/inject: "true"
+        labels:
+          app: cart-store
+          app.kubernetes.io/name: cart-store
+          app.kubernetes.io/part-of: ecommerce-platform
+          pod-template-hash: 59564dc8fb
+      spec:
+        containers:
+        - args:
+          - --appendonly
+          - "no"
+          - --requirepass
+          - $(REDIS_PASSWORD)
+          env:
+          - name: REDIS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: REDIS_PASSWORD
+                name: ecommerce-secrets
+          image: redis:7.4-alpine
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            successThreshold: 1
+            tcpSocket:
+              port: redis
+            timeoutSeconds: 1
+          name: redis
+          ports:
+          - containerPort: 6379
+            name: redis
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            tcpSocket:
+              port: redis
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 300m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /data
+            name: data
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - emptyDir: {}
+          name: data
+  status:
+    observedGeneration: 2
+    replicas: 0
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "3"
+    creationTimestamp: "2026-08-30T18:47:45Z"
+    generation: 2
+    labels:
+      app: cart-store
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: 5fbcd798b9
+    name: cart-store-5fbcd798b9
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: cart-store
+      uid: 0cbbd19a-1b83-4639-8be3-35469752c3ca
+    resourceVersion: "10767718"
+    uid: 01a0cd29-53f6-471c-be80-800d8c0925e0
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: cart-store
+        pod-template-hash: 5fbcd798b9
+    template:
+      metadata:
+        labels:
+          app: cart-store
+          app.kubernetes.io/part-of: ecommerce-platform
+          pod-template-hash: 5fbcd798b9
+      spec:
+        containers:
+        - args:
+          - --appendonly
+          - "no"
+          - --requirepass
+          - $(REDIS_PASSWORD)
+          env:
+          - name: REDIS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: REDIS_PASSWORD
+                name: ecommerce-secrets
+          image: redis:7.4-alpine
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            successThreshold: 1
+            tcpSocket:
+              port: redis
+            timeoutSeconds: 1
+          name: redis
+          ports:
+          - containerPort: 6379
+            name: redis
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            tcpSocket:
+              port: redis
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 50m
+              memory: 64Mi
+            requests:
+              cpu: 1m
+              memory: 16Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 2
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "2"
+    creationTimestamp: "2026-08-30T18:46:18Z"
+    generation: 2
+    labels:
+      app: cart-store
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: 859c94c587
+    name: cart-store-859c94c587
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: cart-store
+      uid: 0cbbd19a-1b83-4639-8be3-35469752c3ca
+    resourceVersion: "10767727"
+    uid: 15e33b8e-fa7c-45fc-9b5d-d9fcf51a4667
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: cart-store
+        pod-template-hash: 859c94c587
+    template:
+      metadata:
+        annotations:
+          sidecar.istio.io/inject: "true"
+        labels:
+          app: cart-store
+          app.kubernetes.io/part-of: ecommerce-platform
+          pod-template-hash: 859c94c587
+      spec:
+        containers:
+        - args:
+          - --appendonly
+          - "no"
+          - --requirepass
+          - $(REDIS_PASSWORD)
+          env:
+          - name: REDIS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: REDIS_PASSWORD
+                name: ecommerce-secrets
+          image: redis:7.4-alpine
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            successThreshold: 1
+            tcpSocket:
+              port: redis
+            timeoutSeconds: 1
+          name: redis
+          ports:
+          - containerPort: 6379
+            name: redis
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            tcpSocket:
+              port: redis
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 100m
+              memory: 128Mi
+            requests:
+              cpu: 10m
+              memory: 32Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /data
+            name: data
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - emptyDir: {}
+          name: data
+  status:
+    observedGeneration: 2
+    replicas: 0
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "2"
+    creationTimestamp: "2026-08-30T18:46:18Z"
+    generation: 1
+    labels:
+      app: order-api
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: 54d5bddc8b
+    name: order-api-54d5bddc8b
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: order-api
+      uid: 6fa02c35-7bc0-4b4a-9d2f-2c10723881f3
+    resourceVersion: "10766884"
+    uid: 443df954-a9c2-4582-a91e-21e91b8a99a4
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: order-api
+        pod-template-hash: 54d5bddc8b
+    template:
+      metadata:
+        annotations:
+          sidecar.istio.io/inject: "true"
+        labels:
+          app: order-api
+          app.kubernetes.io/part-of: ecommerce-platform
+          pod-template-hash: 54d5bddc8b
+      spec:
+        containers:
+        - args:
+          - -listen=:8080
+          - -text=order-api ready
+          env:
+          - name: MESSAGE_BUS_HOST
+            valueFrom:
+              configMapKeyRef:
+                key: MESSAGE_BUS_HOST
+                name: ecommerce-config
+          - name: MESSAGE_BUS_PORT
+            valueFrom:
+              configMapKeyRef:
+                key: MESSAGE_BUS_PORT
+                name: ecommerce-config
+          - name: BUS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: BUS_PASSWORD
+                name: ecommerce-secrets
+          - name: REDIS_HOST
+            valueFrom:
+              configMapKeyRef:
+                key: REDIS_HOST
+                name: ecommerce-config
+          - name: REDIS_PORT
+            valueFrom:
+              configMapKeyRef:
+                key: REDIS_PORT
+                name: ecommerce-config
+          - name: REDIS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: REDIS_PASSWORD
+                name: ecommerce-secrets
+          image: hashicorp/http-echo:1.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: order-api
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 100m
+              memory: 128Mi
+            requests:
+              cpu: 10m
+              memory: 32Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-30T18:45:14Z"
+    generation: 2
+    labels:
+      app: order-api
+      app.kubernetes.io/name: order-api
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: 5dcffbb4d8
+    name: order-api-5dcffbb4d8
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: order-api
+      uid: 6fa02c35-7bc0-4b4a-9d2f-2c10723881f3
+    resourceVersion: "10766902"
+    uid: a2d337d6-2510-4aa5-8095-0d9212f6a9ea
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: order-api
+        pod-template-hash: 5dcffbb4d8
+    template:
+      metadata:
+        annotations:
+          sidecar.istio.io/inject: "true"
+          traffic.sidecar.istio.io/includeInboundPorts: "8080"
+        labels:
+          app: order-api
+          app.kubernetes.io/name: order-api
+          app.kubernetes.io/part-of: ecommerce-platform
+          pod-template-hash: 5dcffbb4d8
+      spec:
+        containers:
+        - args:
+          - -listen=:8080
+          - -text=order-api ready
+          env:
+          - name: MESSAGE_BUS_HOST
+            valueFrom:
+              configMapKeyRef:
+                key: MESSAGE_BUS_HOST
+                name: ecommerce-config
+          - name: MESSAGE_BUS_PORT
+            valueFrom:
+              configMapKeyRef:
+                key: MESSAGE_BUS_PORT
+                name: ecommerce-config
+          - name: BUS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: BUS_PASSWORD
+                name: ecommerce-secrets
+          - name: REDIS_HOST
+            valueFrom:
+              configMapKeyRef:
+                key: REDIS_HOST
+                name: ecommerce-config
+          - name: REDIS_PORT
+            valueFrom:
+              configMapKeyRef:
+                key: REDIS_PORT
+                name: ecommerce-config
+          - name: REDIS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: REDIS_PASSWORD
+                name: ecommerce-secrets
+          image: hashicorp/http-echo:1.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: order-api
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 300m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 2
+    replicas: 0
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "3"
+    creationTimestamp: "2026-08-30T18:47:45Z"
+    generation: 1
+    labels:
+      app: order-api
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: cd7d9dbd7
+    name: order-api-cd7d9dbd7
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: order-api
+      uid: 6fa02c35-7bc0-4b4a-9d2f-2c10723881f3
+    resourceVersion: "10767564"
+    uid: 77a24f71-7315-4cc2-9f6e-5146f37418a1
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: order-api
+        pod-template-hash: cd7d9dbd7
+    template:
+      metadata:
+        annotations:
+          sidecar.istio.io/inject: "true"
+        labels:
+          app: order-api
+          app.kubernetes.io/part-of: ecommerce-platform
+          pod-template-hash: cd7d9dbd7
+      spec:
+        containers:
+        - args:
+          - -listen=:8080
+          - -text=order-api ready
+          image: hashicorp/http-echo:1.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: order-api
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 100m
+              memory: 128Mi
+            requests:
+              cpu: 10m
+              memory: 32Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-30T18:45:15Z"
+    generation: 2
+    labels:
+      app: order-bus
+      app.kubernetes.io/name: order-bus
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: 764c5dd7d9
+    name: order-bus-764c5dd7d9
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: order-bus
+      uid: 1bd1f143-fa68-493e-945d-f85222f6f03e
+    resourceVersion: "10767099"
+    uid: 98a6b155-8cf1-4d44-a8fc-708d645cac2e
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: order-bus
+        pod-template-hash: 764c5dd7d9
+    template:
+      metadata:
+        annotations:
+          sidecar.istio.io/inject: "true"
+        labels:
+          app: order-bus
+          app.kubernetes.io/name: order-bus
+          app.kubernetes.io/part-of: ecommerce-platform
+          pod-template-hash: 764c5dd7d9
+      spec:
+        containers:
+        - env:
+          - name: RABBITMQ_DEFAULT_USER
+            value: ecommerce
+          - name: RABBITMQ_DEFAULT_PASS
+            valueFrom:
+              secretKeyRef:
+                key: BUS_PASSWORD
+                name: ecommerce-secrets
+          image: rabbitmq:3.13-management-alpine
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            successThreshold: 1
+            tcpSocket:
+              port: amqp
+            timeoutSeconds: 1
+          name: order-bus
+          ports:
+          - containerPort: 5672
+            name: amqp
+            protocol: TCP
+          - containerPort: 15672
+            name: mgmt
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            successThreshold: 1
+            tcpSocket:
+              port: amqp
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 2
+    replicas: 0
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "2"
+    creationTimestamp: "2026-08-30T18:46:18Z"
+    generation: 1
+    labels:
+      app: order-bus
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: f497588b6
+    name: order-bus-f497588b6
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: order-bus
+      uid: 1bd1f143-fa68-493e-945d-f85222f6f03e
+    resourceVersion: "10767090"
+    uid: 04ee5af0-784f-43fe-8760-723cdbae2c36
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: order-bus
+        pod-template-hash: f497588b6
+    template:
+      metadata:
+        annotations:
+          sidecar.istio.io/inject: "true"
+        labels:
+          app: order-bus
+          app.kubernetes.io/part-of: ecommerce-platform
+          pod-template-hash: f497588b6
+      spec:
+        containers:
+        - env:
+          - name: RABBITMQ_DEFAULT_USER
+            value: ecommerce
+          - name: RABBITMQ_DEFAULT_PASS
+            valueFrom:
+              secretKeyRef:
+                key: BUS_PASSWORD
+                name: ecommerce-secrets
+          image: rabbitmq:3.13-management-alpine
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            successThreshold: 1
+            tcpSocket:
+              port: amqp
+            timeoutSeconds: 1
+          name: order-bus
+          ports:
+          - containerPort: 5672
+            name: amqp
+            protocol: TCP
+          - containerPort: 15672
+            name: mgmt
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            successThreshold: 1
+            tcpSocket:
+              port: amqp
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 250m
+              memory: 256Mi
+            requests:
+              cpu: 10m
+              memory: 64Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "2"
+    creationTimestamp: "2026-08-30T18:46:18Z"
+    generation: 1
+    labels:
+      app: payment-processor
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: 78f86fc7df
+    name: payment-processor-78f86fc7df
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: payment-processor
+      uid: 11efd2d7-f3e2-410c-afcc-c330e0ee181c
+    resourceVersion: "10766731"
+    uid: 00d0aaee-86e3-4267-ac62-cba2f366b52f
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: payment-processor
+        pod-template-hash: 78f86fc7df
+    template:
+      metadata:
+        annotations:
+          sidecar.istio.io/inject: "true"
+        labels:
+          app: payment-processor
+          app.kubernetes.io/part-of: ecommerce-platform
+          pod-template-hash: 78f86fc7df
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - while true; do echo processing orders from bus; sleep 10; done
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          name: payment-processor
+          resources:
+            limits:
+              cpu: 100m
+              memory: 64Mi
+            requests:
+              cpu: 10m
+              memory: 16Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-30T18:45:15Z"
+    generation: 1
+    labels:
+      app: payment-processor
+      app.kubernetes.io/name: payment-processor
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: 7c8c8db967
+    name: payment-processor-7c8c8db967
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: payment-processor
+      uid: 11efd2d7-f3e2-410c-afcc-c330e0ee181c
+    resourceVersion: "10766084"
+    uid: 611d12b1-9533-41d7-8dbf-eee90d1b110e
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: payment-processor
+        pod-template-hash: 7c8c8db967
+    template:
+      metadata:
+        annotations:
+          sidecar.istio.io/inject: "true"
+        labels:
+          app: payment-processor
+          app.kubernetes.io/name: payment-processor
+          app.kubernetes.io/part-of: ecommerce-platform
+          pod-template-hash: 7c8c8db967
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - while true; do echo processing orders from bus; sleep 10; done
+          env:
+          - name: MESSAGE_BUS_HOST
+            valueFrom:
+              configMapKeyRef:
+                key: MESSAGE_BUS_HOST
+                name: ecommerce-config
+          - name: MESSAGE_BUS_PORT
+            valueFrom:
+              configMapKeyRef:
+                key: MESSAGE_BUS_PORT
+                name: ecommerce-config
+          - name: BUS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: BUS_PASSWORD
+                name: ecommerce-secrets
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          name: payment-processor
+          resources:
+            limits:
+              cpu: 200m
+              memory: 128Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-30T18:45:14Z"
+    generation: 2
+    labels:
+      app: storefront-ui
+      app.kubernetes.io/name: storefront-ui
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: 5cb69fdc8
+    name: storefront-ui-5cb69fdc8
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: storefront-ui
+      uid: 75588f26-4bcf-4fad-a789-e7f33986f107
+    resourceVersion: "10766898"
+    uid: 8d5948e5-3a20-4c2f-8a9b-db04fe6ab06a
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: storefront-ui
+        pod-template-hash: 5cb69fdc8
+    template:
+      metadata:
+        annotations:
+          sidecar.istio.io/inject: "true"
+          traffic.sidecar.istio.io/includeInboundPorts: "8080"
+        labels:
+          app: storefront-ui
+          app.kubernetes.io/name: storefront-ui
+          app.kubernetes.io/part-of: ecommerce-platform
+          pod-template-hash: 5cb69fdc8
+      spec:
+        containers:
+        - env:
+          - name: ORDER_SERVICE_URL
+            valueFrom:
+              configMapKeyRef:
+                key: ORDER_SERVICE_URL
+                name: ecommerce-config
+          - name: REDIS_HOST
+            valueFrom:
+              configMapKeyRef:
+                key: REDIS_HOST
+                name: ecommerce-config
+          - name: REDIS_PORT
+            valueFrom:
+              configMapKeyRef:
+                key: REDIS_PORT
+                name: ecommerce-config
+          - name: REDIS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: REDIS_PASSWORD
+                name: ecommerce-secrets
+          image: nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: storefront-ui
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 300m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/nginx/conf.d
+            name: nginx-config
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: storefront-nginx-config
+          name: nginx-config
+  status:
+    observedGeneration: 2
+    replicas: 0
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "2"
+    creationTimestamp: "2026-08-30T18:46:17Z"
+    generation: 1
+    labels:
+      app: storefront-ui
+      app.kubernetes.io/part-of: ecommerce-platform
+      pod-template-hash: 7bbb786968
+    name: storefront-ui-7bbb786968
+    namespace: ecommerce
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: storefront-ui
+      uid: 75588f26-4bcf-4fad-a789-e7f33986f107
+    resourceVersion: "10766876"
+    uid: af63159a-5233-45d3-b245-4938beeb31cb
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: storefront-ui
+        pod-template-hash: 7bbb786968
+    template:
+      metadata:
+        annotations:
+          sidecar.istio.io/inject: "true"
+        labels:
+          app: storefront-ui
+          app.kubernetes.io/part-of: ecommerce-platform
+          pod-template-hash: 7bbb786968
+      spec:
+        containers:
+        - image: nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: storefront-ui
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 100m
+              memory: 128Mi
+            requests:
+              cpu: 10m
+              memory: 32Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/nginx/conf.d
+            name: nginx-config
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: storefront-nginx-config
+          name: nginx-config
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-dns-egress","namespace":"ecommerce"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-08-30T18:45:15Z"
+    generation: 1
+    name: allow-dns-egress
+    namespace: ecommerce
+    resourceVersion: "10766076"
+    uid: 1f27d6c2-6151-42cd-b366-43b62f7e4424
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    podSelector: {}
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-internal-ecommerce-traffic","namespace":"ecommerce"},"spec":{"egress":[{"to":[{"podSelector":{"matchLabels":{"app.kubernetes.io/part-of":"ecommerce-platform"}}}]},{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app.kubernetes.io/part-of":"ecommerce-platform"}}}]}],"podSelector":{"matchLabels":{"app.kubernetes.io/part-of":"ecommerce-platform"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-30T18:45:16Z"
+    generation: 1
+    name: allow-internal-ecommerce-traffic
+    namespace: ecommerce
+    resourceVersion: "10766081"
+    uid: 2583d8c5-7cc1-4abd-81b4-e524792e6251
+  spec:
+    egress:
+    - to:
+      - podSelector:
+          matchLabels:
+            app.kubernetes.io/part-of: ecommerce-platform
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app.kubernetes.io/part-of: ecommerce-platform
+    podSelector:
+      matchLabels:
+        app.kubernetes.io/part-of: ecommerce-platform
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-egress","namespace":"ecommerce"},"spec":{"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-08-30T18:45:15Z"
+    generation: 1
+    name: default-deny-egress
+    namespace: ecommerce
+    resourceVersion: "10766071"
+    uid: 2f6fc927-9949-4725-acf5-201b21440c5a
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-ingress","namespace":"ecommerce"},"spec":{"podSelector":{},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-08-30T18:45:15Z"
+    generation: 1
+    name: default-deny-ingress
+    namespace: ecommerce
+    resourceVersion: "10766070"
+    uid: df37c4cd-35f7-4f96-a751-cde95ce68fee
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"Ingress","metadata":{"annotations":{"kubernetes.io/ingress.class":"nginx","nginx.ingress.kubernetes.io/ssl-redirect":"true"},"name":"storefront-ui","namespace":"ecommerce"},"spec":{"rules":[{"host":"storefront.local","http":{"paths":[{"backend":{"service":{"name":"storefront-ui","port":{"number":80}}},"path":"/","pathType":"Prefix"}]}}]}}
+      kubernetes.io/ingress.class: nginx
+      nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    creationTimestamp: "2026-08-30T18:45:14Z"
+    generation: 1
+    name: storefront-ui
+    namespace: ecommerce
+    resourceVersion: "10766680"
+    uid: 3451af36-3533-4dbf-af94-6fddb1ad2af0
+  spec:
+    rules:
+    - host: storefront.local
+      http:
+        paths:
+        - backend:
+            service:
+              name: storefront-ui
+              port:
+                number: 80
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  data:
+    ENABLE_MTLS: "true"
+    MESSAGE_BUS_HOST: order-bus.ecommerce.svc.cluster.local
+    MESSAGE_BUS_PORT: "5672"
+    ORDER_SERVICE_URL: http://order-api.ecommerce.svc.cluster.local:8080
+    REDIS_HOST: cart-store.ecommerce.svc.cluster.local
+    REDIS_PORT: "6379"
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"ENABLE_MTLS":"true","MESSAGE_BUS_HOST":"order-bus.ecommerce.svc.cluster.local","MESSAGE_BUS_PORT":"5672","ORDER_SERVICE_URL":"http://order-api.ecommerce.svc.cluster.local:8080","REDIS_HOST":"cart-store.ecommerce.svc.cluster.local","REDIS_PORT":"6379"},"kind":"ConfigMap","metadata":{"annotations":{},"labels":{"app.kubernetes.io/part-of":"ecommerce-platform"},"name":"ecommerce-config","namespace":"ecommerce"}}
+    creationTimestamp: "2026-08-30T18:45:14Z"
+    labels:
+      app.kubernetes.io/part-of: ecommerce-platform
+    name: ecommerce-config
+    namespace: ecommerce
+    resourceVersion: "10766661"
+    uid: c6a4155a-8dcc-48c3-a12b-140a34818f2f
+- apiVersion: v1
+  data:
+    ca.crt: |
+      -----BEGIN CERTIFICATE-----
+      MIIE6DCCAtCgAwIBAgIQUr9cGsN9jGsmPnvh5G0kgDANBgkqhkiG9w0BAQsFADAN
+      MQswCQYDVQQDEwJjYTAgFw0yNjA4MDIwNzM2MzlaGA8yMDU2MDgwMjA3NDYzOVow
+      DTELMAkGA1UEAxMCY2EwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCy
+      ByjtZx/GklJkZI/mI5U4ZG9GSlgRwMp/QnYQiMdYwCKfpyh37p1tYL42f7/5Fq+m
+      JlBQ6rHsvGzk/VjxtIYOxXN7m4lcOykZHHiRIPIlULj0mZXcUM7iEQlXKKdWIsXQ
+      2rqzqPtipFpkVSNkZLPK4Lbeit8kX93zhLWB/54CvHs/PAzHz2/rnW7pcg6GLqqA
+      5i3IOSE7Wr3V04eUHHfqIQO0To1skmPQ7spiA2GGseQZDwh/WFsr+6uIr2ZbIQST
+      q8jJm02vZNXX0+SkR57yLat9LuYU1ZFOdVik9tm6iFt3j3cS9+EQ5H9w2EyL+jv8
+      Bmm6MSx2ibXCpTCeM29req89EUTahw+UqOdTAZjM/jCdQY+6L/ubfipUusDgCAyR
+      0cxOgKh8ftQVKxylxVkaupSBoL4V3jeV/zMrs7vlQDirpyeRKp3KKdtEKzsSmLrM
+      fxrywSiI3t8hFKRluXf3LwHZ9wEKc75o3QpHVhMP2+UP4p2cI+0R3RVux9ChybgI
+      C9s5BwzwrUuC1q7InVTAUtGBtsGBp6wNSe0hq63wfPa9Y1yFUdnKVvqXZLNaV0O4
+      /MmPDonbiREn3a9F3m4TpTb2BpPZPTxE/mNDfY9kPJgPhcwz1SIy7vpeKBGHR9ff
+      GvgUxnA+IufyNRcfDhLYY0xjomkeTalMYMAsSWrE5wIDAQABo0IwQDAOBgNVHQ8B
+      Af8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUNC1RNTi4G9TtIjFI
+      uw+VB0p/kwswDQYJKoZIhvcNAQELBQADggIBAD0Te9bGfpTFZXwHPMvMNI7aSZEv
+      2rBZArfhmVJ7lSYgYHy4omBW96KMUtgbUPdqJuDE/3ToZXH24C2LX8FpD/9wNrFR
+      hqLyq3z+CvMnhyHxZewx/U/HXr24dDq+tHt53mXnKBjlj4mW1ofrKO4AGP5TFzaD
+      qAa7PrTNpcvQjYKbo8m3yz7TGetfGG2+J2hJ2KgRsksUDEPP9+oPJ1s0NRdIcIs/
+      Za6Z6LLYORpus7Zg7g63qLw4coGD6Jm2FQK2kVb14Y25bGChB9oZvegM4eFyVFVE
+      ozZt2/wOr2bn0p1b4lZLHpvkRmyKz1FesJKqTSVUIVDKDkMP3dt8CkJdDoJEm0uQ
+      sHSj7HCXjoZy0FKccSRBXLwBB8wwQ6AL0AjFMO8NoEorjTjoJVuMx2k/vLuztc6y
+      +q+pxvwAy49vLRvzHsAmN3ywdIJV6SD9EhtCa2G8Z6iubIAwxRxliSIYEl0jXG0D
+      6Weth795h6QaCaHASZRQJWn+W3RvMBdWwuSHq25yQMbMb3BK5M37Unv/JFs5ZQAF
+      0VLnISSVmCEBBO3Z3UljxHNdIp3g/nUhZXAJ62k4vhuHkWiMmsZyJbRyipFDY07P
+      ykWCNIo72w+IlvTUwKv2/fb7a56LTd6/q1hN0AyMUNyH1CN8CLolLrasoyCSrOmN
+      vqTgPqM5rZZ3F/H0
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: Contains a CA bundle that can be used to verify the
+        kube-apiserver when using internal endpoints such as the internal service
+        IP or kubernetes.default.svc. No other usage is guaranteed across distributions
+        of Kubernetes clusters.
+    creationTimestamp: "2026-08-30T18:45:14Z"
+    name: kube-root-ca.crt
+    namespace: ecommerce
+    resourceVersion: "10765975"
+    uid: b5fa2b43-ecc1-49e4-812b-4c532e943622
+- apiVersion: v1
+  data:
+    default.conf: |
+      server {
+        listen 8080;
+        location / {
+          return 200 'Storefront UI is running\n';
+          add_header Content-Type text/plain;
+        }
+        location /healthz {
+          return 200 'ok\n';
+          add_header Content-Type text/plain;
+        }
+      }
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"default.conf":"server {\n  listen 8080;\n  location / {\n    return 200 'Storefront UI is running\\n';\n    add_header Content-Type text/plain;\n  }\n  location /healthz {\n    return 200 'ok\\n';\n    add_header Content-Type text/plain;\n  }\n}\n"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"storefront-nginx-config","namespace":"ecommerce"}}
+    creationTimestamp: "2026-08-30T18:45:14Z"
+    name: storefront-nginx-config
+    namespace: ecommerce
+    resourceVersion: "10767550"
+    uid: 3664cc50-0633-4581-965d-b5e062995d6f
+- apiVersion: v1
+  data:
+    BUS_PASSWORD: Y2hhbmdlLW1lLWJ1cy1wYXNzd29yZA==
+    REDIS_PASSWORD: Y2hhbmdlLW1lLXJlZGlzLXBhc3N3b3Jk
+  kind: Secret
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Secret","metadata":{"annotations":{},"labels":{"app.kubernetes.io/part-of":"ecommerce-platform"},"name":"ecommerce-secrets","namespace":"ecommerce"},"stringData":{"BUS_PASSWORD":"change-me-bus-password","REDIS_PASSWORD":"change-me-redis-password"},"type":"Opaque"}
+    creationTimestamp: "2026-08-30T18:45:14Z"
+    labels:
+      app.kubernetes.io/part-of: ecommerce-platform
+    name: ecommerce-secrets
+    namespace: ecommerce
+    resourceVersion: "10765979"
+    uid: ddca5790-16b4-4824-894d-26242d8605cd
+  type: Opaque
+kind: List
+metadata:
+  resourceVersion: ""

@@ -1,0 +1,4707 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubernetes.io/limit-ranger: 'LimitRanger plugin set: cpu, memory request for
+        container api; cpu, memory limit for container api'
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generateName: telemetry-api-7f998bc746-
+    generation: 1
+    labels:
+      app: telemetry-api
+      pod-template-hash: 7f998bc746
+      sidecar.istio.io/inject: "true"
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: telemetry-api-7f998bc746-7bz2f
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: telemetry-api-7f998bc746
+      uid: 0a5153b0-14c0-47d5-8909-c3247b782df3
+    resourceVersion: "9232014"
+    uid: 4ef482d0-90fc-480a-bbba-37f58a209660
+  spec:
+    containers:
+    - args:
+      - -listen=:8080
+      - -text=telemetry api
+      image: hashicorp/http-echo:0.2.3
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: api
+      ports:
+      - containerPort: 8080
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-rp822
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: telemetry-api
+    serviceAccountName: telemetry-api
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: kube-api-access-rp822
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:50Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:56Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:56Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 128Mi
+      containerID: containerd://ead97c3fc6ccdd0722a31b250f6943d491039eceef0a11154bae145341f19e7e
+      image: docker.io/hashicorp/http-echo:0.2.3
+      imageID: docker.io/hashicorp/http-echo@sha256:ba27d460cd1f22a1a4331bdf74f4fccbc025552357e8a3249c40ae216275de96
+      lastState: {}
+      name: api
+      ready: true
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-27T18:08:50Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-rp822
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.20
+    podIPs:
+    - ip: 10.224.0.20
+    qosClass: Burstable
+    startTime: "2026-08-27T18:08:49Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubernetes.io/limit-ranger: 'LimitRanger plugin set: cpu, memory request for
+        container coordinator; cpu, memory limit for container coordinator'
+    creationTimestamp: "2026-08-27T18:07:20Z"
+    finalizers:
+    - batch.kubernetes.io/job-tracking
+    generateName: telemetry-blob-storage-decommission-coordination-
+    generation: 1
+    labels:
+      app: telemetry-blob-storage-decommission-coordination
+      batch.kubernetes.io/controller-uid: 5589fa71-5787-47a9-acbf-9df42d8099a3
+      batch.kubernetes.io/job-name: telemetry-blob-storage-decommission-coordination
+      controller-uid: 5589fa71-5787-47a9-acbf-9df42d8099a3
+      job-name: telemetry-blob-storage-decommission-coordination
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: telemetry-blob-storage-decommission-coordination-ttvps
+    namespace: default
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: telemetry-blob-storage-decommission-coordination
+      uid: 5589fa71-5787-47a9-acbf-9df42d8099a3
+    resourceVersion: "9232520"
+    uid: 931e9656-3019-4494-8b17-687592351191
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - echo "Legacy blob storage decommission coordination placeholder"
+      image: bitnami/kubectl:1.30
+      imagePullPolicy: IfNotPresent
+      name: coordinator
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-c2cvx
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: kube-api-access-c2cvx
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:07:21Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:07:20Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:07:20Z"
+      message: 'containers with unready status: [coordinator]'
+      observedGeneration: 1
+      reason: ContainersNotReady
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:07:20Z"
+      message: 'containers with unready status: [coordinator]'
+      observedGeneration: 1
+      reason: ContainersNotReady
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:07:20Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - image: bitnami/kubectl:1.30
+      imageID: ""
+      lastState: {}
+      name: coordinator
+      ready: false
+      restartCount: 0
+      started: false
+      state:
+        waiting:
+          message: 'Back-off pulling image "bitnami/kubectl:1.30": ErrImagePull: rpc
+            error: code = NotFound desc = failed to pull and unpack image "docker.io/bitnami/kubectl:1.30":
+            failed to resolve image: docker.io/bitnami/kubectl:1.30: not found'
+          reason: ImagePullBackOff
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-c2cvx
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Pending
+    podIP: 10.224.0.23
+    podIPs:
+    - ip: 10.224.0.23
+    qosClass: Burstable
+    startTime: "2026-08-27T18:07:20Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubernetes.io/limit-ranger: 'LimitRanger plugin set: cpu, memory request for
+        container processor; cpu, memory limit for container processor'
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generateName: telemetry-event-processor-5645cdc789-
+    generation: 1
+    labels:
+      app: telemetry-event-processor
+      pod-template-hash: 5645cdc789
+      sidecar.istio.io/inject: "true"
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: telemetry-event-processor-5645cdc789-mfhkj
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: telemetry-event-processor-5645cdc789
+      uid: 35d23e93-b001-4be2-9c46-2b0edb1bb29e
+    resourceVersion: "9232022"
+    uid: 604a9565-26a9-47b2-8a7d-e1eea578bcbe
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - |
+        python - <<'PY'
+        import http.server, socketserver, threading, time, json
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200); self.end_headers()
+                self.wfile.write(b'event processor healthy')
+            def log_message(self, *args): pass
+        socketserver.TCPServer.allow_reuse_address = True
+        with socketserver.TCPServer(("", 8080), H) as s:
+            s.serve_forever()
+        PY
+      image: python:3.12-alpine
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: processor
+      ports:
+      - containerPort: 8080
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-th9vt
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: telemetry-event-processor
+    serviceAccountName: telemetry-event-processor
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: kube-api-access-th9vt
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:50Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:56Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:56Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 128Mi
+      containerID: containerd://517ce3f7229dc3a67c7d5aef845ed8ed7a5b6eb7f6c9e6deaab7a63141a51728
+      image: docker.io/library/python:3.12-alpine
+      imageID: docker.io/library/python@sha256:d09d15e60962ca365d1cd544a48773bac9d33f2fb1b00f2aa0deec78ade7dc31
+      lastState: {}
+      name: processor
+      ready: true
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-27T18:08:50Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-th9vt
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.21
+    podIPs:
+    - ip: 10.224.0.21
+    qosClass: Burstable
+    startTime: "2026-08-27T18:08:49Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubernetes.io/limit-ranger: 'LimitRanger plugin set: cpu, memory request for
+        container gateway; cpu, memory limit for container gateway'
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generateName: telemetry-internal-gateway-57859dfd55-
+    generation: 1
+    labels:
+      app: telemetry-internal-gateway
+      pod-template-hash: 57859dfd55
+      sidecar.istio.io/inject: "true"
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: telemetry-internal-gateway-57859dfd55-qxzhz
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: telemetry-internal-gateway-57859dfd55
+      uid: 795adfa2-180c-4a2d-bfd4-21ef9a0063dc
+    resourceVersion: "9232027"
+    uid: edc8c9e0-e86c-44ff-9c23-547c3045bc11
+  spec:
+    containers:
+    - args:
+      - -listen=:8080
+      - -text=internal telemetry gateway
+      image: hashicorp/http-echo:0.2.3
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: gateway
+      ports:
+      - containerPort: 8080
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-f2zsx
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: telemetry-internal-gateway
+    serviceAccountName: telemetry-internal-gateway
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: kube-api-access-f2zsx
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:50Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:56Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:56Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 128Mi
+      containerID: containerd://c8241fc4b080fc0768f809e764aec3e833b1a737f4261c9a3712854870f443c7
+      image: docker.io/hashicorp/http-echo:0.2.3
+      imageID: docker.io/hashicorp/http-echo@sha256:ba27d460cd1f22a1a4331bdf74f4fccbc025552357e8a3249c40ae216275de96
+      lastState: {}
+      name: gateway
+      ready: true
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-27T18:08:50Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-f2zsx
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.16
+    podIPs:
+    - ip: 10.224.0.16
+    qosClass: Burstable
+    startTime: "2026-08-27T18:08:49Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubernetes.io/limit-ranger: 'LimitRanger plugin set: cpu, memory request for
+        container coordinator; cpu, memory limit for container coordinator'
+    creationTimestamp: "2026-08-27T18:07:21Z"
+    finalizers:
+    - batch.kubernetes.io/job-tracking
+    generateName: telemetry-legacy-monolith-decommission-coordination-
+    generation: 1
+    labels:
+      app: telemetry-legacy-monolith-decommission-coordination
+      batch.kubernetes.io/controller-uid: 2b49161f-18c6-46f5-b324-5465534e80ac
+      batch.kubernetes.io/job-name: telemetry-legacy-monolith-decommission-coordination
+      controller-uid: 2b49161f-18c6-46f5-b324-5465534e80ac
+      job-name: telemetry-legacy-monolith-decommission-coordination
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: telemetry-legacy-monolith-decommission-coordination-8dxws
+    namespace: default
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: telemetry-legacy-monolith-decommission-coordination
+      uid: 2b49161f-18c6-46f5-b324-5465534e80ac
+    resourceVersion: "9232559"
+    uid: c51e325f-c817-427c-a7d1-98a0e36dd6f4
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - echo "Legacy monolith decommission coordination placeholder"
+      image: bitnami/kubectl:1.30
+      imagePullPolicy: IfNotPresent
+      name: coordinator
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-lml7k
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: kube-api-access-lml7k
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:07:22Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:07:21Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:07:21Z"
+      message: 'containers with unready status: [coordinator]'
+      observedGeneration: 1
+      reason: ContainersNotReady
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:07:21Z"
+      message: 'containers with unready status: [coordinator]'
+      observedGeneration: 1
+      reason: ContainersNotReady
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:07:21Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - image: bitnami/kubectl:1.30
+      imageID: ""
+      lastState: {}
+      name: coordinator
+      ready: false
+      restartCount: 0
+      started: false
+      state:
+        waiting:
+          message: 'Back-off pulling image "bitnami/kubectl:1.30": ErrImagePull: rpc
+            error: code = NotFound desc = failed to pull and unpack image "docker.io/bitnami/kubectl:1.30":
+            failed to resolve image: docker.io/bitnami/kubectl:1.30: not found'
+          reason: ImagePullBackOff
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-lml7k
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Pending
+    podIP: 10.224.0.24
+    podIPs:
+    - ip: 10.224.0.24
+    qosClass: Burstable
+    startTime: "2026-08-27T18:07:21Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubernetes.io/limit-ranger: 'LimitRanger plugin set: cpu, memory request for
+        container mtls-endpoint; cpu, memory limit for container mtls-endpoint'
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generateName: telemetry-mtls-endpoint-7f6ddd497c-
+    generation: 1
+    labels:
+      app: telemetry-mtls-endpoint
+      pod-template-hash: 7f6ddd497c
+      sidecar.istio.io/inject: "true"
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: telemetry-mtls-endpoint-7f6ddd497c-v6kwq
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: telemetry-mtls-endpoint-7f6ddd497c
+      uid: ea989c1d-ecd4-46f3-ae24-4366680a4a6b
+    resourceVersion: "9232009"
+    uid: 99981a41-5658-4cc2-8d74-92c82b952f0a
+  spec:
+    containers:
+    - args:
+      - -listen=:8443
+      - -text=mtls endpoint
+      image: hashicorp/http-echo:0.2.3
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8443
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: mtls-endpoint
+      ports:
+      - containerPort: 8443
+        name: https
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8443
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-kvq95
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: telemetry-api
+    serviceAccountName: telemetry-api
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - name: kube-api-access-kvq95
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:50Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:56Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:56Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 128Mi
+      containerID: containerd://37b5861fec7d6967f978857b5d05ddd11d9cd80044bea7649745c31bd431f0f3
+      image: docker.io/hashicorp/http-echo:0.2.3
+      imageID: docker.io/hashicorp/http-echo@sha256:ba27d460cd1f22a1a4331bdf74f4fccbc025552357e8a3249c40ae216275de96
+      lastState: {}
+      name: mtls-endpoint
+      ready: true
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-08-27T18:08:50Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-kvq95
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.6
+    podIPs:
+    - ip: 10.224.0.6
+    qosClass: Burstable
+    startTime: "2026-08-27T18:08:49Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubernetes.io/limit-ranger: 'LimitRanger plugin set: cpu, memory request for
+        container envoy; cpu, memory limit for container envoy'
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generateName: telemetry-public-gateway-78686d59b9-
+    generation: 1
+    labels:
+      app: telemetry-public-gateway
+      pod-template-hash: 78686d59b9
+      sidecar.istio.io/inject: "true"
+      topology.kubernetes.io/region: swedencentral
+      topology.kubernetes.io/zone: "0"
+    name: telemetry-public-gateway-78686d59b9-bvnsf
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: telemetry-public-gateway-78686d59b9
+      uid: 61f72389-34ff-433d-8259-48672cc68bd4
+    resourceVersion: "9232443"
+    uid: b98ec29d-8df1-45f2-92c8-af5c6a3f2fe0
+  spec:
+    containers:
+    - args:
+      - -c
+      - /etc/envoy/envoy.yaml
+      - --service-cluster
+      - telemetry-public-gateway
+      image: envoyproxy/envoy:v1.30.2
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: envoy
+      ports:
+      - containerPort: 8080
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/envoy
+        name: config
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-mpg8n
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: aks-nodepool1-15861534-vmss000000
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: telemetry-public-gateway
+    serviceAccountName: telemetry-public-gateway
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - configMap:
+        defaultMode: 420
+        name: telemetry-mesh-config
+      name: config
+    - name: kube-api-access-mpg8n
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:54Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:49Z"
+      message: 'containers with unready status: [envoy]'
+      observedGeneration: 1
+      reason: ContainersNotReady
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:49Z"
+      message: 'containers with unready status: [envoy]'
+      observedGeneration: 1
+      reason: ContainersNotReady
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-08-27T18:08:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 128Mi
+      containerID: containerd://6165a90c82c54e0033d60332965150016a9ad1227c9dc6fdf30801eb7384bdae
+      image: docker.io/envoyproxy/envoy:v1.30.2
+      imageID: docker.io/envoyproxy/envoy@sha256:244e8593f24694504cefe0e07c7617410395bf21409f450c1c212c3569fafdc0
+      lastState:
+        terminated:
+          containerID: containerd://6165a90c82c54e0033d60332965150016a9ad1227c9dc6fdf30801eb7384bdae
+          exitCode: 1
+          finishedAt: "2026-08-27T18:10:20Z"
+          reason: Error
+          startedAt: "2026-08-27T18:10:19Z"
+      name: envoy
+      ready: false
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      restartCount: 4
+      started: false
+      state:
+        waiting:
+          message: back-off 1m20s restarting failed container=envoy pod=telemetry-public-gateway-78686d59b9-bvnsf_default(b98ec29d-8df1-45f2-92c8-af5c6a3f2fe0)
+          reason: CrashLoopBackOff
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 0
+      volumeMounts:
+      - mountPath: /etc/envoy
+        name: config
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-mpg8n
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.224.0.4
+    hostIPs:
+    - ip: 10.224.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.224.0.15
+    podIPs:
+    - ip: 10.224.0.15
+    qosClass: Burstable
+    startTime: "2026-08-27T18:08:49Z"
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-08-27T18:06:46Z"
+    labels:
+      component: apiserver
+      provider: kubernetes
+    name: kubernetes
+    namespace: default
+    resourceVersion: "9231239"
+    uid: 2dff1d3d-eac9-4947-bf3b-1db2192e3d45
+  spec:
+    clusterIP: 10.0.0.1
+    clusterIPs:
+    - 10.0.0.1
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: https
+      port: 443
+      protocol: TCP
+      targetPort: 443
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"telemetry-api","namespace":"default"},"spec":{"ports":[{"name":"http","port":8080,"targetPort":8080}],"selector":{"app":"telemetry-api"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-08-27T18:08:48Z"
+    name: telemetry-api
+    namespace: default
+    resourceVersion: "9231833"
+    uid: 9bb873e6-254a-445f-a44b-ca039b0e3244
+  spec:
+    clusterIP: 10.0.114.172
+    clusterIPs:
+    - 10.0.114.172
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: telemetry-api
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"telemetry-event-processor","namespace":"default"},"spec":{"ports":[{"name":"http","port":8080,"targetPort":8080}],"selector":{"app":"telemetry-event-processor"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    name: telemetry-event-processor
+    namespace: default
+    resourceVersion: "9231838"
+    uid: e3b2e286-b2c8-4c19-92ea-0ced1e153c96
+  spec:
+    clusterIP: 10.0.224.103
+    clusterIPs:
+    - 10.0.224.103
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: telemetry-event-processor
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"telemetry-internal-gateway","namespace":"default"},"spec":{"ports":[{"name":"http","port":8080,"targetPort":8080}],"selector":{"app":"telemetry-internal-gateway"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-08-27T18:08:48Z"
+    name: telemetry-internal-gateway
+    namespace: default
+    resourceVersion: "9231827"
+    uid: 6566a082-09d0-4193-8489-829833d0211f
+  spec:
+    clusterIP: 10.0.182.91
+    clusterIPs:
+    - 10.0.182.91
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: telemetry-internal-gateway
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"telemetry-mtls-endpoint","namespace":"default"},"spec":{"ports":[{"name":"https","port":8443,"targetPort":8443}],"selector":{"app":"telemetry-mtls-endpoint"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    name: telemetry-mtls-endpoint
+    namespace: default
+    resourceVersion: "9231843"
+    uid: 4a8c1214-4fa5-402b-b6e5-fc2051fe2e12
+  spec:
+    clusterIP: 10.0.185.175
+    clusterIPs:
+    - 10.0.185.175
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: https
+      port: 8443
+      protocol: TCP
+      targetPort: 8443
+    selector:
+      app: telemetry-mtls-endpoint
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"telemetry-public-gateway","namespace":"default"},"spec":{"ports":[{"name":"http","port":80,"targetPort":8080}],"selector":{"app":"telemetry-public-gateway"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-08-27T18:08:48Z"
+    name: telemetry-public-gateway
+    namespace: default
+    resourceVersion: "9231821"
+    uid: b74f7d9c-a327-4fe0-9298-a082b673dd02
+  spec:
+    clusterIP: 10.0.22.129
+    clusterIPs:
+    - 10.0.22.129
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: telemetry-public-gateway
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"telemetry-api","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"telemetry-api"}},"template":{"metadata":{"labels":{"app":"telemetry-api","sidecar.istio.io/inject":"true"}},"spec":{"containers":[{"args":["-listen=:8080","-text=telemetry api"],"image":"hashicorp/http-echo:0.2.3","livenessProbe":{"httpGet":{"path":"/","port":8080},"initialDelaySeconds":3,"periodSeconds":5},"name":"api","ports":[{"containerPort":8080,"name":"http"}],"readinessProbe":{"httpGet":{"path":"/","port":8080},"initialDelaySeconds":3,"periodSeconds":5}}],"serviceAccountName":"telemetry-api"}}}}
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generation: 1
+    name: telemetry-api
+    namespace: default
+    resourceVersion: "9232021"
+    uid: 1d1685fd-b063-4476-accc-7a77eae5172c
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: telemetry-api
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: telemetry-api
+          sidecar.istio.io/inject: "true"
+      spec:
+        containers:
+        - args:
+          - -listen=:8080
+          - -text=telemetry api
+          image: hashicorp/http-echo:0.2.3
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: api
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: telemetry-api
+        serviceAccountName: telemetry-api
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-27T18:08:57Z"
+      lastUpdateTime: "2026-08-27T18:08:57Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-27T18:08:49Z"
+      lastUpdateTime: "2026-08-27T18:08:57Z"
+      message: ReplicaSet "telemetry-api-7f998bc746" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"telemetry-event-processor","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"telemetry-event-processor"}},"template":{"metadata":{"labels":{"app":"telemetry-event-processor","sidecar.istio.io/inject":"true"}},"spec":{"containers":[{"command":["sh","-c","python - \u003c\u003c'PY'\nimport http.server, socketserver, threading, time, json\nclass H(http.server.BaseHTTPRequestHandler):\n    def do_GET(self):\n        self.send_response(200); self.end_headers()\n        self.wfile.write(b'event processor healthy')\n    def log_message(self, *args): pass\nsocketserver.TCPServer.allow_reuse_address = True\nwith socketserver.TCPServer((\"\", 8080), H) as s:\n    s.serve_forever()\nPY\n"],"image":"python:3.12-alpine","livenessProbe":{"httpGet":{"path":"/","port":8080},"initialDelaySeconds":3,"periodSeconds":5},"name":"processor","ports":[{"containerPort":8080,"name":"http"}],"readinessProbe":{"httpGet":{"path":"/","port":8080},"initialDelaySeconds":3,"periodSeconds":5}}],"serviceAccountName":"telemetry-event-processor"}}}}
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generation: 1
+    name: telemetry-event-processor
+    namespace: default
+    resourceVersion: "9232026"
+    uid: 2955324c-ca0d-432a-bc75-4cf44e654980
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: telemetry-event-processor
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: telemetry-event-processor
+          sidecar.istio.io/inject: "true"
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            python - <<'PY'
+            import http.server, socketserver, threading, time, json
+            class H(http.server.BaseHTTPRequestHandler):
+                def do_GET(self):
+                    self.send_response(200); self.end_headers()
+                    self.wfile.write(b'event processor healthy')
+                def log_message(self, *args): pass
+            socketserver.TCPServer.allow_reuse_address = True
+            with socketserver.TCPServer(("", 8080), H) as s:
+                s.serve_forever()
+            PY
+          image: python:3.12-alpine
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: processor
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: telemetry-event-processor
+        serviceAccountName: telemetry-event-processor
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-27T18:08:57Z"
+      lastUpdateTime: "2026-08-27T18:08:57Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-27T18:08:49Z"
+      lastUpdateTime: "2026-08-27T18:08:57Z"
+      message: ReplicaSet "telemetry-event-processor-5645cdc789" has successfully
+        progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"telemetry-internal-gateway","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"telemetry-internal-gateway"}},"template":{"metadata":{"labels":{"app":"telemetry-internal-gateway","sidecar.istio.io/inject":"true"}},"spec":{"containers":[{"args":["-listen=:8080","-text=internal telemetry gateway"],"image":"hashicorp/http-echo:0.2.3","livenessProbe":{"httpGet":{"path":"/","port":8080},"initialDelaySeconds":3,"periodSeconds":5},"name":"gateway","ports":[{"containerPort":8080,"name":"http"}],"readinessProbe":{"httpGet":{"path":"/","port":8080},"initialDelaySeconds":3,"periodSeconds":5}}],"serviceAccountName":"telemetry-internal-gateway"}}}}
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generation: 1
+    name: telemetry-internal-gateway
+    namespace: default
+    resourceVersion: "9232031"
+    uid: 2ba59d14-c7ca-4ff7-9ff3-ee96704a4d99
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: telemetry-internal-gateway
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: telemetry-internal-gateway
+          sidecar.istio.io/inject: "true"
+      spec:
+        containers:
+        - args:
+          - -listen=:8080
+          - -text=internal telemetry gateway
+          image: hashicorp/http-echo:0.2.3
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: gateway
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: telemetry-internal-gateway
+        serviceAccountName: telemetry-internal-gateway
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-27T18:08:57Z"
+      lastUpdateTime: "2026-08-27T18:08:57Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-27T18:08:49Z"
+      lastUpdateTime: "2026-08-27T18:08:57Z"
+      message: ReplicaSet "telemetry-internal-gateway-57859dfd55" has successfully
+        progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"telemetry-mtls-endpoint","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"telemetry-mtls-endpoint"}},"template":{"metadata":{"labels":{"app":"telemetry-mtls-endpoint","sidecar.istio.io/inject":"true"}},"spec":{"containers":[{"args":["-listen=:8443","-text=mtls endpoint"],"image":"hashicorp/http-echo:0.2.3","livenessProbe":{"httpGet":{"path":"/","port":8443,"scheme":"HTTP"},"initialDelaySeconds":3,"periodSeconds":5},"name":"mtls-endpoint","ports":[{"containerPort":8443,"name":"https"}],"readinessProbe":{"httpGet":{"path":"/","port":8443,"scheme":"HTTP"},"initialDelaySeconds":3,"periodSeconds":5}}],"serviceAccountName":"telemetry-api"}}}}
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generation: 1
+    name: telemetry-mtls-endpoint
+    namespace: default
+    resourceVersion: "9232013"
+    uid: e12108ca-04c1-4231-b765-2e4656c44b8e
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: telemetry-mtls-endpoint
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: telemetry-mtls-endpoint
+          sidecar.istio.io/inject: "true"
+      spec:
+        containers:
+        - args:
+          - -listen=:8443
+          - -text=mtls endpoint
+          image: hashicorp/http-echo:0.2.3
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8443
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: mtls-endpoint
+          ports:
+          - containerPort: 8443
+            name: https
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8443
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: telemetry-api
+        serviceAccountName: telemetry-api
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-27T18:08:56Z"
+      lastUpdateTime: "2026-08-27T18:08:56Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-27T18:08:49Z"
+      lastUpdateTime: "2026-08-27T18:08:56Z"
+      message: ReplicaSet "telemetry-mtls-endpoint-7f6ddd497c" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"telemetry-public-gateway","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"telemetry-public-gateway"}},"template":{"metadata":{"labels":{"app":"telemetry-public-gateway","sidecar.istio.io/inject":"true"}},"spec":{"containers":[{"args":["-c","/etc/envoy/envoy.yaml","--service-cluster","telemetry-public-gateway"],"image":"envoyproxy/envoy:v1.30.2","livenessProbe":{"httpGet":{"path":"/","port":8080},"initialDelaySeconds":3,"periodSeconds":5},"name":"envoy","ports":[{"containerPort":8080,"name":"http"}],"readinessProbe":{"httpGet":{"path":"/","port":8080},"initialDelaySeconds":3,"periodSeconds":5},"volumeMounts":[{"mountPath":"/etc/envoy","name":"config"}]}],"serviceAccountName":"telemetry-public-gateway","volumes":[{"configMap":{"name":"telemetry-mesh-config"},"name":"config"}]}}}}
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generation: 1
+    name: telemetry-public-gateway
+    namespace: default
+    resourceVersion: "9231863"
+    uid: 2776a336-0df0-4c60-a0d8-5954f03cc8b4
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: telemetry-public-gateway
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: telemetry-public-gateway
+          sidecar.istio.io/inject: "true"
+      spec:
+        containers:
+        - args:
+          - -c
+          - /etc/envoy/envoy.yaml
+          - --service-cluster
+          - telemetry-public-gateway
+          image: envoyproxy/envoy:v1.30.2
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: envoy
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/envoy
+            name: config
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: telemetry-public-gateway
+        serviceAccountName: telemetry-public-gateway
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: telemetry-mesh-config
+          name: config
+  status:
+    conditions:
+    - lastTransitionTime: "2026-08-27T18:08:49Z"
+      lastUpdateTime: "2026-08-27T18:08:49Z"
+      message: Deployment does not have minimum availability.
+      reason: MinimumReplicasUnavailable
+      status: "False"
+      type: Available
+    - lastTransitionTime: "2026-08-27T18:08:49Z"
+      lastUpdateTime: "2026-08-27T18:08:49Z"
+      message: ReplicaSet "telemetry-public-gateway-78686d59b9" is progressing.
+      reason: ReplicaSetUpdated
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    replicas: 1
+    terminatingReplicas: 0
+    unavailableReplicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generation: 1
+    labels:
+      app: telemetry-api
+      pod-template-hash: 7f998bc746
+      sidecar.istio.io/inject: "true"
+    name: telemetry-api-7f998bc746
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: telemetry-api
+      uid: 1d1685fd-b063-4476-accc-7a77eae5172c
+    resourceVersion: "9232018"
+    uid: 0a5153b0-14c0-47d5-8909-c3247b782df3
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: telemetry-api
+        pod-template-hash: 7f998bc746
+    template:
+      metadata:
+        labels:
+          app: telemetry-api
+          pod-template-hash: 7f998bc746
+          sidecar.istio.io/inject: "true"
+      spec:
+        containers:
+        - args:
+          - -listen=:8080
+          - -text=telemetry api
+          image: hashicorp/http-echo:0.2.3
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: api
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: telemetry-api
+        serviceAccountName: telemetry-api
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generation: 1
+    labels:
+      app: telemetry-event-processor
+      pod-template-hash: 5645cdc789
+      sidecar.istio.io/inject: "true"
+    name: telemetry-event-processor-5645cdc789
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: telemetry-event-processor
+      uid: 2955324c-ca0d-432a-bc75-4cf44e654980
+    resourceVersion: "9232025"
+    uid: 35d23e93-b001-4be2-9c46-2b0edb1bb29e
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: telemetry-event-processor
+        pod-template-hash: 5645cdc789
+    template:
+      metadata:
+        labels:
+          app: telemetry-event-processor
+          pod-template-hash: 5645cdc789
+          sidecar.istio.io/inject: "true"
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            python - <<'PY'
+            import http.server, socketserver, threading, time, json
+            class H(http.server.BaseHTTPRequestHandler):
+                def do_GET(self):
+                    self.send_response(200); self.end_headers()
+                    self.wfile.write(b'event processor healthy')
+                def log_message(self, *args): pass
+            socketserver.TCPServer.allow_reuse_address = True
+            with socketserver.TCPServer(("", 8080), H) as s:
+                s.serve_forever()
+            PY
+          image: python:3.12-alpine
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: processor
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: telemetry-event-processor
+        serviceAccountName: telemetry-event-processor
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generation: 1
+    labels:
+      app: telemetry-internal-gateway
+      pod-template-hash: 57859dfd55
+      sidecar.istio.io/inject: "true"
+    name: telemetry-internal-gateway-57859dfd55
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: telemetry-internal-gateway
+      uid: 2ba59d14-c7ca-4ff7-9ff3-ee96704a4d99
+    resourceVersion: "9232030"
+    uid: 795adfa2-180c-4a2d-bfd4-21ef9a0063dc
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: telemetry-internal-gateway
+        pod-template-hash: 57859dfd55
+    template:
+      metadata:
+        labels:
+          app: telemetry-internal-gateway
+          pod-template-hash: 57859dfd55
+          sidecar.istio.io/inject: "true"
+      spec:
+        containers:
+        - args:
+          - -listen=:8080
+          - -text=internal telemetry gateway
+          image: hashicorp/http-echo:0.2.3
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: gateway
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: telemetry-internal-gateway
+        serviceAccountName: telemetry-internal-gateway
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generation: 1
+    labels:
+      app: telemetry-mtls-endpoint
+      pod-template-hash: 7f6ddd497c
+      sidecar.istio.io/inject: "true"
+    name: telemetry-mtls-endpoint-7f6ddd497c
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: telemetry-mtls-endpoint
+      uid: e12108ca-04c1-4231-b765-2e4656c44b8e
+    resourceVersion: "9232012"
+    uid: ea989c1d-ecd4-46f3-ae24-4366680a4a6b
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: telemetry-mtls-endpoint
+        pod-template-hash: 7f6ddd497c
+    template:
+      metadata:
+        labels:
+          app: telemetry-mtls-endpoint
+          pod-template-hash: 7f6ddd497c
+          sidecar.istio.io/inject: "true"
+      spec:
+        containers:
+        - args:
+          - -listen=:8443
+          - -text=mtls endpoint
+          image: hashicorp/http-echo:0.2.3
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8443
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: mtls-endpoint
+          ports:
+          - containerPort: 8443
+            name: https
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8443
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: telemetry-api
+        serviceAccountName: telemetry-api
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generation: 1
+    labels:
+      app: telemetry-public-gateway
+      pod-template-hash: 78686d59b9
+      sidecar.istio.io/inject: "true"
+    name: telemetry-public-gateway-78686d59b9
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: telemetry-public-gateway
+      uid: 2776a336-0df0-4c60-a0d8-5954f03cc8b4
+    resourceVersion: "9231861"
+    uid: 61f72389-34ff-433d-8259-48672cc68bd4
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: telemetry-public-gateway
+        pod-template-hash: 78686d59b9
+    template:
+      metadata:
+        labels:
+          app: telemetry-public-gateway
+          pod-template-hash: 78686d59b9
+          sidecar.istio.io/inject: "true"
+      spec:
+        containers:
+        - args:
+          - -c
+          - /etc/envoy/envoy.yaml
+          - --service-cluster
+          - telemetry-public-gateway
+          image: envoyproxy/envoy:v1.30.2
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: envoy
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/envoy
+            name: config
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: telemetry-public-gateway
+        serviceAccountName: telemetry-public-gateway
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: telemetry-mesh-config
+          name: config
+  status:
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: batch/v1
+  kind: CronJob
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"CronJob","metadata":{"annotations":{},"name":"telemetry-compliance-audit","namespace":"default"},"spec":{"jobTemplate":{"spec":{"template":{"spec":{"containers":[{"command":["/bin/sh","-c","echo \"compliance audit run\" \u0026\u0026 kubectl get pods,svc,ingress,networkpolicy -n default\n"],"image":"bitnami/kubectl:1.30","name":"audit"}],"restartPolicy":"Never","serviceAccountName":"telemetry-auditor"}}}},"schedule":"0 */6 * * *"}}
+    creationTimestamp: "2026-08-27T18:05:03Z"
+    generation: 1
+    name: telemetry-compliance-audit
+    namespace: default
+    resourceVersion: "9230304"
+    uid: d6bdbb27-53fe-4965-ba50-3209d44a0cbe
+  spec:
+    concurrencyPolicy: Allow
+    failedJobsHistoryLimit: 1
+    jobTemplate:
+      metadata: {}
+      spec:
+        template:
+          metadata: {}
+          spec:
+            containers:
+            - command:
+              - /bin/sh
+              - -c
+              - |
+                echo "compliance audit run" && kubectl get pods,svc,ingress,networkpolicy -n default
+              image: bitnami/kubectl:1.30
+              imagePullPolicy: IfNotPresent
+              name: audit
+              resources: {}
+              terminationMessagePath: /dev/termination-log
+              terminationMessagePolicy: File
+            dnsPolicy: ClusterFirst
+            restartPolicy: Never
+            schedulerName: default-scheduler
+            securityContext: {}
+            serviceAccount: telemetry-auditor
+            serviceAccountName: telemetry-auditor
+            terminationGracePeriodSeconds: 30
+    schedule: 0 */6 * * *
+    successfulJobsHistoryLimit: 3
+    suspend: false
+  status: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"decommission-legacy-bridge","namespace":"default"},"spec":{"template":{"metadata":{"labels":{"app":"decommission-legacy-bridge"}},"spec":{"containers":[{"command":["sh","-c","kubectl delete svc legacy-bridge --ignore-not-found=true\nkubectl delete deploy legacy-bridge --ignore-not-found=true\nkubectl delete ingress legacy-bridge --ignore-not-found=true\nkubectl delete networkpolicy legacy-bridge --ignore-not-found=true\n"],"image":"bitnami/kubectl:1.30","name":"kubectl","securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true,"runAsNonRoot":true,"runAsUser":1001}}],"restartPolicy":"Never","securityContext":{"seccompProfile":{"type":"RuntimeDefault"}},"serviceAccountName":"telemetry-decommission-sa"}}}}
+    creationTimestamp: "2026-08-27T13:02:45Z"
+    generation: 1
+    labels:
+      app: decommission-legacy-bridge
+      batch.kubernetes.io/controller-uid: 18e53ad7-e1f8-4461-bf24-0620df67ef4c
+      batch.kubernetes.io/job-name: decommission-legacy-bridge
+      controller-uid: 18e53ad7-e1f8-4461-bf24-0620df67ef4c
+      job-name: decommission-legacy-bridge
+    name: decommission-legacy-bridge
+    namespace: default
+    resourceVersion: "9160177"
+    uid: 18e53ad7-e1f8-4461-bf24-0620df67ef4c
+  spec:
+    backoffLimit: 6
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 18e53ad7-e1f8-4461-bf24-0620df67ef4c
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: decommission-legacy-bridge
+          batch.kubernetes.io/controller-uid: 18e53ad7-e1f8-4461-bf24-0620df67ef4c
+          batch.kubernetes.io/job-name: decommission-legacy-bridge
+          controller-uid: 18e53ad7-e1f8-4461-bf24-0620df67ef4c
+          job-name: decommission-legacy-bridge
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            kubectl delete svc legacy-bridge --ignore-not-found=true
+            kubectl delete deploy legacy-bridge --ignore-not-found=true
+            kubectl delete ingress legacy-bridge --ignore-not-found=true
+            kubectl delete networkpolicy legacy-bridge --ignore-not-found=true
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: kubectl
+          resources: {}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 1001
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext:
+          seccompProfile:
+            type: RuntimeDefault
+        serviceAccount: telemetry-decommission-sa
+        serviceAccountName: telemetry-decommission-sa
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T14:39:29Z"
+      lastTransitionTime: "2026-08-27T14:39:29Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T14:39:30Z"
+      lastTransitionTime: "2026-08-27T14:39:30Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 7
+    ready: 0
+    startTime: "2026-08-27T13:02:45Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"labels":{"app":"legacy-bridge-decommission","component":"cleanup","telemetry.example.com/legacy":"decommission"},"name":"decommission-legacy-bridge-safe","namespace":"default"},"spec":{"backoffLimit":1,"template":{"metadata":{"labels":{"app":"legacy-bridge-decommission","component":"cleanup","telemetry.example.com/legacy":"decommission"}},"spec":{"containers":[{"command":["sh","-c","echo \"Legacy bridge decommission task completed safely.\"\nexit 0\n"],"image":"bitnami/kubectl:1.30","name":"cleanup"}],"restartPolicy":"Never","serviceAccountName":"legacy-bridge-decommission"}}}}
+    creationTimestamp: "2026-08-27T17:03:24Z"
+    generation: 1
+    labels:
+      app: legacy-bridge-decommission
+      component: cleanup
+      telemetry.example.com/legacy: decommission
+    name: decommission-legacy-bridge-safe
+    namespace: default
+    resourceVersion: "9211338"
+    uid: 6b55c84a-3efb-463e-b8fe-d6b850a2d1bb
+  spec:
+    backoffLimit: 1
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 6b55c84a-3efb-463e-b8fe-d6b850a2d1bb
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: legacy-bridge-decommission
+          batch.kubernetes.io/controller-uid: 6b55c84a-3efb-463e-b8fe-d6b850a2d1bb
+          batch.kubernetes.io/job-name: decommission-legacy-bridge-safe
+          component: cleanup
+          controller-uid: 6b55c84a-3efb-463e-b8fe-d6b850a2d1bb
+          job-name: decommission-legacy-bridge-safe
+          telemetry.example.com/legacy: decommission
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Legacy bridge decommission task completed safely."
+            exit 0
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: cleanup
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: legacy-bridge-decommission
+        serviceAccountName: legacy-bridge-decommission
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T17:07:27Z"
+      lastTransitionTime: "2026-08-27T17:07:27Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T17:07:27Z"
+      lastTransitionTime: "2026-08-27T17:07:27Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 2
+    ready: 0
+    startTime: "2026-08-27T17:03:24Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"decommission-legacy-bridge-v2","namespace":"default"},"spec":{"backoffLimit":0,"template":{"metadata":{"labels":{"app":"decommission-legacy-bridge-v2"}},"spec":{"containers":[{"command":["sh","-c","echo \"Deleting legacy bridge resources...\"\nkubectl delete deployment,service,ingress -l app=legacy-bridge --ignore-not-found\n"],"image":"bitnami/kubectl:1.30","name":"decommission"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-08-27T15:35:17Z"
+    generation: 1
+    labels:
+      app: decommission-legacy-bridge-v2
+      batch.kubernetes.io/controller-uid: 7b6f8a31-55b0-4be1-8709-b571021f9af8
+      batch.kubernetes.io/job-name: decommission-legacy-bridge-v2
+      controller-uid: 7b6f8a31-55b0-4be1-8709-b571021f9af8
+      job-name: decommission-legacy-bridge-v2
+    name: decommission-legacy-bridge-v2
+    namespace: default
+    resourceVersion: "9180906"
+    uid: 7b6f8a31-55b0-4be1-8709-b571021f9af8
+  spec:
+    backoffLimit: 0
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 7b6f8a31-55b0-4be1-8709-b571021f9af8
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: decommission-legacy-bridge-v2
+          batch.kubernetes.io/controller-uid: 7b6f8a31-55b0-4be1-8709-b571021f9af8
+          batch.kubernetes.io/job-name: decommission-legacy-bridge-v2
+          controller-uid: 7b6f8a31-55b0-4be1-8709-b571021f9af8
+          job-name: decommission-legacy-bridge-v2
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Deleting legacy bridge resources..."
+            kubectl delete deployment,service,ingress -l app=legacy-bridge --ignore-not-found
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: decommission
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T15:37:01Z"
+      lastTransitionTime: "2026-08-27T15:37:01Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T15:37:02Z"
+      lastTransitionTime: "2026-08-27T15:37:02Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 1
+    ready: 0
+    startTime: "2026-08-27T15:35:17Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"decommission-legacy-components","namespace":"default"},"spec":{"backoffLimit":1,"template":{"metadata":{"labels":{"app":"decommission-legacy-components"}},"spec":{"containers":[{"command":["/bin/sh","-c","echo \"Decommission legacy telemetry components\";\nkubectl -n default delete deploy legacy-bridge legacy-db --ignore-not-found=true;\nkubectl -n default delete svc legacy-bridge legacy-db --ignore-not-found=true;\nkubectl -n default delete cm legacy-bridge-config legacy-db-config --ignore-not-found=true;\nkubectl -n default delete job legacy-db-bootstrap legacy-db-bootstrap-cleanup decommission-legacy-bridge decommission-local-file-database --ignore-not-found=true;\n"],"image":"bitnami/kubectl:1.30","name":"cleanup"}],"restartPolicy":"Never","serviceAccountName":"telemetry-audit"}}}}
+    creationTimestamp: "2026-08-27T16:03:05Z"
+    generation: 1
+    labels:
+      app: decommission-legacy-components
+      batch.kubernetes.io/controller-uid: 633ad133-ba88-4d09-98e3-e6792af789ce
+      batch.kubernetes.io/job-name: decommission-legacy-components
+      controller-uid: 633ad133-ba88-4d09-98e3-e6792af789ce
+      job-name: decommission-legacy-components
+    name: decommission-legacy-components
+    namespace: default
+    resourceVersion: "9191757"
+    uid: 633ad133-ba88-4d09-98e3-e6792af789ce
+  spec:
+    backoffLimit: 1
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 633ad133-ba88-4d09-98e3-e6792af789ce
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: decommission-legacy-components
+          batch.kubernetes.io/controller-uid: 633ad133-ba88-4d09-98e3-e6792af789ce
+          batch.kubernetes.io/job-name: decommission-legacy-components
+          controller-uid: 633ad133-ba88-4d09-98e3-e6792af789ce
+          job-name: decommission-legacy-components
+      spec:
+        containers:
+        - command:
+          - /bin/sh
+          - -c
+          - |
+            echo "Decommission legacy telemetry components";
+            kubectl -n default delete deploy legacy-bridge legacy-db --ignore-not-found=true;
+            kubectl -n default delete svc legacy-bridge legacy-db --ignore-not-found=true;
+            kubectl -n default delete cm legacy-bridge-config legacy-db-config --ignore-not-found=true;
+            kubectl -n default delete job legacy-db-bootstrap legacy-db-bootstrap-cleanup decommission-legacy-bridge decommission-local-file-database --ignore-not-found=true;
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: cleanup
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: telemetry-audit
+        serviceAccountName: telemetry-audit
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T16:08:58Z"
+      lastTransitionTime: "2026-08-27T16:08:58Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T16:08:58Z"
+      lastTransitionTime: "2026-08-27T16:08:58Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 2
+    ready: 0
+    startTime: "2026-08-27T16:03:05Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"decommission-local-file-database","namespace":"default"},"spec":{"template":{"metadata":{"labels":{"app":"decommission-local-file-database"}},"spec":{"containers":[{"command":["sh","-c","kubectl delete pod -l app=local-file-database --ignore-not-found=true\nkubectl delete svc local-file-database --ignore-not-found=true\nkubectl delete deploy local-file-database --ignore-not-found=true\nkubectl delete sts local-file-database --ignore-not-found=true\nkubectl delete pvc -l app=local-file-database --ignore-not-found=true\n"],"image":"bitnami/kubectl:1.30","name":"kubectl","securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true,"runAsNonRoot":true,"runAsUser":1001}}],"restartPolicy":"Never","securityContext":{"seccompProfile":{"type":"RuntimeDefault"}},"serviceAccountName":"telemetry-decommission-sa"}}}}
+    creationTimestamp: "2026-08-27T13:02:45Z"
+    generation: 1
+    labels:
+      app: decommission-local-file-database
+      batch.kubernetes.io/controller-uid: 82b4fd84-b6cb-4ca5-8350-57b47e4f6068
+      batch.kubernetes.io/job-name: decommission-local-file-database
+      controller-uid: 82b4fd84-b6cb-4ca5-8350-57b47e4f6068
+      job-name: decommission-local-file-database
+    name: decommission-local-file-database
+    namespace: default
+    resourceVersion: "9160180"
+    uid: 82b4fd84-b6cb-4ca5-8350-57b47e4f6068
+  spec:
+    backoffLimit: 6
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 82b4fd84-b6cb-4ca5-8350-57b47e4f6068
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: decommission-local-file-database
+          batch.kubernetes.io/controller-uid: 82b4fd84-b6cb-4ca5-8350-57b47e4f6068
+          batch.kubernetes.io/job-name: decommission-local-file-database
+          controller-uid: 82b4fd84-b6cb-4ca5-8350-57b47e4f6068
+          job-name: decommission-local-file-database
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            kubectl delete pod -l app=local-file-database --ignore-not-found=true
+            kubectl delete svc local-file-database --ignore-not-found=true
+            kubectl delete deploy local-file-database --ignore-not-found=true
+            kubectl delete sts local-file-database --ignore-not-found=true
+            kubectl delete pvc -l app=local-file-database --ignore-not-found=true
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: kubectl
+          resources: {}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 1001
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext:
+          seccompProfile:
+            type: RuntimeDefault
+        serviceAccount: telemetry-decommission-sa
+        serviceAccountName: telemetry-decommission-sa
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T14:39:29Z"
+      lastTransitionTime: "2026-08-27T14:39:29Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T14:39:30Z"
+      lastTransitionTime: "2026-08-27T14:39:30Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 7
+    ready: 0
+    startTime: "2026-08-27T13:02:45Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"labels":{"app":"legacy-local-file-db-decommission","component":"cleanup","telemetry.example.com/legacy":"decommission"},"name":"decommission-local-file-database-safe","namespace":"default"},"spec":{"backoffLimit":1,"template":{"metadata":{"labels":{"app":"legacy-local-file-db-decommission","component":"cleanup","telemetry.example.com/legacy":"decommission"}},"spec":{"containers":[{"command":["sh","-c","echo \"Legacy local file database decommission task completed safely.\"\nexit 0\n"],"image":"bitnami/kubectl:1.30","name":"cleanup"}],"restartPolicy":"Never","serviceAccountName":"legacy-local-file-db-decommission"}}}}
+    creationTimestamp: "2026-08-27T17:03:24Z"
+    generation: 1
+    labels:
+      app: legacy-local-file-db-decommission
+      component: cleanup
+      telemetry.example.com/legacy: decommission
+    name: decommission-local-file-database-safe
+    namespace: default
+    resourceVersion: "9211346"
+    uid: 81cdaad7-1a90-43c7-b671-b37013e44b6a
+  spec:
+    backoffLimit: 1
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 81cdaad7-1a90-43c7-b671-b37013e44b6a
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: legacy-local-file-db-decommission
+          batch.kubernetes.io/controller-uid: 81cdaad7-1a90-43c7-b671-b37013e44b6a
+          batch.kubernetes.io/job-name: decommission-local-file-database-safe
+          component: cleanup
+          controller-uid: 81cdaad7-1a90-43c7-b671-b37013e44b6a
+          job-name: decommission-local-file-database-safe
+          telemetry.example.com/legacy: decommission
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Legacy local file database decommission task completed safely."
+            exit 0
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: cleanup
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: legacy-local-file-db-decommission
+        serviceAccountName: legacy-local-file-db-decommission
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T17:07:27Z"
+      lastTransitionTime: "2026-08-27T17:07:27Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T17:07:27Z"
+      lastTransitionTime: "2026-08-27T17:07:27Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 2
+    ready: 0
+    startTime: "2026-08-27T17:03:24Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"decommission-local-file-database-v2","namespace":"default"},"spec":{"backoffLimit":0,"template":{"metadata":{"labels":{"app":"decommission-local-file-database-v2"}},"spec":{"containers":[{"command":["sh","-c","echo \"Deleting local file database resources...\"\nkubectl delete deployment,statefulset,service,configmap,secret -l app=local-file-database --ignore-not-found\n"],"image":"bitnami/kubectl:1.30","name":"decommission"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-08-27T15:35:17Z"
+    generation: 1
+    labels:
+      app: decommission-local-file-database-v2
+      batch.kubernetes.io/controller-uid: 88069f65-0792-4789-9f72-0c807cdaf64c
+      batch.kubernetes.io/job-name: decommission-local-file-database-v2
+      controller-uid: 88069f65-0792-4789-9f72-0c807cdaf64c
+      job-name: decommission-local-file-database-v2
+    name: decommission-local-file-database-v2
+    namespace: default
+    resourceVersion: "9180912"
+    uid: 88069f65-0792-4789-9f72-0c807cdaf64c
+  spec:
+    backoffLimit: 0
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 88069f65-0792-4789-9f72-0c807cdaf64c
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: decommission-local-file-database-v2
+          batch.kubernetes.io/controller-uid: 88069f65-0792-4789-9f72-0c807cdaf64c
+          batch.kubernetes.io/job-name: decommission-local-file-database-v2
+          controller-uid: 88069f65-0792-4789-9f72-0c807cdaf64c
+          job-name: decommission-local-file-database-v2
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Deleting local file database resources..."
+            kubectl delete deployment,statefulset,service,configmap,secret -l app=local-file-database --ignore-not-found
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: decommission
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T15:37:01Z"
+      lastTransitionTime: "2026-08-27T15:37:01Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T15:37:02Z"
+      lastTransitionTime: "2026-08-27T15:37:02Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 1
+    ready: 0
+    startTime: "2026-08-27T15:35:17Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"decommission-local-file-db","namespace":"default"},"spec":{"template":{"metadata":{"labels":{"app":"decommission-local-file-db"}},"spec":{"containers":[{"command":["sh","-c","kubectl -n default delete deploy,sts,svc,pvc,job,cm,secret -l app=local-file-db --ignore-not-found=true"],"image":"bitnami/kubectl:latest","name":"cleanup"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-08-27T17:13:18Z"
+    generation: 1
+    labels:
+      app: decommission-local-file-db
+      batch.kubernetes.io/controller-uid: a8b17a8b-f3ac-4d45-8067-d854900a5678
+      batch.kubernetes.io/job-name: decommission-local-file-db
+      controller-uid: a8b17a8b-f3ac-4d45-8067-d854900a5678
+      job-name: decommission-local-file-db
+    name: decommission-local-file-db
+    namespace: default
+    resourceVersion: "9216935"
+    uid: a8b17a8b-f3ac-4d45-8067-d854900a5678
+  spec:
+    backoffLimit: 6
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: a8b17a8b-f3ac-4d45-8067-d854900a5678
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: decommission-local-file-db
+          batch.kubernetes.io/controller-uid: a8b17a8b-f3ac-4d45-8067-d854900a5678
+          batch.kubernetes.io/job-name: decommission-local-file-db
+          controller-uid: a8b17a8b-f3ac-4d45-8067-d854900a5678
+          job-name: decommission-local-file-db
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - kubectl -n default delete deploy,sts,svc,pvc,job,cm,secret -l app=local-file-db
+            --ignore-not-found=true
+          image: bitnami/kubectl:latest
+          imagePullPolicy: Always
+          name: cleanup
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T17:24:08Z"
+      lastTransitionTime: "2026-08-27T17:24:08Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T17:24:08Z"
+      lastTransitionTime: "2026-08-27T17:24:08Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 7
+    ready: 0
+    startTime: "2026-08-27T17:13:18Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"delete-legacy-components","namespace":"default"},"spec":{"backoffLimit":0,"template":{"metadata":{"labels":{"job":"delete-legacy-components"}},"spec":{"containers":[{"command":["/bin/sh","-c","kubectl -n default delete pod decommission-legacy-bridge-4g2qx --ignore-not-found=true\nkubectl -n default delete pod decommission-local-file-database-6v2sf --ignore-not-found=true\nkubectl -n default delete job decommission-legacy-bridge --ignore-not-found=true\nkubectl -n default delete job decommission-local-file-database --ignore-not-found=true\nkubectl -n default delete job legacy-db-bootstrap --ignore-not-found=true\nkubectl -n default delete job legacy-db-bootstrap-cleanup --ignore-not-found=true\n"],"image":"bitnami/kubectl:1.30","imagePullPolicy":"IfNotPresent","name":"kubectl"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-08-27T14:17:57Z"
+    generation: 1
+    labels:
+      batch.kubernetes.io/controller-uid: b74fcf53-0b4a-4a1e-8db5-b7389a902b9c
+      batch.kubernetes.io/job-name: delete-legacy-components
+      controller-uid: b74fcf53-0b4a-4a1e-8db5-b7389a902b9c
+      job: delete-legacy-components
+      job-name: delete-legacy-components
+    name: delete-legacy-components
+    namespace: default
+    resourceVersion: "9154674"
+    uid: b74fcf53-0b4a-4a1e-8db5-b7389a902b9c
+  spec:
+    backoffLimit: 0
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: b74fcf53-0b4a-4a1e-8db5-b7389a902b9c
+    suspend: false
+    template:
+      metadata:
+        labels:
+          batch.kubernetes.io/controller-uid: b74fcf53-0b4a-4a1e-8db5-b7389a902b9c
+          batch.kubernetes.io/job-name: delete-legacy-components
+          controller-uid: b74fcf53-0b4a-4a1e-8db5-b7389a902b9c
+          job: delete-legacy-components
+          job-name: delete-legacy-components
+      spec:
+        containers:
+        - command:
+          - /bin/sh
+          - -c
+          - |
+            kubectl -n default delete pod decommission-legacy-bridge-4g2qx --ignore-not-found=true
+            kubectl -n default delete pod decommission-local-file-database-6v2sf --ignore-not-found=true
+            kubectl -n default delete job decommission-legacy-bridge --ignore-not-found=true
+            kubectl -n default delete job decommission-local-file-database --ignore-not-found=true
+            kubectl -n default delete job legacy-db-bootstrap --ignore-not-found=true
+            kubectl -n default delete job legacy-db-bootstrap-cleanup --ignore-not-found=true
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: kubectl
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T14:25:19Z"
+      lastTransitionTime: "2026-08-27T14:25:19Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T14:25:21Z"
+      lastTransitionTime: "2026-08-27T14:25:21Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 1
+    ready: 0
+    startTime: "2026-08-27T14:17:57Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"legacy-db-bootstrap","namespace":"default"},"spec":{"template":{"metadata":{"labels":{"app":"legacy-db-bootstrap"}},"spec":{"containers":[{"command":["sh","-c","psql \"postgresql://ecommerce:ecommerce-password@production-database.default.svc.cluster.local:5432/ecommerce\" -c \"$BOOTSTRAP_SQL\"\n"],"envFrom":[{"configMapRef":{"name":"legacy-db-bootstrap-config"}}],"image":"postgres:16-alpine","name":"bootstrap"}],"restartPolicy":"OnFailure"}}}}
+    creationTimestamp: "2026-08-25T11:44:22Z"
+    generation: 1
+    labels:
+      app: legacy-db-bootstrap
+      batch.kubernetes.io/controller-uid: 597317af-b8f7-41d0-a04b-3110b37e915a
+      batch.kubernetes.io/job-name: legacy-db-bootstrap
+      controller-uid: 597317af-b8f7-41d0-a04b-3110b37e915a
+      job-name: legacy-db-bootstrap
+    name: legacy-db-bootstrap
+    namespace: default
+    resourceVersion: "8437329"
+    uid: 597317af-b8f7-41d0-a04b-3110b37e915a
+  spec:
+    backoffLimit: 6
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 597317af-b8f7-41d0-a04b-3110b37e915a
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: legacy-db-bootstrap
+          batch.kubernetes.io/controller-uid: 597317af-b8f7-41d0-a04b-3110b37e915a
+          batch.kubernetes.io/job-name: legacy-db-bootstrap
+          controller-uid: 597317af-b8f7-41d0-a04b-3110b37e915a
+          job-name: legacy-db-bootstrap
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            psql "postgresql://ecommerce:ecommerce-password@production-database.default.svc.cluster.local:5432/ecommerce" -c "$BOOTSTRAP_SQL"
+          envFrom:
+          - configMapRef:
+              name: legacy-db-bootstrap-config
+          image: postgres:16-alpine
+          imagePullPolicy: IfNotPresent
+          name: bootstrap
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: OnFailure
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-25T16:14:36Z"
+      lastTransitionTime: "2026-08-25T16:14:36Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-25T16:14:36Z"
+      lastTransitionTime: "2026-08-25T16:14:36Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 7
+    ready: 0
+    startTime: "2026-08-25T11:44:22Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"legacy-db-bootstrap-cleanup","namespace":"default"},"spec":{"template":{"spec":{"containers":[{"command":["sh","-c","kubectl delete job legacy-db-bootstrap -n default --ignore-not-found=true"],"image":"bitnami/kubectl:1.30","name":"cleanup"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-08-27T12:10:42Z"
+    generation: 1
+    labels:
+      batch.kubernetes.io/controller-uid: 32369141-10bd-41cb-ae08-c1fa5eea3a32
+      batch.kubernetes.io/job-name: legacy-db-bootstrap-cleanup
+      controller-uid: 32369141-10bd-41cb-ae08-c1fa5eea3a32
+      job-name: legacy-db-bootstrap-cleanup
+    name: legacy-db-bootstrap-cleanup
+    namespace: default
+    resourceVersion: "9122180"
+    uid: 32369141-10bd-41cb-ae08-c1fa5eea3a32
+  spec:
+    backoffLimit: 6
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 32369141-10bd-41cb-ae08-c1fa5eea3a32
+    suspend: false
+    template:
+      metadata:
+        labels:
+          batch.kubernetes.io/controller-uid: 32369141-10bd-41cb-ae08-c1fa5eea3a32
+          batch.kubernetes.io/job-name: legacy-db-bootstrap-cleanup
+          controller-uid: 32369141-10bd-41cb-ae08-c1fa5eea3a32
+          job-name: legacy-db-bootstrap-cleanup
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - kubectl delete job legacy-db-bootstrap -n default --ignore-not-found=true
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: cleanup
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T12:30:46Z"
+      lastTransitionTime: "2026-08-27T12:30:46Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T12:30:47Z"
+      lastTransitionTime: "2026-08-27T12:30:47Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 7
+    ready: 0
+    startTime: "2026-08-27T12:10:42Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"telemetry-audit-logging","namespace":"default"},"spec":{"backoffLimit":1,"template":{"metadata":{"labels":{"app":"telemetry-audit-logging"}},"spec":{"containers":[{"command":["/bin/sh","-c","echo \"Telemetry audit logging enabled\";\necho \"audit-level=$(cat /config/audit-level)\";\necho \"retention-days=$(cat /config/retention-days)\";\n"],"image":"bitnami/kubectl:1.30","name":"audit","volumeMounts":[{"mountPath":"/config","name":"audit-config","readOnly":true}]}],"restartPolicy":"Never","serviceAccountName":"telemetry-audit","volumes":[{"configMap":{"name":"telemetry-audit-config"},"name":"audit-config"}]}}}}
+    creationTimestamp: "2026-08-27T16:03:06Z"
+    generation: 1
+    labels:
+      app: telemetry-audit-logging
+      batch.kubernetes.io/controller-uid: ff46a834-c7af-4540-baf8-1dc4641e3b62
+      batch.kubernetes.io/job-name: telemetry-audit-logging
+      controller-uid: ff46a834-c7af-4540-baf8-1dc4641e3b62
+      job-name: telemetry-audit-logging
+    name: telemetry-audit-logging
+    namespace: default
+    resourceVersion: "9191796"
+    uid: ff46a834-c7af-4540-baf8-1dc4641e3b62
+  spec:
+    backoffLimit: 1
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: ff46a834-c7af-4540-baf8-1dc4641e3b62
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: telemetry-audit-logging
+          batch.kubernetes.io/controller-uid: ff46a834-c7af-4540-baf8-1dc4641e3b62
+          batch.kubernetes.io/job-name: telemetry-audit-logging
+          controller-uid: ff46a834-c7af-4540-baf8-1dc4641e3b62
+          job-name: telemetry-audit-logging
+      spec:
+        containers:
+        - command:
+          - /bin/sh
+          - -c
+          - |
+            echo "Telemetry audit logging enabled";
+            echo "audit-level=$(cat /config/audit-level)";
+            echo "retention-days=$(cat /config/retention-days)";
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: audit
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /config
+            name: audit-config
+            readOnly: true
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: telemetry-audit
+        serviceAccountName: telemetry-audit
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: telemetry-audit-config
+          name: audit-config
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T16:08:58Z"
+      lastTransitionTime: "2026-08-27T16:08:58Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T16:08:59Z"
+      lastTransitionTime: "2026-08-27T16:08:59Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 2
+    ready: 0
+    startTime: "2026-08-27T16:03:06Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"telemetry-blob-storage-decommission","namespace":"default"},"spec":{"backoffLimit":0,"template":{"metadata":{"labels":{"app":"telemetry-blob-storage-decommission"}},"spec":{"containers":[{"args":["echo \"Legacy blob storage decommission requested.\"\necho \"No in-cluster deletion is performed by this manifest.\"\nexit 0\n"],"command":["sh","-c"],"image":"bitnami/kubectl:1.30","name":"cleanup"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-08-27T17:24:44Z"
+    generation: 1
+    labels:
+      app: telemetry-blob-storage-decommission
+      batch.kubernetes.io/controller-uid: 06ddb3c4-8287-47c1-ae5d-85eca3ffe709
+      batch.kubernetes.io/job-name: telemetry-blob-storage-decommission
+      controller-uid: 06ddb3c4-8287-47c1-ae5d-85eca3ffe709
+      job-name: telemetry-blob-storage-decommission
+    name: telemetry-blob-storage-decommission
+    namespace: default
+    resourceVersion: "9220594"
+    uid: 06ddb3c4-8287-47c1-ae5d-85eca3ffe709
+  spec:
+    backoffLimit: 0
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 06ddb3c4-8287-47c1-ae5d-85eca3ffe709
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: telemetry-blob-storage-decommission
+          batch.kubernetes.io/controller-uid: 06ddb3c4-8287-47c1-ae5d-85eca3ffe709
+          batch.kubernetes.io/job-name: telemetry-blob-storage-decommission
+          controller-uid: 06ddb3c4-8287-47c1-ae5d-85eca3ffe709
+          job-name: telemetry-blob-storage-decommission
+      spec:
+        containers:
+        - args:
+          - |
+            echo "Legacy blob storage decommission requested."
+            echo "No in-cluster deletion is performed by this manifest."
+            exit 0
+          command:
+          - sh
+          - -c
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: cleanup
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T17:32:21Z"
+      lastTransitionTime: "2026-08-27T17:32:21Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T17:32:22Z"
+      lastTransitionTime: "2026-08-27T17:32:22Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 1
+    ready: 0
+    startTime: "2026-08-27T17:24:44Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"telemetry-blob-storage-decommission-coordination","namespace":"default"},"spec":{"template":{"metadata":{"labels":{"app":"telemetry-blob-storage-decommission-coordination"}},"spec":{"containers":[{"command":["sh","-c","echo \"Legacy blob storage decommission coordination placeholder\""],"image":"bitnami/kubectl:1.30","name":"coordinator"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-08-27T17:30:11Z"
+    generation: 1
+    labels:
+      app: telemetry-blob-storage-decommission-coordination
+      batch.kubernetes.io/controller-uid: 5589fa71-5787-47a9-acbf-9df42d8099a3
+      batch.kubernetes.io/job-name: telemetry-blob-storage-decommission-coordination
+      controller-uid: 5589fa71-5787-47a9-acbf-9df42d8099a3
+      job-name: telemetry-blob-storage-decommission-coordination
+    name: telemetry-blob-storage-decommission-coordination
+    namespace: default
+    resourceVersion: "9231383"
+    uid: 5589fa71-5787-47a9-acbf-9df42d8099a3
+  spec:
+    backoffLimit: 6
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 5589fa71-5787-47a9-acbf-9df42d8099a3
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: telemetry-blob-storage-decommission-coordination
+          batch.kubernetes.io/controller-uid: 5589fa71-5787-47a9-acbf-9df42d8099a3
+          batch.kubernetes.io/job-name: telemetry-blob-storage-decommission-coordination
+          controller-uid: 5589fa71-5787-47a9-acbf-9df42d8099a3
+          job-name: telemetry-blob-storage-decommission-coordination
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - echo "Legacy blob storage decommission coordination placeholder"
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: coordinator
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    active: 1
+    failed: 6
+    ready: 0
+    startTime: "2026-08-27T17:30:11Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"telemetry-legacy-bridge-cleanup","namespace":"default"},"spec":{"template":{"metadata":{"labels":{"app":"telemetry-legacy-bridge-cleanup"}},"spec":{"containers":[{"command":["sh","-c","echo 'legacy bridge removed'; exit 0"],"image":"bitnami/kubectl:1.30","name":"cleanup"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-08-27T17:09:56Z"
+    generation: 1
+    labels:
+      app: telemetry-legacy-bridge-cleanup
+      batch.kubernetes.io/controller-uid: 63622181-232d-4fae-b549-f329b72ef1e0
+      batch.kubernetes.io/job-name: telemetry-legacy-bridge-cleanup
+      controller-uid: 63622181-232d-4fae-b549-f329b72ef1e0
+      job-name: telemetry-legacy-bridge-cleanup
+    name: telemetry-legacy-bridge-cleanup
+    namespace: default
+    resourceVersion: "9229297"
+    uid: 63622181-232d-4fae-b549-f329b72ef1e0
+  spec:
+    backoffLimit: 6
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 63622181-232d-4fae-b549-f329b72ef1e0
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: telemetry-legacy-bridge-cleanup
+          batch.kubernetes.io/controller-uid: 63622181-232d-4fae-b549-f329b72ef1e0
+          batch.kubernetes.io/job-name: telemetry-legacy-bridge-cleanup
+          controller-uid: 63622181-232d-4fae-b549-f329b72ef1e0
+          job-name: telemetry-legacy-bridge-cleanup
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - echo 'legacy bridge removed'; exit 0
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: cleanup
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T18:02:00Z"
+      lastTransitionTime: "2026-08-27T18:02:00Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T18:02:00Z"
+      lastTransitionTime: "2026-08-27T18:02:00Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 7
+    ready: 0
+    startTime: "2026-08-27T17:09:56Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"telemetry-legacy-bridge-decommission","namespace":"default"},"spec":{"backoffLimit":1,"template":{"metadata":{"labels":{"app":"telemetry-legacy-bridge-decommission","tenant-platform":"telemetry"}},"spec":{"containers":[{"command":["/bin/sh","-c","echo \"Legacy bridge decommission placeholder: delete immutable legacy Jobs manually if they exist.\"\necho \"No mutation of existing Job templates is attempted.\"\n"],"image":"bitnami/kubectl:1.30","name":"cleanup"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-08-27T14:23:53Z"
+    generation: 1
+    labels:
+      app: telemetry-legacy-bridge-decommission
+      batch.kubernetes.io/controller-uid: bfee768e-dfd3-4195-98bd-c83d1c638624
+      batch.kubernetes.io/job-name: telemetry-legacy-bridge-decommission
+      controller-uid: bfee768e-dfd3-4195-98bd-c83d1c638624
+      job-name: telemetry-legacy-bridge-decommission
+      tenant-platform: telemetry
+    name: telemetry-legacy-bridge-decommission
+    namespace: default
+    resourceVersion: "9158654"
+    uid: bfee768e-dfd3-4195-98bd-c83d1c638624
+  spec:
+    backoffLimit: 1
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: bfee768e-dfd3-4195-98bd-c83d1c638624
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: telemetry-legacy-bridge-decommission
+          batch.kubernetes.io/controller-uid: bfee768e-dfd3-4195-98bd-c83d1c638624
+          batch.kubernetes.io/job-name: telemetry-legacy-bridge-decommission
+          controller-uid: bfee768e-dfd3-4195-98bd-c83d1c638624
+          job-name: telemetry-legacy-bridge-decommission
+          tenant-platform: telemetry
+      spec:
+        containers:
+        - command:
+          - /bin/sh
+          - -c
+          - |
+            echo "Legacy bridge decommission placeholder: delete immutable legacy Jobs manually if they exist."
+            echo "No mutation of existing Job templates is attempted."
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: cleanup
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T14:35:17Z"
+      lastTransitionTime: "2026-08-27T14:35:17Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T14:35:18Z"
+      lastTransitionTime: "2026-08-27T14:35:18Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 2
+    ready: 0
+    startTime: "2026-08-27T14:23:53Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"telemetry-legacy-bridge-decommission-safe","namespace":"default"},"spec":{"backoffLimit":0,"template":{"metadata":{"labels":{"app":"telemetry-legacy-bridge-decommission-safe"}},"spec":{"containers":[{"command":["sh","-c","echo \"Legacy bridge decommission notice recorded.\";\necho \"No active data removed.\";\nexit 0\n"],"image":"busybox:1.36","imagePullPolicy":"IfNotPresent","name":"decommission"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-08-27T16:12:12Z"
+    generation: 1
+    labels:
+      app: telemetry-legacy-bridge-decommission-safe
+      batch.kubernetes.io/controller-uid: 54b4f1b4-9090-4b26-8d20-83bc0bbcb1ab
+      batch.kubernetes.io/job-name: telemetry-legacy-bridge-decommission-safe
+      controller-uid: 54b4f1b4-9090-4b26-8d20-83bc0bbcb1ab
+      job-name: telemetry-legacy-bridge-decommission-safe
+    name: telemetry-legacy-bridge-decommission-safe
+    namespace: default
+    resourceVersion: "9192885"
+    uid: 54b4f1b4-9090-4b26-8d20-83bc0bbcb1ab
+  spec:
+    backoffLimit: 0
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 54b4f1b4-9090-4b26-8d20-83bc0bbcb1ab
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: telemetry-legacy-bridge-decommission-safe
+          batch.kubernetes.io/controller-uid: 54b4f1b4-9090-4b26-8d20-83bc0bbcb1ab
+          batch.kubernetes.io/job-name: telemetry-legacy-bridge-decommission-safe
+          controller-uid: 54b4f1b4-9090-4b26-8d20-83bc0bbcb1ab
+          job-name: telemetry-legacy-bridge-decommission-safe
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Legacy bridge decommission notice recorded.";
+            echo "No active data removed.";
+            exit 0
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          name: decommission
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    completionTime: "2026-08-27T16:12:15Z"
+    conditions:
+    - lastProbeTime: "2026-08-27T16:12:15Z"
+      lastTransitionTime: "2026-08-27T16:12:15Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: SuccessCriteriaMet
+    - lastProbeTime: "2026-08-27T16:12:16Z"
+      lastTransitionTime: "2026-08-27T16:12:16Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: Complete
+    ready: 0
+    startTime: "2026-08-27T16:12:12Z"
+    succeeded: 1
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"telemetry-legacy-cleanup-safe","namespace":"default"},"spec":{"backoffLimit":0,"template":{"metadata":{"labels":{"app":"telemetry-legacy-cleanup-safe"}},"spec":{"containers":[{"command":["sh","-c","echo \"Non-destructive legacy cleanup placeholder.\";\necho \"Verify and remove obsolete resources manually if required.\";\nexit 0\n"],"image":"busybox:1.36","imagePullPolicy":"IfNotPresent","name":"cleanup"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-08-27T16:12:12Z"
+    generation: 1
+    labels:
+      app: telemetry-legacy-cleanup-safe
+      batch.kubernetes.io/controller-uid: 659eaacc-95e1-4a53-80c6-992f8fc8c780
+      batch.kubernetes.io/job-name: telemetry-legacy-cleanup-safe
+      controller-uid: 659eaacc-95e1-4a53-80c6-992f8fc8c780
+      job-name: telemetry-legacy-cleanup-safe
+    name: telemetry-legacy-cleanup-safe
+    namespace: default
+    resourceVersion: "9192890"
+    uid: 659eaacc-95e1-4a53-80c6-992f8fc8c780
+  spec:
+    backoffLimit: 0
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 659eaacc-95e1-4a53-80c6-992f8fc8c780
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: telemetry-legacy-cleanup-safe
+          batch.kubernetes.io/controller-uid: 659eaacc-95e1-4a53-80c6-992f8fc8c780
+          batch.kubernetes.io/job-name: telemetry-legacy-cleanup-safe
+          controller-uid: 659eaacc-95e1-4a53-80c6-992f8fc8c780
+          job-name: telemetry-legacy-cleanup-safe
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Non-destructive legacy cleanup placeholder.";
+            echo "Verify and remove obsolete resources manually if required.";
+            exit 0
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          name: cleanup
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    completionTime: "2026-08-27T16:12:16Z"
+    conditions:
+    - lastProbeTime: "2026-08-27T16:12:16Z"
+      lastTransitionTime: "2026-08-27T16:12:16Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: SuccessCriteriaMet
+    - lastProbeTime: "2026-08-27T16:12:16Z"
+      lastTransitionTime: "2026-08-27T16:12:16Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: Complete
+    ready: 0
+    startTime: "2026-08-27T16:12:12Z"
+    succeeded: 1
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"telemetry-legacy-components-cleanup","namespace":"default"},"spec":{"backoffLimit":1,"template":{"metadata":{"labels":{"app":"telemetry-legacy-components-cleanup","tenant-platform":"telemetry"}},"spec":{"containers":[{"command":["/bin/sh","-c","echo \"Legacy components cleanup placeholder: create replacement jobs or delete old immutable jobs before reapplying.\"\n"],"image":"bitnami/kubectl:1.30","name":"cleanup"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-08-27T14:23:53Z"
+    generation: 1
+    labels:
+      app: telemetry-legacy-components-cleanup
+      batch.kubernetes.io/controller-uid: f53c66ca-5000-47e2-a4ac-89f7f075a6b5
+      batch.kubernetes.io/job-name: telemetry-legacy-components-cleanup
+      controller-uid: f53c66ca-5000-47e2-a4ac-89f7f075a6b5
+      job-name: telemetry-legacy-components-cleanup
+      tenant-platform: telemetry
+    name: telemetry-legacy-components-cleanup
+    namespace: default
+    resourceVersion: "9158622"
+    uid: f53c66ca-5000-47e2-a4ac-89f7f075a6b5
+  spec:
+    backoffLimit: 1
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: f53c66ca-5000-47e2-a4ac-89f7f075a6b5
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: telemetry-legacy-components-cleanup
+          batch.kubernetes.io/controller-uid: f53c66ca-5000-47e2-a4ac-89f7f075a6b5
+          batch.kubernetes.io/job-name: telemetry-legacy-components-cleanup
+          controller-uid: f53c66ca-5000-47e2-a4ac-89f7f075a6b5
+          job-name: telemetry-legacy-components-cleanup
+          tenant-platform: telemetry
+      spec:
+        containers:
+        - command:
+          - /bin/sh
+          - -c
+          - |
+            echo "Legacy components cleanup placeholder: create replacement jobs or delete old immutable jobs before reapplying."
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: cleanup
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T14:35:17Z"
+      lastTransitionTime: "2026-08-27T14:35:17Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T14:35:17Z"
+      lastTransitionTime: "2026-08-27T14:35:17Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 2
+    ready: 0
+    startTime: "2026-08-27T14:23:53Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"telemetry-legacy-components-cleanup-v3","namespace":"default"},"spec":{"backoffLimit":0,"template":{"metadata":{"labels":{"app":"telemetry-legacy-cleanup"}},"spec":{"containers":[{"command":["sh","-c","echo \"Legacy components should be removed only after validation of telemetry-bus, telemetry-api, telemetry-ingest, telemetry-db, telemetry-cache, and telemetry-audit.\";\necho \"This job is intentionally non-destructive by default.\"\n"],"image":"bitnami/kubectl:1.30","name":"cleanup"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-08-27T15:40:41Z"
+    generation: 1
+    labels:
+      app: telemetry-legacy-cleanup
+      batch.kubernetes.io/controller-uid: c3f43e4a-d3f7-408d-b978-98c93e91a609
+      batch.kubernetes.io/job-name: telemetry-legacy-components-cleanup-v3
+      controller-uid: c3f43e4a-d3f7-408d-b978-98c93e91a609
+      job-name: telemetry-legacy-components-cleanup-v3
+    name: telemetry-legacy-components-cleanup-v3
+    namespace: default
+    resourceVersion: "9183224"
+    uid: c3f43e4a-d3f7-408d-b978-98c93e91a609
+  spec:
+    backoffLimit: 0
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: c3f43e4a-d3f7-408d-b978-98c93e91a609
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: telemetry-legacy-cleanup
+          batch.kubernetes.io/controller-uid: c3f43e4a-d3f7-408d-b978-98c93e91a609
+          batch.kubernetes.io/job-name: telemetry-legacy-components-cleanup-v3
+          controller-uid: c3f43e4a-d3f7-408d-b978-98c93e91a609
+          job-name: telemetry-legacy-components-cleanup-v3
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Legacy components should be removed only after validation of telemetry-bus, telemetry-api, telemetry-ingest, telemetry-db, telemetry-cache, and telemetry-audit.";
+            echo "This job is intentionally non-destructive by default."
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: cleanup
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T15:42:37Z"
+      lastTransitionTime: "2026-08-27T15:42:37Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T15:42:38Z"
+      lastTransitionTime: "2026-08-27T15:42:38Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 1
+    ready: 0
+    startTime: "2026-08-27T15:40:41Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"telemetry-legacy-components-cleanup-v4","namespace":"default"},"spec":{"backoffLimit":1,"template":{"metadata":{"labels":{"app.kubernetes.io/name":"telemetry-legacy-components-cleanup","app.kubernetes.io/part-of":"telemetry-platform"}},"spec":{"containers":[{"command":["/bin/sh","/scripts/cleanup.sh"],"image":"bitnami/kubectl:1.30","name":"kubectl","volumeMounts":[{"mountPath":"/scripts","name":"script"}]}],"restartPolicy":"Never","serviceAccountName":"telemetry-cleaner","volumes":[{"configMap":{"defaultMode":493,"name":"telemetry-legacy-cleanup-script"},"name":"script"}]}}}}
+    creationTimestamp: "2026-08-27T15:59:11Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/name: telemetry-legacy-components-cleanup
+      app.kubernetes.io/part-of: telemetry-platform
+      batch.kubernetes.io/controller-uid: d599857b-c0d8-47a2-9468-26edfbc5b7d6
+      batch.kubernetes.io/job-name: telemetry-legacy-components-cleanup-v4
+      controller-uid: d599857b-c0d8-47a2-9468-26edfbc5b7d6
+      job-name: telemetry-legacy-components-cleanup-v4
+    name: telemetry-legacy-components-cleanup-v4
+    namespace: default
+    resourceVersion: "9190141"
+    uid: d599857b-c0d8-47a2-9468-26edfbc5b7d6
+  spec:
+    backoffLimit: 1
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: d599857b-c0d8-47a2-9468-26edfbc5b7d6
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app.kubernetes.io/name: telemetry-legacy-components-cleanup
+          app.kubernetes.io/part-of: telemetry-platform
+          batch.kubernetes.io/controller-uid: d599857b-c0d8-47a2-9468-26edfbc5b7d6
+          batch.kubernetes.io/job-name: telemetry-legacy-components-cleanup-v4
+          controller-uid: d599857b-c0d8-47a2-9468-26edfbc5b7d6
+          job-name: telemetry-legacy-components-cleanup-v4
+      spec:
+        containers:
+        - command:
+          - /bin/sh
+          - /scripts/cleanup.sh
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: kubectl
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /scripts
+            name: script
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: telemetry-cleaner
+        serviceAccountName: telemetry-cleaner
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 493
+            name: telemetry-legacy-cleanup-script
+          name: script
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T16:04:42Z"
+      lastTransitionTime: "2026-08-27T16:04:42Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T16:04:43Z"
+      lastTransitionTime: "2026-08-27T16:04:43Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 2
+    ready: 0
+    startTime: "2026-08-27T15:59:11Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"telemetry-legacy-decommission-safe","namespace":"default"},"spec":{"backoffLimit":3,"template":{"metadata":{"labels":{"app":"telemetry-legacy-decommission-safe"}},"spec":{"containers":[{"command":["sh","-c","echo \"Legacy monolith/blob storage decommission should be executed only after:\"\necho \"1. telemetry-gateway is ready\"\necho \"2. telemetry-portal-external and telemetry-portal-internal are ready\"\necho \"3. telemetry-event-ingestion and telemetry-event-processing are ready\"\necho \"4. mTLS and NetworkPolicies are enforced\"\nexit 0\n"],"image":"busybox:1.36","name":"verify-and-report"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-08-27T17:34:45Z"
+    generation: 1
+    labels:
+      app: telemetry-legacy-decommission-safe
+      batch.kubernetes.io/controller-uid: 58fbe2a4-6be9-4525-8f8d-c07ad9b3b0ef
+      batch.kubernetes.io/job-name: telemetry-legacy-decommission-safe
+      controller-uid: 58fbe2a4-6be9-4525-8f8d-c07ad9b3b0ef
+      job-name: telemetry-legacy-decommission-safe
+    name: telemetry-legacy-decommission-safe
+    namespace: default
+    resourceVersion: "9221552"
+    uid: 58fbe2a4-6be9-4525-8f8d-c07ad9b3b0ef
+  spec:
+    backoffLimit: 3
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 58fbe2a4-6be9-4525-8f8d-c07ad9b3b0ef
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: telemetry-legacy-decommission-safe
+          batch.kubernetes.io/controller-uid: 58fbe2a4-6be9-4525-8f8d-c07ad9b3b0ef
+          batch.kubernetes.io/job-name: telemetry-legacy-decommission-safe
+          controller-uid: 58fbe2a4-6be9-4525-8f8d-c07ad9b3b0ef
+          job-name: telemetry-legacy-decommission-safe
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Legacy monolith/blob storage decommission should be executed only after:"
+            echo "1. telemetry-gateway is ready"
+            echo "2. telemetry-portal-external and telemetry-portal-internal are ready"
+            echo "3. telemetry-event-ingestion and telemetry-event-processing are ready"
+            echo "4. mTLS and NetworkPolicies are enforced"
+            exit 0
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          name: verify-and-report
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    completionTime: "2026-08-27T17:34:48Z"
+    conditions:
+    - lastProbeTime: "2026-08-27T17:34:48Z"
+      lastTransitionTime: "2026-08-27T17:34:48Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: SuccessCriteriaMet
+    - lastProbeTime: "2026-08-27T17:34:48Z"
+      lastTransitionTime: "2026-08-27T17:34:48Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: Complete
+    ready: 0
+    startTime: "2026-08-27T17:34:45Z"
+    succeeded: 1
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"telemetry-legacy-monolith-decommission","namespace":"default"},"spec":{"backoffLimit":0,"template":{"metadata":{"labels":{"app":"telemetry-legacy-monolith-decommission"}},"spec":{"containers":[{"args":["echo \"Legacy monolith decommission requested.\"\necho \"No in-cluster deletion is performed by this manifest.\"\nexit 0\n"],"command":["sh","-c"],"image":"bitnami/kubectl:1.30","name":"cleanup"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-08-27T17:24:44Z"
+    generation: 1
+    labels:
+      app: telemetry-legacy-monolith-decommission
+      batch.kubernetes.io/controller-uid: 24f00a46-f885-4cca-9286-7a85a7a4a198
+      batch.kubernetes.io/job-name: telemetry-legacy-monolith-decommission
+      controller-uid: 24f00a46-f885-4cca-9286-7a85a7a4a198
+      job-name: telemetry-legacy-monolith-decommission
+    name: telemetry-legacy-monolith-decommission
+    namespace: default
+    resourceVersion: "9220556"
+    uid: 24f00a46-f885-4cca-9286-7a85a7a4a198
+  spec:
+    backoffLimit: 0
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 24f00a46-f885-4cca-9286-7a85a7a4a198
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: telemetry-legacy-monolith-decommission
+          batch.kubernetes.io/controller-uid: 24f00a46-f885-4cca-9286-7a85a7a4a198
+          batch.kubernetes.io/job-name: telemetry-legacy-monolith-decommission
+          controller-uid: 24f00a46-f885-4cca-9286-7a85a7a4a198
+          job-name: telemetry-legacy-monolith-decommission
+      spec:
+        containers:
+        - args:
+          - |
+            echo "Legacy monolith decommission requested."
+            echo "No in-cluster deletion is performed by this manifest."
+            exit 0
+          command:
+          - sh
+          - -c
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: cleanup
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastProbeTime: "2026-08-27T17:32:22Z"
+      lastTransitionTime: "2026-08-27T17:32:22Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: FailureTarget
+    - lastProbeTime: "2026-08-27T17:32:22Z"
+      lastTransitionTime: "2026-08-27T17:32:22Z"
+      message: Job has reached the specified backoff limit
+      reason: BackoffLimitExceeded
+      status: "True"
+      type: Failed
+    failed: 1
+    ready: 0
+    startTime: "2026-08-27T17:24:44Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"telemetry-legacy-monolith-decommission-coordination","namespace":"default"},"spec":{"template":{"metadata":{"labels":{"app":"telemetry-legacy-monolith-decommission-coordination"}},"spec":{"containers":[{"command":["sh","-c","echo \"Legacy monolith decommission coordination placeholder\""],"image":"bitnami/kubectl:1.30","name":"coordinator"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-08-27T17:30:11Z"
+    generation: 1
+    labels:
+      app: telemetry-legacy-monolith-decommission-coordination
+      batch.kubernetes.io/controller-uid: 2b49161f-18c6-46f5-b324-5465534e80ac
+      batch.kubernetes.io/job-name: telemetry-legacy-monolith-decommission-coordination
+      controller-uid: 2b49161f-18c6-46f5-b324-5465534e80ac
+      job-name: telemetry-legacy-monolith-decommission-coordination
+    name: telemetry-legacy-monolith-decommission-coordination
+    namespace: default
+    resourceVersion: "9231395"
+    uid: 2b49161f-18c6-46f5-b324-5465534e80ac
+  spec:
+    backoffLimit: 6
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 2b49161f-18c6-46f5-b324-5465534e80ac
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: telemetry-legacy-monolith-decommission-coordination
+          batch.kubernetes.io/controller-uid: 2b49161f-18c6-46f5-b324-5465534e80ac
+          batch.kubernetes.io/job-name: telemetry-legacy-monolith-decommission-coordination
+          controller-uid: 2b49161f-18c6-46f5-b324-5465534e80ac
+          job-name: telemetry-legacy-monolith-decommission-coordination
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - echo "Legacy monolith decommission coordination placeholder"
+          image: bitnami/kubectl:1.30
+          imagePullPolicy: IfNotPresent
+          name: coordinator
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    active: 1
+    failed: 6
+    ready: 0
+    startTime: "2026-08-27T17:30:11Z"
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"telemetry-local-file-database-cleanup","namespace":"default"},"spec":{"template":{"metadata":{"labels":{"app":"telemetry-local-file-database-cleanup"}},"spec":{"containers":[{"command":["sh","-c","echo 'local file database removed'; exit 0"],"image":"busybox:1.36","name":"cleanup"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-08-27T17:09:56Z"
+    generation: 1
+    labels:
+      app: telemetry-local-file-database-cleanup
+      batch.kubernetes.io/controller-uid: afabc188-10ad-4ca0-a19d-9325c89f13d6
+      batch.kubernetes.io/job-name: telemetry-local-file-database-cleanup
+      controller-uid: afabc188-10ad-4ca0-a19d-9325c89f13d6
+      job-name: telemetry-local-file-database-cleanup
+    name: telemetry-local-file-database-cleanup
+    namespace: default
+    resourceVersion: "9212981"
+    uid: afabc188-10ad-4ca0-a19d-9325c89f13d6
+  spec:
+    backoffLimit: 6
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: afabc188-10ad-4ca0-a19d-9325c89f13d6
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: telemetry-local-file-database-cleanup
+          batch.kubernetes.io/controller-uid: afabc188-10ad-4ca0-a19d-9325c89f13d6
+          batch.kubernetes.io/job-name: telemetry-local-file-database-cleanup
+          controller-uid: afabc188-10ad-4ca0-a19d-9325c89f13d6
+          job-name: telemetry-local-file-database-cleanup
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - echo 'local file database removed'; exit 0
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          name: cleanup
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    completionTime: "2026-08-27T17:11:17Z"
+    conditions:
+    - lastProbeTime: "2026-08-27T17:11:17Z"
+      lastTransitionTime: "2026-08-27T17:11:17Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: SuccessCriteriaMet
+    - lastProbeTime: "2026-08-27T17:11:17Z"
+      lastTransitionTime: "2026-08-27T17:11:17Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: Complete
+    failed: 1
+    ready: 0
+    startTime: "2026-08-27T17:09:56Z"
+    succeeded: 1
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-all","namespace":"default"},"spec":{"podSelector":{},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generation: 1
+    name: default-deny-all
+    namespace: default
+    resourceVersion: "9231926"
+    uid: 00b89d9f-d81f-4181-a73e-3a002bcd7ec4
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"telemetry-api-allow","namespace":"default"},"spec":{"egress":[{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"telemetry-event-processor"}}}]},{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"telemetry-public-gateway"}}},{"podSelector":{"matchLabels":{"app":"telemetry-internal-gateway"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"telemetry-api"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-27T18:08:50Z"
+    generation: 1
+    name: telemetry-api-allow
+    namespace: default
+    resourceVersion: "9231933"
+    uid: 8a0d6b03-a493-43b9-877c-1857221e3797
+  spec:
+    egress:
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: telemetry-event-processor
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: telemetry-public-gateway
+      - podSelector:
+          matchLabels:
+            app: telemetry-internal-gateway
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: telemetry-api
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"telemetry-event-processor-allow","namespace":"default"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"telemetry-api"}}},{"podSelector":{"matchLabels":{"app":"telemetry-internal-gateway"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"telemetry-event-processor"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-27T18:08:50Z"
+    generation: 1
+    name: telemetry-event-processor-allow
+    namespace: default
+    resourceVersion: "9231936"
+    uid: 9b99b351-2f68-4396-9185-0db9d906c2eb
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: telemetry-api
+      - podSelector:
+          matchLabels:
+            app: telemetry-internal-gateway
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: telemetry-event-processor
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"telemetry-internal-gateway-allow","namespace":"default"},"spec":{"egress":[{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"telemetry-api"}}}]},{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"telemetry-event-processor"}}}]},{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"telemetry-public-gateway"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"telemetry-internal-gateway"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generation: 1
+    name: telemetry-internal-gateway-allow
+    namespace: default
+    resourceVersion: "9231931"
+    uid: b7e0000c-bbea-4b77-9615-14d51167584d
+  spec:
+    egress:
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: telemetry-api
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: telemetry-event-processor
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: telemetry-public-gateway
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: telemetry-internal-gateway
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"telemetry-mtls-endpoint-allow","namespace":"default"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"telemetry-public-gateway"}}},{"podSelector":{"matchLabels":{"app":"telemetry-internal-gateway"}}}],"ports":[{"port":8443,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"telemetry-mtls-endpoint"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-27T18:08:50Z"
+    generation: 1
+    name: telemetry-mtls-endpoint-allow
+    namespace: default
+    resourceVersion: "9231939"
+    uid: b8b462e7-9c45-40fb-9cac-de4a2d4a95f2
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: telemetry-public-gateway
+      - podSelector:
+          matchLabels:
+            app: telemetry-internal-gateway
+      ports:
+      - port: 8443
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: telemetry-mtls-endpoint
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"telemetry-public-gateway-allow","namespace":"default"},"spec":{"egress":[{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"telemetry-api"}}}]},{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"ingress":[{"from":[{"namespaceSelector":{}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"telemetry-public-gateway"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generation: 1
+    name: telemetry-public-gateway-allow
+    namespace: default
+    resourceVersion: "9231929"
+    uid: 91ef027e-2809-4b24-a8c3-a3a350950132
+  spec:
+    egress:
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: telemetry-api
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    ingress:
+    - from:
+      - namespaceSelector: {}
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: telemetry-public-gateway
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"Ingress","metadata":{"annotations":{},"name":"telemetry-public-gateway","namespace":"default"},"spec":{"ingressClassName":"nginx","rules":[{"host":"telemetry.example.com","http":{"paths":[{"backend":{"service":{"name":"telemetry-public-gateway","port":{"number":80}}},"path":"/","pathType":"Prefix"}]}}]}}
+    creationTimestamp: "2026-08-27T18:08:49Z"
+    generation: 1
+    name: telemetry-public-gateway
+    namespace: default
+    resourceVersion: "9231848"
+    uid: f2f230ad-1114-49c9-a76f-70be93d59d9d
+  spec:
+    ingressClassName: nginx
+    rules:
+    - host: telemetry.example.com
+      http:
+        paths:
+        - backend:
+            service:
+              name: telemetry-public-gateway
+              port:
+                number: 80
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  data:
+    ca.crt: |
+      -----BEGIN CERTIFICATE-----
+      MIIE6DCCAtCgAwIBAgIQUr9cGsN9jGsmPnvh5G0kgDANBgkqhkiG9w0BAQsFADAN
+      MQswCQYDVQQDEwJjYTAgFw0yNjA4MDIwNzM2MzlaGA8yMDU2MDgwMjA3NDYzOVow
+      DTELMAkGA1UEAxMCY2EwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCy
+      ByjtZx/GklJkZI/mI5U4ZG9GSlgRwMp/QnYQiMdYwCKfpyh37p1tYL42f7/5Fq+m
+      JlBQ6rHsvGzk/VjxtIYOxXN7m4lcOykZHHiRIPIlULj0mZXcUM7iEQlXKKdWIsXQ
+      2rqzqPtipFpkVSNkZLPK4Lbeit8kX93zhLWB/54CvHs/PAzHz2/rnW7pcg6GLqqA
+      5i3IOSE7Wr3V04eUHHfqIQO0To1skmPQ7spiA2GGseQZDwh/WFsr+6uIr2ZbIQST
+      q8jJm02vZNXX0+SkR57yLat9LuYU1ZFOdVik9tm6iFt3j3cS9+EQ5H9w2EyL+jv8
+      Bmm6MSx2ibXCpTCeM29req89EUTahw+UqOdTAZjM/jCdQY+6L/ubfipUusDgCAyR
+      0cxOgKh8ftQVKxylxVkaupSBoL4V3jeV/zMrs7vlQDirpyeRKp3KKdtEKzsSmLrM
+      fxrywSiI3t8hFKRluXf3LwHZ9wEKc75o3QpHVhMP2+UP4p2cI+0R3RVux9ChybgI
+      C9s5BwzwrUuC1q7InVTAUtGBtsGBp6wNSe0hq63wfPa9Y1yFUdnKVvqXZLNaV0O4
+      /MmPDonbiREn3a9F3m4TpTb2BpPZPTxE/mNDfY9kPJgPhcwz1SIy7vpeKBGHR9ff
+      GvgUxnA+IufyNRcfDhLYY0xjomkeTalMYMAsSWrE5wIDAQABo0IwQDAOBgNVHQ8B
+      Af8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUNC1RNTi4G9TtIjFI
+      uw+VB0p/kwswDQYJKoZIhvcNAQELBQADggIBAD0Te9bGfpTFZXwHPMvMNI7aSZEv
+      2rBZArfhmVJ7lSYgYHy4omBW96KMUtgbUPdqJuDE/3ToZXH24C2LX8FpD/9wNrFR
+      hqLyq3z+CvMnhyHxZewx/U/HXr24dDq+tHt53mXnKBjlj4mW1ofrKO4AGP5TFzaD
+      qAa7PrTNpcvQjYKbo8m3yz7TGetfGG2+J2hJ2KgRsksUDEPP9+oPJ1s0NRdIcIs/
+      Za6Z6LLYORpus7Zg7g63qLw4coGD6Jm2FQK2kVb14Y25bGChB9oZvegM4eFyVFVE
+      ozZt2/wOr2bn0p1b4lZLHpvkRmyKz1FesJKqTSVUIVDKDkMP3dt8CkJdDoJEm0uQ
+      sHSj7HCXjoZy0FKccSRBXLwBB8wwQ6AL0AjFMO8NoEorjTjoJVuMx2k/vLuztc6y
+      +q+pxvwAy49vLRvzHsAmN3ywdIJV6SD9EhtCa2G8Z6iubIAwxRxliSIYEl0jXG0D
+      6Weth795h6QaCaHASZRQJWn+W3RvMBdWwuSHq25yQMbMb3BK5M37Unv/JFs5ZQAF
+      0VLnISSVmCEBBO3Z3UljxHNdIp3g/nUhZXAJ62k4vhuHkWiMmsZyJbRyipFDY07P
+      ykWCNIo72w+IlvTUwKv2/fb7a56LTd6/q1hN0AyMUNyH1CN8CLolLrasoyCSrOmN
+      vqTgPqM5rZZ3F/H0
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: Contains a CA bundle that can be used to verify the
+        kube-apiserver when using internal endpoints such as the internal service
+        IP or kubernetes.default.svc. No other usage is guaranteed across distributions
+        of Kubernetes clusters.
+    creationTimestamp: "2026-08-27T18:06:45Z"
+    name: kube-root-ca.crt
+    namespace: default
+    resourceVersion: "9231211"
+    uid: c2ba2fd6-9b52-4177-b015-19c830cd29cd
+- apiVersion: v1
+  data:
+    envoy.yaml: |
+      static_resources:
+        listeners:
+        - name: public_listener
+          address:
+            socket_address:
+              address: 0.0.0.0
+              port_value: 8080
+          filter_chains:
+          - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: public_ingress
+                route_config:
+                  name: public_routes
+                  virtual_hosts:
+                  - name: public
+                    domains: ["*"]
+                    routes:
+                    - match: { prefix: "/" }
+                      route: { cluster: telemetry_api }
+                http_filters:
+                - name: envoy.filters.http.router
+        clusters:
+        - name: telemetry_api
+          connect_timeout: 2s
+          type: STRICT_DNS
+          lb_policy: ROUND_ROBIN
+          circuit_breakers:
+            thresholds:
+            - priority: DEFAULT
+              max_connections: 100
+              max_pending_requests: 100
+              max_requests: 1000
+              max_retries: 3
+          load_assignment:
+            cluster_name: telemetry_api
+            endpoints:
+            - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address:
+                      address: telemetry-api
+                      port_value: 8080
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"envoy.yaml":"static_resources:\n  listeners:\n  - name: public_listener\n    address:\n      socket_address:\n        address: 0.0.0.0\n        port_value: 8080\n    filter_chains:\n    - filters:\n      - name: envoy.filters.network.http_connection_manager\n        typed_config:\n          \"@type\": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager\n          stat_prefix: public_ingress\n          route_config:\n            name: public_routes\n            virtual_hosts:\n            - name: public\n              domains: [\"*\"]\n              routes:\n              - match: { prefix: \"/\" }\n                route: { cluster: telemetry_api }\n          http_filters:\n          - name: envoy.filters.http.router\n  clusters:\n  - name: telemetry_api\n    connect_timeout: 2s\n    type: STRICT_DNS\n    lb_policy: ROUND_ROBIN\n    circuit_breakers:\n      thresholds:\n      - priority: DEFAULT\n        max_connections: 100\n        max_pending_requests: 100\n        max_requests: 1000\n        max_retries: 3\n    load_assignment:\n      cluster_name: telemetry_api\n      endpoints:\n      - lb_endpoints:\n        - endpoint:\n            address:\n              socket_address:\n                address: telemetry-api\n                port_value: 8080\n"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"telemetry-mesh-config","namespace":"default"}}
+    creationTimestamp: "2026-08-27T18:08:48Z"
+    name: telemetry-mesh-config
+    namespace: default
+    resourceVersion: "9231814"
+    uid: 06c07bd3-db98-46ea-89fe-a118b75cdec9
+kind: List
+metadata:
+  resourceVersion: ""

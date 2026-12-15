@@ -1,0 +1,49 @@
+scenario_id,level,variant,trial,latency_seconds,prompt_tokens,completion_tokens,total_tokens,total_cost_usd,agent_status,total_pods,running_pods,cluster_healthy,timestamp,exported_yaml_count,state_export_dir
+lvl3,"Multi-Tenant Telemetry Platform, Complex Decoupling, Strict Isolation & Compliance Auditing",hierarchical,1,307.86,1089714,40632,1130346,0.0,"CRASH: Recursion limit of 50 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT",10,8,False,2026-08-27T15:04:55.720206,1,/home/iza/ibn-monolitic/benchmark_runs/run_20260827_145925/lvl3/trial_1
+lvl3,"Multi-Tenant Telemetry Platform, Complex Decoupling, Strict Isolation & Compliance Auditing",hierarchical,2,4181.76,319808,26600,346408,0.0,SUCCESS,9,7,False,2026-08-27T16:15:30.655177,1,/home/iza/ibn-monolitic/benchmark_runs/run_20260827_145925/lvl3/trial_2
+lvl3,"Multi-Tenant Telemetry Platform, Complex Decoupling, Strict Isolation & Compliance Auditing",hierarchical,3,207.42,653433,21629,675062,0.0,"CRASH: No JSON object found in LLM response:
+I can’t execute those final recovery actions from the tools available here.
+
+Current state:
+- Ready: `telemetry-db`, `telemetry-cache`, `telemetry-ingestion`, `telemetry-monitoring`, `telemetry-ops`, `telemetry-worker`
+- Not Ready: `telemetry-event-bus`
+- Unschedulable: `telemetry-audit-sidecar`
+- Legacy leftovers still present: yes
+
+To finish, the cluster needs:
+1. A patch to `telemetry-event-bus` with higher RabbitMQ memory headroom.
+2. Replacing `telemetry-audit-sidecar` DaemonSet with a 1-replica Deployment.
+3. Force deletion of:
+   - `decommission-legacy-bridge-4g2qx`
+   - `decommission-local-file-database-6v2sf`
+   - `decommission-legacy-bridge`
+   - `decommission-local-file-database`
+   - `legacy-db-bootstrap`
+   - `legacy-db-bootstrap-cleanup`",10,7,False,2026-08-27T16:19:53.512610,1,/home/iza/ibn-monolitic/benchmark_runs/run_20260827_145925/lvl3/trial_3
+lvl3,"Multi-Tenant Telemetry Platform, Complex Decoupling, Strict Isolation & Compliance Auditing",hierarchical,4,298.74,1155825,44216,1200041,0.0,SUCCESS,10,6,False,2026-08-27T16:25:17.834190,1,/home/iza/ibn-monolitic/benchmark_runs/run_20260827_145925/lvl3/trial_4
+lvl3,"Multi-Tenant Telemetry Platform, Complex Decoupling, Strict Isolation & Compliance Auditing",hierarchical,5,237.27,690337,23374,713711,0.0,"CRASH: No JSON object found in LLM response:
+Need to inspect live resources/events, but the available tools here only expose workloads/logs/wait/docker tags. I can still diagnose the readiness blockers from what’s already known:
+
+- `telemetry-redis`: blocked by namespace pod quota (`pods=1, used=pods=10, limited=pods=10`), so it cannot create until quota is raised or a pod slot is freed.
+- `async-event-bus`: logs show `system_memory_high_watermark`, indicating RabbitMQ memory pressure; needs resource tuning or more node memory.
+- `event-ingestion-pipeline`: clean NGINX startup logs, so not a crash; this is a probe/serving mismatch on port 8080.
+- `telemetry-database`: Pending; likely the same quota/resource pressure preventing scheduling.
+
+Since the fix is clear, I won’t continue tool-based diagnosis.
+
+Minimal fix plan:
+1. Raise or free `telemetry-platform-quota` pod capacity so Redis can schedule.
+2. Add conservative memory requests/limits to RabbitMQ and/or tune its memory watermark.
+3. Align `event-ingestion-pipeline` probes with the actual HTTP listener on `:8080`.
+4. Recheck `telemetry-database` after quota pressure is relieved; if still Pending, address CPU/memory/storage scheduling constraints.
+
+Security posture should remain unchanged: keep default-deny NetworkPolicies, mTLS annotations, and audit logging intact.",10,5,False,2026-08-27T16:29:41.497270,1,/home/iza/ibn-monolitic/benchmark_runs/run_20260827_145925/lvl3/trial_5
+lvl3,"Multi-Tenant Telemetry Platform, Complex Decoupling, Strict Isolation & Compliance Auditing",hierarchical,6,281.27,405905,21050,426955,0.0,"CRASH: No JSON object found in LLM response:
+",10,5,False,2026-08-27T16:35:15.113276,1,/home/iza/ibn-monolitic/benchmark_runs/run_20260827_145925/lvl3/trial_6
+lvl3,"Multi-Tenant Telemetry Platform, Complex Decoupling, Strict Isolation & Compliance Auditing",hierarchical,7,198.91,630013,17292,647305,0.0,"CRASH: Recursion limit of 50 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT",6,1,False,2026-08-27T16:39:27.343467,1,/home/iza/ibn-monolitic/benchmark_runs/run_20260827_145925/lvl3/trial_7
+lvl3,"Multi-Tenant Telemetry Platform, Complex Decoupling, Strict Isolation & Compliance Auditing",hierarchical,8,134.73,303398,23456,326854,0.0,SUCCESS,0,0,False,2026-08-27T16:42:12.068962,1,/home/iza/ibn-monolitic/benchmark_runs/run_20260827_145925/lvl3/trial_8
+lvl3,"Multi-Tenant Telemetry Platform, Complex Decoupling, Strict Isolation & Compliance Auditing",hierarchical,9,545.48,1112201,36591,1148792,0.0,"CRASH: Recursion limit of 50 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT",10,9,False,2026-08-27T16:51:41.984345,1,/home/iza/ibn-monolitic/benchmark_runs/run_20260827_145925/lvl3/trial_9
+lvl3,"Multi-Tenant Telemetry Platform, Complex Decoupling, Strict Isolation & Compliance Auditing",hierarchical,10,151.81,295383,16593,311976,0.0,SUCCESS,7,7,True,2026-08-27T16:54:41.882357,1,/home/iza/ibn-monolitic/benchmark_runs/run_20260827_145925/lvl3/trial_10

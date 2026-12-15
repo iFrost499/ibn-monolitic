@@ -122,7 +122,7 @@ def run_agent(
     }
 
     try:
-        for event in app.stream(initial_state):
+        for event in app.stream(initial_state, config={"recursion_limit": 50}):
             for node_name, value in event.items():
                 if node_name in [
                     "generalist_agent",

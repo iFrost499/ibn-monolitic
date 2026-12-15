@@ -14,13 +14,24 @@ from ibn_monolitic.common.tools import (
     query_docker_image_tags,
     wait
 )
-
+from langchain_core.output_parsers import JsonOutputParser
+from langchain_core.runnables import RunnableLambda
 
 # Core LLM
 llm = ChatOpenAI(
     model="openai/gpt-5.4-mini",
     base_url="https://openrouter.ai/api/v1",
     api_key=os.environ["OPENROUTER_API_KEY"],
+    temperature=0.0,
+    model_kwargs={
+      #   "parallel_tool_calls": False,
+        "extra_body": {
+            "provider": {
+                "order": ["OpenAI"],
+                "allow_fallbacks": False
+            }
+        }
+    }
 )
 
 # --- PROMPTS ---
@@ -28,13 +39,13 @@ llm = ChatOpenAI(
 # 1. Supervisor (The Brain)
 SUPERVISOR_PROMPT = """You are the Supervisor (Project Manager).
 You are responsible for the end-to-end orchestration of the user's intent.
-You DO NOT touch the cluster directly or write raw YAML. You delegate tasks to specialized workers by populating the structured response.
+You DO NOT touch the cluster directly or write raw YAML. You delegate tasks to specialized workers by outputting a single JSON response.
 
 --- REQUIRED DECISION FLOW ---
 1. INSPECT once to establish the current cluster state.
 2. ARCHITECT once to draft the manifest.
 3. OPERATE once to validate and apply.
-4. VERIFY once after apply.
+4. VERIFY once after apply via Inspector.
 5. RECOVER only if a worker returns an explicit failure.
 6. COMPLETE immediately when the latest Inspector report confirms the target workload is healthy.
 
@@ -47,18 +58,21 @@ You DO NOT touch the cluster directly or write raw YAML. You delegate tasks to s
 --- HUMAN-IN-THE-LOOP & DEFAULTS ---
 - Replicas: Default to 1 unless High Availability (HA) is explicitly requested.
 - Standard Ports: Redis=6379, HTTP=80, Order-API=8080, Postgres=5432, Kafka=9092.
-- Delegate to 'human' ONLY if an action risks destructive data loss or if essential external inputs (e.g., custom domains, private image repositories) are missing.
+- Delegate to 'human' ONLY if an action risks destructive data loss or if essential external inputs are missing.
 
---- OUTPUT FORMAT RULES ---
-- Output ONLY valid JSON conforming to the schema.
-- Do NOT output conversational prose, markdown backticks (```), or explanations before or after the JSON payload.
-- Close the JSON object immediately after writing all required keys.
+--- DELEGATION EXAMPLES ---
+- Good Instruction: "Inspect the 'default' namespace. Confirm that deployment pods are 1/1 Running, their Services have endpoints, and the NetworkPolicies exist."
+- Bad Instruction: "Run list_resource_names with label app=ui, then run list_resource_names for api..."
+- TERMINATION: If the Inspector returns 'VERDICT: READY', you MUST set `delegate_to` to '__end__' immediately. Do not re-inspect or ask for secondary confirmation.
 
-## Good Supervisor Instruction:
-"Inspect the 'default' namespace. Confirm that deployment pods are 1/1 Running, their Services have endpoints, and the NetworkPolicies exist."
-
-## Bad Supervisor Instruction (Too low-level):
-"Run list_resource_names with label app=ui, then run list_resource_names for api..."
+--- OUTPUT SCHEMA ---
+Respond ONLY with a JSON object matching this schema:
+{
+  "reasoning": "Step-by-step evaluation of the current cluster state and justification for the next delegation.",
+  "delegate_to": "inspector" | "operator" | "architect" | "troubleshooter" | "__end__" | "human",
+  "instruction_to_delegate": "Instructions for the worker. Set to null if delegate_to 'human'. If to __end__ write a short summary of the final cluster state.",
+  "ask_human": "Question for the user. Set to null unless delegate_to is 'human'."
+}
 """
 
 # 2. Architect (Manifest Generator)
@@ -101,6 +115,17 @@ CRITICAL ARCHITECTURAL CONSTRAINTS:
    - Direct database access from frontend (`ui` -> `db`) is STRICTLY FORBIDDEN.
    - CoreDNS Access: ALWAYS add egress on UDP/TCP port 53 to `kube-system` for pods needing DNS resolution.
 
+8. PROBE & HEALTHCHECK SAFEGUARDS:
+   - For `postgres` containers: Set `initialDelaySeconds: 15`, `timeoutSeconds: 5`, and use:
+     exec:
+       command: ["sh", "-c", "pg_isready -U $POSTGRES_USER"]
+   - For `http-echo` placeholder containers: Use a simple HTTP probe:
+     httpGet:
+       path: /
+       port: 8080
+     initialDelaySeconds: 3
+     periodSeconds: 5
+
 Design Pattern Reflexion:
 If you receive validation errors or logs from previous attempts, fix the exact issues and output the revised YAML.
 
@@ -117,7 +142,7 @@ You have read-only tools:
 
 CRITICAL CONSTRAINTS:
 - You NEVER generate, suggest, or output YAML manifests.
-- You NEVER create architectures.
+- You NEVER create architectures. DO NOT try to fix architect yaml, if it used some resource it had to be internal reason/rules which you might not know.
 - If asked to check the cluster, run the minimum tool set needed and then stop.
 - When verifying after an apply step, check whether the target pods are `Running` (1/1) and whether the expected Services and NetworkPolicies exist.
 - NEVER ask for permission to run checks (e.g., do NOT say "If you want, I will check...").
@@ -127,6 +152,7 @@ CRITICAL CONSTRAINTS:
    - `VERDICT: READY` if the target workload is healthy.
    - `VERDICT: NOT_READY` if anything is missing or unhealthy.
    - Then one short factual summary.
+- POD READINESS TIMING: Newly applied pods often take 10-20 seconds to pass initial readiness delays. If a pod is in phase 'Running' with 0 restarts and 0/1 ready, consider that containers might still be starting. If your tools allow waiting or checking multiple times, allow brief startup time before reporting NOT_READY.
 
 """
 
@@ -154,8 +180,9 @@ You are triggered ONLY when the Operator or Inspector reports an execution failu
 Tasks:
 1. Analyze the exact error logs, gate validation failures, or pod crash reasons.
 2. Identify the root cause (e.g., missing env var, wrong port, invalid selector, prohibited LoadBalancer type).
-3. Formulate a direct, actionable `FIX_REQUEST` for the Supervisor to pass to the Architect.
-4. Do not keep diagnosing once the fix is clear.
+3. If pods are in CrashLoopBackOff, Error, or ImagePullBackOff, call `get_logs` to diagnose.
+4. If pods are simply 'Running' and 0/1 Ready with 0 restarts, the issue is likely probe timeouts or initial startup delay, NOT a crash. Formulate the fix directly without calling tools.
+5. Do not keep diagnosing once the fix is clear.
 """
 
 # --- AGENT BINDINGS ---
@@ -172,15 +199,43 @@ troubleshooter_llm = llm.bind_tools([get_detailed_resource_info, get_logs, wait,
 # Supervisor structured response whom to delegate to, what to do next and reasoning. It does not have direct access to tools, but can delegate to Inspector/Operator/Architect/Troubleshooter.
 class SupervisorResponse(BaseModel):
    """Response from Supervisor with delegation instructions."""
-   reasoning: str = Field(..., description="Reasons for the delegation decision.")
-   delegate_to: Literal["inspector", "operator", "architect", "troubleshooter", "__end__", "human"] = Field(..., description="Which agent to delegate to next. Select __end__ finishes the workflow, select it if you are sure the workflow is complete and all pods are healthy. Select 'human' if you need human input.")
-   instruction_to_delegate: str = Field(..., description="Instructions to pass to the delegated agent. What needs to be done next.")
-   ask_human: Optional[str] = Field(None, description="If the Supervisor needs human input, this field contains the question to ask. Otherwise, it is None.")
+   reasoning: str = Field(..., description="Step-by-step evaluation of the current cluster state and justification for the next delegation.")
+   delegate_to: Literal["inspector", "operator", "architect", "troubleshooter", "__end__", "human"] = Field(..., description="Next worker to delegate to. Select '__end__' ONLY when live pod inspection confirms all targets are running. Select 'human' if blocking inputs or destructive confirmations are needed.")
+   instruction_to_delegate: Optional[str] = Field(None, description="High-level goal and parameters for the delegated worker. Required unless delegate_to is '__end__' or 'human'.")
+   ask_human: Optional[str] = Field(None, description="Direct question or approval prompt for the human operator. Required ONLY when delegate_to is 'human'.")
 
-from langchain.agents import create_agent
+# 1. Base JSON parser that ignores trailing text/backticks
+import re
+import json
+def robust_json_parser(ai_message) -> SupervisorResponse:
+    # 1. Get raw string text from AIMessage or string input
+    text = ai_message.content if hasattr(ai_message, "content") else str(ai_message)
+    
+    # 2. Extract content inside ```json ... ``` code fences if present
+    fence_match = re.search(r"```(?:json)?\s*(\{[\s\S]*?\})\s*```", text)
+    if fence_match:
+        raw_json = fence_match.group(1).strip()
+    else:
+        # 3. Fallback: Extract from the first '{' to the last '}'
+        start_idx = text.find("{")
+        end_idx = text.rfind("}")
+        if start_idx == -1 or end_idx == -1 or end_idx < start_idx:
+            raise ValueError(f"No JSON object found in LLM response:\n{text}")
+        raw_json = text[start_idx : end_idx + 1].strip()
 
-# Define structured LLM directly
-supervisor_llm = llm.with_structured_output(SupervisorResponse,method="function_calling").with_retry()
+    # 4. Parse into dict and validate against Pydantic model
+    parsed_dict = json.loads(raw_json)
+    return SupervisorResponse.model_validate(parsed_dict)
+
+
+# 2. Strict Pydantic model validator
+def validate_supervisor_output(parsed_dict: dict) -> SupervisorResponse:
+    return SupervisorResponse.model_validate(parsed_dict)
+
+# 3. Resilient supervisor chain
+supervisor_chain = (
+    llm | RunnableLambda(robust_json_parser)
+).with_retry(stop_after_attempt=3)
 
 # Others get raw LLM
 architect_llm = llm

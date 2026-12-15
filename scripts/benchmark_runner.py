@@ -167,7 +167,7 @@ def execute_single_trial(
     with get_openai_callback() as cb:
         try:
             # Uruchomienie pętli orkiestracji
-            for event in app.stream(initial_state):
+            for event in app.stream(initial_state, config={"recursion_limit": 125}):
                 pass  # W trakcie benchmarku pomijamy wypisywanie logów terminala
         except Exception as exc:
             execution_status = f"CRASH: {str(exc)}"
@@ -287,7 +287,7 @@ def create_meta_yaml(
 # ---------------------------------------------------------------------------
 def main() -> None:
     dotenv.load_dotenv()
-    default_variant = os.getenv("ARCH_VARIANT", "hierarchical")
+    default_variant = os.getenv("ARCH_VARIANT", "decentralized")
 
     parser = argparse.ArgumentParser(description="Automated Quantitative Benchmark Runner for IBN Agent")
     parser.add_argument("--trials", type=int, default=10, help="Number of trials per scenario ")

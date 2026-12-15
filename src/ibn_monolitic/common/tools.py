@@ -1,8 +1,10 @@
 import os
+import re
 import time
 from typing import Literal
 import yaml
 from kubernetes import client, utils
+from tqdm import tqdm
 from langchain_core.tools import tool
 from ibn_monolitic.common.config import logger, k8s_api_client
 import subprocess
@@ -282,7 +284,11 @@ def apply_manifest_to_cluster(yaml_manifest: str, namespace: str = "default") ->
 
         resources_str = ", ".join(resources_to_apply)
         kubectl_output = result.stdout.strip()
-        
+        sleep_time = 10
+        if 'postgres' in yaml_manifest.lower():
+            sleep_time = 30  # Allow extra time for database pods to initialize
+        for _ in tqdm(range(int(sleep_time)), desc="Stabilizowanie zasobów"):
+            time.sleep(1) # Allow time for resources to stabilize before verification
         return (
             f"SUCCESS: Resource(s) successfully applied to namespace '{namespace}': {resources_str}\n"
             f"kubectl output:\n{kubectl_output}"
@@ -978,7 +984,7 @@ def get_workload_statuses(namespace: str = "default") -> dict:
 
 
 @tool
-def wait(seconds: int = 5) -> None:
+def wait(seconds: int = 10) -> None:
     """
     Pause execution for a specified number of seconds.
 
